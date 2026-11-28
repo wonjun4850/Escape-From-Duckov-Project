@@ -3099,6 +3099,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 1482263178208283135, guid: ce86ad4bf401e834da06480cb5cb60c3,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4320073704566492326, guid: ce86ad4bf401e834da06480cb5cb60c3,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -3148,51 +3153,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.size
-      value: 54
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[52]._clip
-      value: 
-      objectReference: {fileID: 8300000, guid: cd8b42642c278c44e8717aed2dd77e87, type: 3}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[52]._name
-      value: Map_Open
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[53]._clip
-      value: 
-      objectReference: {fileID: 8300000, guid: e9b19495a33f3d145b48b4d2bc5d9800, type: 3}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[53]._name
-      value: Map_Close
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[52]._volume
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[53]._volume
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[52]._description
-      value: "\uB9F5 \uC5F4\uC5C8\uC744 \uB54C"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4671328646034877875, guid: ce86ad4bf401e834da06480cb5cb60c3,
-        type: 3}
-      propertyPath: _sfxList.Array.data[53]._description
-      value: "\uB9F5 \uB2EB\uC558\uC744 \uB54C"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3347,6 +3307,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: InputSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 4406981871173575479, guid: e2cf71661151eb44393ff1f22287e8e0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6776640740388375732, guid: e2cf71661151eb44393ff1f22287e8e0,
+        type: 3}
+      propertyPath: _startLobbyActionMap
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6776640740388375732, guid: e2cf71661151eb44393ff1f22287e8e0,
+        type: 3}
+      propertyPath: _startIngameActionMap
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7259737344384584019, guid: e2cf71661151eb44393ff1f22287e8e0,
         type: 3}

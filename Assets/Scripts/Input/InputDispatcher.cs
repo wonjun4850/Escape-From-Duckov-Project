@@ -53,7 +53,6 @@ public class InputDispatcher : MonoBehaviour
     public event Action OnInventoryCancel;
     public event Action OnMapCancel;
     public event Action OnQuestCancel;
-    public event Action OnInteractionCancel;
 
     // 로비 액션
     public event Action OnPressAnyKey;
@@ -161,7 +160,6 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ui.InventoryCancel.performed += OnInventoryCancelPerformed;
         _inputActions.Ui.MapCancel.performed += OnMapCancelPerformed;
         _inputActions.Ui.QuestCancel.performed += OnQuestCancelPerformed;
-        _inputActions.Ui.InteractionCancel.performed += OnInteractionCancelPerformed;
         _inputActions.Lobby.PressAnyKey.performed += OnPressAnyKeyPerformed;
         _inputActions.Lobby.Back.performed += OnBackPerformed;
 
@@ -209,7 +207,6 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ui.InventoryCancel.performed -= OnInventoryCancelPerformed;
         _inputActions.Ui.MapCancel.performed -= OnMapCancelPerformed;
         _inputActions.Ui.QuestCancel.performed -= OnQuestCancelPerformed;
-        _inputActions.Ui.InteractionCancel.performed -= OnInteractionCancelPerformed;
         _inputActions.Lobby.PressAnyKey.performed -= OnPressAnyKeyPerformed;
         _inputActions.Lobby.Back.performed -= OnBackPerformed;
 
@@ -514,16 +511,6 @@ public class InputDispatcher : MonoBehaviour
         }
 
         OnQuestCancel?.Invoke();
-    }
-
-    private void OnInteractionCancelPerformed(InputAction.CallbackContext ctx)
-    {
-        if (_showInputLog)
-        {
-            Debug.Log($"Input InteractionCancel");
-        }
-
-        OnInteractionCancel?.Invoke();
     }
 
     private void OnPressAnyKeyPerformed(InputAction.CallbackContext ctx)

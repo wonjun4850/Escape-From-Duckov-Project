@@ -67,7 +67,6 @@ public class InputCommandHub : MonoBehaviour
         _dispatcher.OnInventoryCancel += HandleInventoryCancel;
         _dispatcher.OnMapCancel += HandleMapCancel;
         _dispatcher.OnQuestCancel += HandleQuestCancel;
-        _dispatcher.OnInteractionCancel += HandleInteractionCancel;
 
         if (_showBindLog)
         {
@@ -94,7 +93,6 @@ public class InputCommandHub : MonoBehaviour
         _dispatcher.OnInventoryCancel -= HandleInventoryCancel;
         _dispatcher.OnMapCancel -= HandleMapCancel;
         _dispatcher.OnQuestCancel -= HandleQuestCancel;
-        _dispatcher.OnInteractionCancel -= HandleInteractionCancel;
 
         if (_showBindLog)
         {
@@ -186,11 +184,6 @@ public class InputCommandHub : MonoBehaviour
     private void HandleQuestCancel()
     {
         Execute("Ui.QuestCancel");
-    }
-
-    private void HandleInteractionCancel()
-    {
-        Execute("Ui.InteractionCancel");
     }
     #endregion
 

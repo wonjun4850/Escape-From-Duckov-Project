@@ -16,13 +16,15 @@ public class IngameUIManager : MonoBehaviour
     [Header("Panel 연결")]
     [SerializeField] private UI_HUDTransition _hudTransition;
     [SerializeField] private UI_PausePanel _pausePanel;
-    [SerializeField] private UI_InventoryTransition _inventoryTransition;
-    [SerializeField] private GameObject _interactionPanel;
+    [SerializeField] private UI_Inventory _inventory;
     [SerializeField] private UI_Map _mapPanel;
     [SerializeField] private UI_QuestTransition _questTransition;
 
     [Header("탈출UI 연결")]
     [SerializeField] private UI_EscapeTimer _escapeTimer;
+
+    [Header("드래그 기능 클론 부모 설정")]
+    [SerializeField] private Transform _cloneParents;
     #endregion
 
     #region 내부 변수
@@ -30,6 +32,12 @@ public class IngameUIManager : MonoBehaviour
     private IngameCamera _ingameCamera;
     private PlayerMovement _playerMovement;
     private Interaction _interaction;
+    public event Action OnInventoryOpened;
+    public event Action OnInventoryClosed;
+    #endregion
+
+    #region 프로퍼티
+    public Transform CloneParents => _cloneParents;
     #endregion
 
     private void Awake()
@@ -64,7 +72,7 @@ public class IngameUIManager : MonoBehaviour
         _canvasPopup.enabled = true;
 
         _pausePanel.gameObject.SetActive(false);
-        _inventoryTransition.gameObject.SetActive(false);
+        _inventory.gameObject.SetActive(false);
         _questTransition.gameObject.SetActive(false);
         _mapPanel.gameObject.SetActive(false);
 
@@ -78,7 +86,6 @@ public class IngameUIManager : MonoBehaviour
         // Ui 키 등록
         InputCommandHub.Instance.RegisterCommands("Ui.PauseCancel", new SimpleCommand(OnMasterCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.InventoryCancel", new SimpleCommand(OnInventoryCancel));
-        InputCommandHub.Instance.RegisterCommands("Ui.InteractionCancel", new SimpleCommand(OnInteractionCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.MapCancel", new SimpleCommand(OnMapCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.QuestCancel", new SimpleCommand(OnQuestCancel));
     }
@@ -90,13 +97,18 @@ public class IngameUIManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
 
-        if (_inventoryTransition != null)
-        {
-            bool isActive = (scene.name != "GroundZero");
+    private void OpenInventory()
+    {
+        _inventory.Open();
+        OnInventoryOpened?.Invoke();
+    }
 
-            _inventoryTransition.SetStorageActiveByScene(isActive);
-        }
+    private void CloseInventory()
+    {
+        _inventory.Close();
+        OnInventoryClosed?.Invoke();
     }
 
     #region Ingame 키맵
@@ -110,7 +122,7 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnInventory()
     {
-        _inventoryTransition.Show();
+        OpenInventory();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
         _playerMovement.SetRotateToMouse(false);
@@ -118,11 +130,15 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnInteract()
     {
-        _interaction?.Interact();
-        //_hudTransition.Hide();
-        //_ingameCamera.SetFocusPlayer(true);
-        //_playerMovement.SetRotateToMouse(false);
-        Debug.Log("상호작용");
+        if (_interaction == null || !_interaction.TryInteract())
+        {
+            return;
+        }
+
+        OpenInventory();
+        _hudTransition.Hide();
+        _ingameCamera.SetFocusPlayer(true);
+        _playerMovement.SetRotateToMouse(false);
     }
 
     private void OnMap()
@@ -154,24 +170,15 @@ public class IngameUIManager : MonoBehaviour
             return;
         }
 
-        if (_inventoryTransition.gameObject.activeSelf)
+        if (_inventory.gameObject.activeSelf)
         {
+            CloseInventory();
             _hudTransition.Show();
-            _inventoryTransition.Hide();
             _ingameCamera.SetFocusPlayer(false);
             _playerMovement.SetRotateToMouse(true);
             return;
         }
 
-        //if (_interactionPanel.activeSelf)
-        //{
-        //
-        //    _hudTransition.Show();
-        //    _ingameCamera.SetFocusPlayer(false);
-        //    _playerMovement.SetRotateToMouse(true);
-        //    return;
-        //}
-        
         if (_mapPanel.gameObject.activeSelf)
         {
             _mapPanel.Hide();
@@ -180,7 +187,7 @@ public class IngameUIManager : MonoBehaviour
             _playerMovement.SetRotateToMouse(true);
             return;
         }
-        
+
         if (_questTransition.gameObject.activeSelf)
         {
             _questTransition.Hide();
@@ -195,23 +202,13 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnInventoryCancel()
     {
-        if (_inventoryTransition.gameObject.activeSelf)
+        if (_inventory.gameObject.activeSelf)
         {
+            CloseInventory();
             _hudTransition.Show();
-            _inventoryTransition.Hide();
             _ingameCamera.SetFocusPlayer(false);
             _playerMovement.SetRotateToMouse(true);
         }
-    }
-
-    private void OnInteractionCancel()
-    {
-        //if (_interactionPanel.activeSelf)
-        //{
-        //    _hudTransition.Show();
-        //    _ingameCamera.SetFocusPlayer(false);
-        //    _playerMovement.SetRotateToMouse(true);
-        //}
     }
 
     private void OnMapCancel()
@@ -255,16 +252,18 @@ public class IngameUIManager : MonoBehaviour
         }
 
         GetComponentInChildren<UI_HpGauge>(true)?.Setup(player.Hp);
-        GetComponentInChildren<UI_StaminaGauge>(true)?.SetUp(player.Stamina, player.transform);
-        GetComponentInChildren<UI_Range>(true)?.SetUp(player.transform);
+        GetComponentInChildren<UI_StaminaGauge>(true)?.Setup(player.Stamina, player.transform);
+        GetComponentInChildren<UI_Range>(true)?.Setup(player.transform);
+
         UI_SurvivalGauge[] survival = GetComponentsInChildren<UI_SurvivalGauge>(true);
 
         foreach (var s in survival)
         {
-            s.SetUp(player.Survival);
+            s.Setup(player.Survival);
         }
 
-        // 상호작용 초기화 함수 호출 필요
+        _inventory.Setup(player.Inventory);
+        GetComponentInChildren<UI_InteractableMarker>(true)?.Setup(player.Interaction);
     }
 
     public void RegisterCamera(IngameCamera ingameCamera)
@@ -295,6 +294,11 @@ public class IngameUIManager : MonoBehaviour
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
         }
+    }
+
+    public void SetQuickMoveTarget(ISlotCollection target)
+    {
+        _inventory.SetQuickMoveTarget(target);
     }
     #endregion
 }

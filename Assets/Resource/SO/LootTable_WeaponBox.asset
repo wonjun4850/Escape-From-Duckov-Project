@@ -12,9 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0649eaf84080fea4f9bb150aa3b58597, type: 3}
   m_Name: LootTable_WeaponBox
   m_EditorClassIdentifier: 
-  _lootItems:
+  _randomLootItems:
   - itemData: {fileID: 11400000, guid: ff21dd8721f346c439dbb7a559460f16, type: 2}
-    weight: 70
+    weight: 40
+    minAmount: 1
+    maxAmount: 1
+  - itemData: {fileID: 11400000, guid: ef075cffb3615e141b7f44a39079e9a8, type: 2}
+    weight: 10
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: ef895238114bc304788cfb9b1b532658, type: 2}
@@ -25,11 +29,12 @@ MonoBehaviour:
     weight: 10
     minAmount: 1
     maxAmount: 1
-  - itemData: {fileID: 11400000, guid: ef075cffb3615e141b7f44a39079e9a8, type: 2}
-    weight: 7
-    minAmount: 1
-    maxAmount: 1
   - itemData: {fileID: 11400000, guid: abe1e0ef4e7c23149a8ff178bb687ced, type: 2}
-    weight: 3
+    weight: 5
     minAmount: 1
     maxAmount: 1
+  - itemData: {fileID: 11400000, guid: 1f61012bc32cfa645b0837228fc57757, type: 2}
+    weight: 25
+    minAmount: 1
+    maxAmount: 1
+  _fixedLootItems: []

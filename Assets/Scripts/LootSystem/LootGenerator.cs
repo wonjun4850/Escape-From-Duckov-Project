@@ -3,9 +3,9 @@ using UnityEngine;
 
 public static class LootGenerator
 {
-    public static bool TryGenerateRandomLoot(LootTableSO lootTable, out GeneratedLoot generatedLoot)
+    public static bool TryGenerateRandomLoot(LootTableSO lootTable, out ItemInstance itemInstance)
     {
-        generatedLoot = default;
+        itemInstance = null;
 
         if (lootTable == null)
         {
@@ -57,9 +57,16 @@ public static class LootGenerator
                 int min = Mathf.Min(lootItem.minAmount, lootItem.maxAmount);
                 int max = Mathf.Max(lootItem.minAmount, lootItem.maxAmount);
 
-                generatedLoot.itemData = lootItem.itemData;
-                generatedLoot.amount = Random.Range(min, max + 1);
-                generatedLoot.searchState = ELootSearchState.Unsearched;
+                float remainingUse = 0f;
+
+                if (lootItem.itemData is ConsumableItemDataSO consumable)
+                {
+                    remainingUse = consumable.ReusableCount;
+                }
+
+                int amount = Random.Range(min, max + 1);
+
+                itemInstance = new ItemInstance(lootItem.itemData, amount, remainingUse, false);
 
                 return true;
             }
@@ -68,9 +75,9 @@ public static class LootGenerator
         return false;
     }
 
-    public static bool TryGenerateFixedLoot(LootTableSO lootTable, out List<GeneratedLoot> generatedLoot)
+    public static bool TryGenerateFixedLoot(LootTableSO lootTable, out List<ItemInstance> itemInstances)
     {
-        generatedLoot = new List<GeneratedLoot>();
+        itemInstances = new List<ItemInstance>();
 
         if (lootTable == null)
         {
@@ -93,21 +100,19 @@ public static class LootGenerator
 
             int min = Mathf.Min(lootItem.maxAmount, lootItem.minAmount);
             int max = Mathf.Max(lootItem.maxAmount, lootItem.minAmount);
+
             int randomAmount = Random.Range(min, max + 1);
 
-            generatedLoot.Add(new GeneratedLoot
+            float remainingUse = 0f;
+
+            if (lootItem.itemData is ConsumableItemDataSO consumable)
             {
-                itemData = lootItem.itemData,
-                amount = randomAmount,
-                searchState = ELootSearchState.Unsearched
-            });
+                remainingUse = consumable.ReusableCount;
+            }
+
+            itemInstances.Add(new ItemInstance(lootItem.itemData, randomAmount, remainingUse, false));
         }
 
-        if (generatedLoot.Count <= 0)
-        {
-            return false;
-        }
-
-        return true;
+        return itemInstances.Count > 0;
     }
 }

@@ -7,6 +7,10 @@ public class PlayerSpawner : MonoBehaviour
     #region 인스펙터
     [SerializeField] private PlayerDataSO _playerData;
     [SerializeField] private IngameCamera _camera;
+
+    [Header("각 씬에 있는 오브젝트 참조")]
+    [SerializeField] private LootManager _lootManager;
+    [SerializeField] private WarehouseManager _warehouseManager;
     #endregion
 
     void Start()
@@ -29,30 +33,30 @@ public class PlayerSpawner : MonoBehaviour
         if (player != null)
         {
             player.Init();
-            Debug.Log("Player 데이터 주입 성공");
 
             if (_camera != null)
             {
                 _camera.SetTarget(player.transform);
-                Debug.Log("카메라 세팅 완료");
             }
 
             if (IngameUIManager.Instance != null)
             {
                 IngameUIManager.Instance.BindPlayerUI(player);
-                Debug.Log("Player <-> UI 데이터 연동 성공");
             }
 
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.SetPlayer(player);
-                Debug.Log("Player <-> GameManager 데이터 연동 성공");
             }
 
-            if (LootManager.Instance != null)
+            if (_lootManager != null)
             {
-                LootManager.Instance.SetPlayer(player);
-                Debug.Log("Player <-> LootManager 데이터 연동 성공");
+                _lootManager.SetPlayer(player);
+            }
+
+            if (_warehouseManager != null)
+            {
+                _warehouseManager.SetPlayer(player);
             }
         }
 

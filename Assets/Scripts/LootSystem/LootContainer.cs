@@ -2,55 +2,111 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LootContainer : MonoBehaviour, IInteractable
+public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
 {
     #region 인터페이스 구현
     public void Interact()
     {
-        if (LootManager.Instance != null)
-        {
-            LootManager.Instance.OpenContainer(this);
-        }
+        _lootManager.OpenContainer(this);
     }
 
     public string ObjectName => _objectName;
+
+    public ItemInstance GetItem(int index)
+    {
+        if (index < 0 || index >= _generatedItem.Count)
+        {
+            return null;
+        }
+
+        return _generatedItem[index];
+    }
+
+    public void SetItem(int index, ItemInstance item)
+    {
+        if (index < 0 || index >= _generatedItem.Count)
+        {
+            return;
+        }
+
+        _generatedItem[index] = item;
+        OnSlotChanged?.Invoke(index);
+    }
     #endregion
 
     public enum EObjectType
     {
-        Normal,
-        Corpse
+        OnlyRandom,
+        RandomAndFixed,
+        OnlyFixed
+    }
+
+    public enum ELootSearchState
+    {
+        Unsearched,
+        Searching,
+        Searched,
     }
 
     #region 인스펙터
+    [Header("루트매니저 참조")]
+    [SerializeField] private LootManager _lootManager;
+
     [Header("오브젝트 설정")]
     [SerializeField] private string _objectName = "";
-    [SerializeField] private EObjectType _type = EObjectType.Normal;
+    [SerializeField] private EObjectType _type = EObjectType.OnlyRandom;
     [SerializeField] private int _minRandomLootCount = 2;
-    [SerializeField] private int _maxRandomLootCount = 6;
+    [SerializeField] private int _maxRandomLootCount = 5;
+    [SerializeField] private int _slotCount = 5;
 
     [Header("참조 SO")]
     [SerializeField] private LootTableSO _lootTableSO;
+    #endregion
 
-    [Header("보유 아이템")]
-    [SerializeField] private List<GeneratedLoot> _generatedItem = new List<GeneratedLoot>();
+    #region 내부 변수
+    private List<ItemInstance> _generatedItem = new List<ItemInstance>();
+    private List<ELootSearchState> _searchStates = new List<ELootSearchState>();
+    public event System.Action<int> OnSlotChanged;
+    #endregion
+
+    #region 프로퍼티
+    public IReadOnlyList<ItemInstance> GeneratedItem => _generatedItem;
+    public IReadOnlyList<ELootSearchState> SearchStates => _searchStates;
+    public int SlotCount => _slotCount;
     #endregion
 
     private void Awake()
     {
+        Init();
         ContainerSetting();
+    }
+
+    private void Init()
+    {
+        _generatedItem.Clear();
+        _searchStates.Clear();
+
+        for (int i = 0; i < _slotCount; i++)
+        {
+            _generatedItem.Add(null);
+            _searchStates.Add(ELootSearchState.Unsearched);
+        }
     }
 
     private void ContainerSetting()
     {
         switch (_type)
         {
-            case EObjectType.Normal:
+            case EObjectType.OnlyRandom:
                 GenerateRandomItem();
                 break;
 
-            case EObjectType.Corpse:
+            case EObjectType.RandomAndFixed:
                 GenerateRandomItem();
+                GenerateFixedItem();
+                break;
+
+            case EObjectType.OnlyFixed:
                 GenerateFixedItem();
                 break;
 
@@ -60,28 +116,92 @@ public class LootContainer : MonoBehaviour, IInteractable
         }
     }
 
+    private void AddGeneratedItem(ItemInstance item)
+    {
+        for (int i = 0; i < _generatedItem.Count; i++)
+        {
+            if (_generatedItem[i] != null)
+            {
+                continue;
+            }
+
+            _generatedItem[i] = item;
+            _searchStates[i] = ELootSearchState.Unsearched;
+            return;
+        }
+
+        Debug.LogWarning($"{_objectName}: 컨테이너 슬롯이 부족합니다.");
+    }
+
     private void GenerateRandomItem()
     {
         int randomKind = Random.Range(_minRandomLootCount, _maxRandomLootCount + 1);
 
         for (int i = 0; i < randomKind; i++)
         {
-            if (!LootGenerator.TryGenerateRandomLoot(_lootTableSO, out GeneratedLoot randomLoot))
+            if (!LootGenerator.TryGenerateRandomLoot(_lootTableSO, out ItemInstance randomLoot))
             {
                 continue;
             }
 
-            _generatedItem.Add(randomLoot);
+            AddGeneratedItem(randomLoot);
         }
     }
 
     private void GenerateFixedItem()
     {
-        if (!LootGenerator.TryGenerateFixedLoot(_lootTableSO, out List<GeneratedLoot> fixedLootList))
+        if (!LootGenerator.TryGenerateFixedLoot(_lootTableSO, out List<ItemInstance> fixedLootList))
         {
             return;
         }
 
-        _generatedItem.AddRange(fixedLootList);
+        foreach (ItemInstance item in fixedLootList)
+        {
+            AddGeneratedItem(item);
+        }
     }
+
+    #region 외부 호출 함수
+    public void SetGeneratedLootState(int index, ELootSearchState state)
+    {
+        if (index < 0 || index >= _generatedItem.Count)
+        {
+            return;
+        }
+
+        if (_generatedItem[index] == null)
+        {
+            return;
+        }
+
+        _searchStates[index] = state;
+
+        if (state == ELootSearchState.Searched)
+        {
+            _generatedItem[index].SetSearched(true);
+        }
+    }
+
+    public ELootSearchState GetSearchState(int index)
+    {
+        if (index < 0 || index >= _generatedItem.Count)
+        {
+            return ELootSearchState.Unsearched;
+        }
+
+        ItemInstance item = _generatedItem[index];
+
+        if (item == null)
+        {
+            return ELootSearchState.Unsearched;
+        }
+
+        if (item.IsSearched)
+        {
+            return ELootSearchState.Searched;
+        }
+
+        return _searchStates[index];
+    }
+    #endregion
 }

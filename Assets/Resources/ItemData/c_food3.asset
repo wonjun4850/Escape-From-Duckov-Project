@@ -20,10 +20,10 @@ MonoBehaviour:
   _itemPrice: 433
   _itemWeight: 0.1
   _maxStackSize: 3
-  _itemIcon: {fileID: 0}
+  _itemIcon: {fileID: 21300000, guid: d0abc1da1bfd30749bec2121260e4f8f, type: 3}
   _itemPrefab: {fileID: 0}
   _healthRestore: 0
   _energyRestore: 55
   _hydrationRestore: -10
   _useTime: 1
-  _reusableCount: 1
+  _reusableCount: 0

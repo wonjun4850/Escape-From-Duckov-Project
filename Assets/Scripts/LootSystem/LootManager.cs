@@ -1,44 +1,30 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class LootManager : MonoBehaviour
 {
+    #region 인스펙터
+    [Header("참조")]
+    [SerializeField] private UI_Container _uiContainer;
+    #endregion
+
     #region 내부 변수
-    public static LootManager Instance {  get; private set; }
     private LootContainer _currentContainer = null;
     private Player _player = null;
     #endregion
 
-    private void Awake()
+    private void OnEnable()
     {
-        if (Instance != null && Instance != this)
+        if (IngameUIManager.Instance != null)
         {
-            Destroy(gameObject);
-            return;
+            IngameUIManager.Instance.OnInventoryClosed += InventoryClosed;
         }
-
-        Instance = this;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this)
+        if (IngameUIManager.Instance != null)
         {
-            Instance = null;
-        }
-    }
-
-    private void Update()
-    {
-        if (_currentContainer == null || _player == null)
-        {
-            return;
-        }
-
-        if (!_player.Interaction.IsWithinInteractionRange(_currentContainer.transform))
-        {
-            CloseContainer();
+            IngameUIManager.Instance.OnInventoryClosed -= InventoryClosed;
         }
     }
 
@@ -56,20 +42,52 @@ public class LootManager : MonoBehaviour
         }
 
         _currentContainer = container;
-
-        // UI 에게 요청하기
+        _uiContainer.Open(container);
+        IngameUIManager.Instance.SetQuickMoveTarget(container);
     }
 
-    public void CloseContainer()
+    public void InventoryClosed()
     {
         if (_currentContainer == null)
         {
             return;
         }
 
+        IngameUIManager.Instance.SetQuickMoveTarget(null);
+        _uiContainer.Close();
         _currentContainer = null;
+    }
 
-        // UI 에게 요청하기
+    public void AutoAddItem(ISlotCollection source, int sourceIndex)
+    {
+        if (_currentContainer == null || _player == null || _player.Inventory == null)
+        {
+            return;
+        }
+
+        ISlotCollection target = null;
+
+        if (ReferenceEquals(source, _player.Inventory))
+        {
+            target = _currentContainer;
+        }
+
+        else if (ReferenceEquals(source, _currentContainer))
+        {
+            target = _player.Inventory;
+        }
+
+        else
+        {
+            return;
+        }
+
+        if (ItemTransferHandler.Instance == null)
+        {
+            return;
+        }
+
+        ItemTransferHandler.Instance.AutoMoveItem(source, sourceIndex, target);
     }
 
     public void SetPlayer(Player player)

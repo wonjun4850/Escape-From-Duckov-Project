@@ -19,6 +19,6 @@ MonoBehaviour:
   _itemPrice: 667
   _itemWeight: 0.29
   _maxStackSize: 1
-  _itemIcon: {fileID: 0}
+  _itemIcon: {fileID: 21300000, guid: bde47ff512c6f0843a9afa9179c0162f, type: 3}
   _itemPrefab: {fileID: 0}
   _materialType: 1

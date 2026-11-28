@@ -85,7 +85,7 @@ public class UI_StaminaGauge : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void SetUp(StaminaSystem stamina, Transform playerTr)
+    public void Setup(StaminaSystem stamina, Transform playerTr)
     {
         UnBind();
 

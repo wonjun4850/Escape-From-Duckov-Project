@@ -50,7 +50,7 @@ public class UI_Range : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void SetUp(Transform playerTr)
+    public void Setup(Transform playerTr)
     {
         _playerTr = playerTr;
         _camera = Camera.main;

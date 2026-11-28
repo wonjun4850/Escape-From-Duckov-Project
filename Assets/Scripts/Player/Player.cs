@@ -20,6 +20,8 @@ public class Player : MonoBehaviour
     private PlayerAnimation _playerAnimation;
     private Weapon _currentWeapon;
     private Interaction _interaction;
+    private Inventory _inventory;
+    private Warehouse _warehouse;
     #endregion
 
     #region 프로퍼티
@@ -29,8 +31,9 @@ public class Player : MonoBehaviour
     public SurvivalSystem Survival => _survivalSystem;
     public HpSystem Hp => _hpSystem;
     public PlayerAnimation Animation => _playerAnimation;
-
     public Interaction Interaction => _interaction;
+    public Inventory Inventory => _inventory;
+    public Warehouse Warehouse => _warehouse;
     #endregion
 
     private void Awake()
@@ -41,8 +44,10 @@ public class Player : MonoBehaviour
         _hpSystem = GetComponent<HpSystem>();
         _playerAnimation = GetComponent<PlayerAnimation>();
         _interaction = GetComponent<Interaction>();
+        _inventory = GetComponent<Inventory>();
+        _warehouse = GetComponent<Warehouse>();
 
-        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null)
+        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null || _inventory == null || _warehouse == null)
         {
             Debug.LogError("Player 겟컴포넌트 오류 : 인스펙터 확인");
             return;
@@ -120,6 +125,8 @@ public class Player : MonoBehaviour
         _staminaSystem.Init(data.MaxStamina, data.StaminaRegenRate, data.DodgeCost, data.RunCost);
         _survivalSystem.Init(data.MaxEnergy, data.MaxHydration, data.EnergyLossRate, data.HydrationLossRate, data.CurrentEnergy, data.CurrentHydration);
         _hpSystem.Init(data.MaxHp, data.CurrentHp);
+        _inventory.Init(data.BaseInventorySlots, data.BaseCarryWeight);
+        _warehouse.Init(data.StashSlots);
     }
 
     public void SetupWeapon()

@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0649eaf84080fea4f9bb150aa3b58597, type: 3}
   m_Name: LootTable_FoodBox
   m_EditorClassIdentifier: 
-  _lootItems:
+  _randomLootItems:
   - itemData: {fileID: 11400000, guid: 0cc51b71eff73f6448a22ef6c633980c, type: 2}
     weight: 20
     minAmount: 1
-    maxAmount: 1
+    maxAmount: 2
   - itemData: {fileID: 11400000, guid: b68d6a629bc7e0944b44710f5796d3fb, type: 2}
     weight: 20
     minAmount: 1
-    maxAmount: 1
+    maxAmount: 2
   - itemData: {fileID: 11400000, guid: 65fbb2a79d4852a42918ce012470c00b, type: 2}
     weight: 10
     minAmount: 1
@@ -37,3 +37,4 @@ MonoBehaviour:
     weight: 20
     minAmount: 1
     maxAmount: 1
+  _fixedLootItems: []

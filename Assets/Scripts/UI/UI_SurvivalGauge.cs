@@ -65,7 +65,7 @@ public class UI_SurvivalGauge : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void SetUp(SurvivalSystem survival)
+    public void Setup(SurvivalSystem survival)
     {
         UnBind();
 

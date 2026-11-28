@@ -102,7 +102,6 @@ public class Enemy : MonoBehaviour
         if (_hpSystem != null)
         {
             _hpSystem.Init(_enemyData.BaseMaxHealth, _enemyData.BaseMaxHealth);
-            Debug.Log("적 데이터 (_hpSystem) 주입 완료");
         }
     }
     #endregion

@@ -10,14 +10,14 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - DetectedRange
   - Water
   - UI
   - Player
   - Enemy
   - Ground
   - Zone
-  - 
+  - Bullet
   - 
   - 
   - 

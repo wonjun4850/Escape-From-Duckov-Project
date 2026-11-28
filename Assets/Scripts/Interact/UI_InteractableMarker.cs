@@ -81,7 +81,7 @@ public class UI_InteractableMarker : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void SetUp(Interaction interaction)
+    public void Setup(Interaction interaction)
     {
         UnBind();
 

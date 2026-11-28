@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0649eaf84080fea4f9bb150aa3b58597, type: 3}
   m_Name: LootTable_MedicineBox
   m_EditorClassIdentifier: 
-  _lootItems:
+  _randomLootItems:
   - itemData: {fileID: 11400000, guid: e15a096530273bc458a5f7dc8e4964b4, type: 2}
-    weight: 80
+    weight: 70
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: d7e21cf3e7e24bd4d97a6f54452d9bb6, type: 2}
-    weight: 20
+    weight: 30
     minAmount: 1
     maxAmount: 1
+  _fixedLootItems: []

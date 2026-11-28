@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7259737344384584019
 Transform:
   m_ObjectHideFlags: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2d809cedde93e748a122b105a749cc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _startIngameActionMap: 0
+  _startIngameActionMap: 1
   _startUIActionMap: 0
   _startLobbyActionMap: 0
   _showSwitchActionMapLog: 0

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c800a03d789389429fd327284ef19ee, type: 3}
+  m_Name: SearchTimeSettingSO
+  m_EditorClassIdentifier: 
+  _1secondIntervalmaxValue: 500
+  _2secondIntervalmaxValue: 1000
+  _3secondIntervalmaxValue: 3000

@@ -1,0 +1,340 @@
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler, IDropHandler
+{
+    #region 인스펙터
+    [Header("슬롯 정보")]
+    [SerializeField] protected Image _itemImage;
+    [SerializeField] protected TextMeshProUGUI _itemName;
+    [SerializeField] protected TextMeshProUGUI _itemAmount;
+    [SerializeField] protected GameObject _nameBackGround;
+    [SerializeField] protected GameObject _countBackGround;
+    [SerializeField] protected RectMask2D _remainingUse;
+
+    [Header("아이템 이미지 펀치 연출 설정")]
+    [SerializeField] protected float _punchValue = 0.2f;
+    [SerializeField] protected float _punchDuration = 0.3f;
+    [SerializeField] protected int _vibrato = 2;
+    [SerializeField] protected float _elasticity = 1.0f;
+
+    [Header("클론(드래그기능) 설정")]
+    [SerializeField] protected Transform _cloneParents;
+    [SerializeField] protected float _cloneAlphaValue = 0.6f;
+    [SerializeField] protected GameObject _blur;
+    #endregion
+
+    #region 내부 변수
+    protected Tween _punchTween;
+    protected Vector3 _baseScale = Vector3.one;
+    protected GameObject _dragClone;
+    protected Color _originColor;
+    protected Material _originMat;
+    protected Image _blurImage;
+    protected int _slotIndex;
+    protected ISlotCollection _slotCollection;
+    protected bool _canMouseInteract = true;
+    #endregion
+
+    #region 프로퍼티
+    public int SlotIndex => _slotIndex;
+    public ISlotCollection SlotCollection => _slotCollection;
+    #endregion
+
+    protected virtual void Awake()
+    {
+        _cloneParents = IngameUIManager.Instance.CloneParents;
+
+        if (_itemImage != null)
+        {
+            _baseScale = _itemImage.rectTransform.localScale;
+        }
+
+        if (_blur != null)
+        {
+            _blurImage = _blur.GetComponent<Image>();
+
+            if (_blurImage != null)
+            {
+                _originColor = _blurImage.color;
+                _originMat = _blurImage.material;
+            }
+        }
+    }
+
+    protected virtual void OnDisable()
+    {
+        StopPunchAnim();
+    }
+
+    protected void ShowItem()
+    {
+        _itemImage.gameObject.SetActive(true);
+    }
+
+    protected void HideItem()
+    {
+        _itemImage.gameObject.SetActive(false);
+    }
+
+    protected void StopPunchAnim()
+    {
+        _punchTween?.Kill();
+        _punchTween = null;
+
+        if (_itemImage != null)
+        {
+            _itemImage.transform.localScale = _baseScale;
+        }
+    }
+
+    protected void SetDragCloneVisual()
+    {
+        if (_blur == null)
+        {
+            return;
+        }
+
+        _blur.SetActive(false);
+    }
+
+    private void SetImageAndName(BaseItemDataSO itemData)
+    {
+        _itemImage.sprite = itemData.ItemIcon;
+        _itemName.text = itemData.ItemName;
+        _nameBackGround.SetActive(true);
+    }
+
+    private void SetAmount(int amount)
+    {
+        _itemAmount.text = amount > 1 ? amount.ToString() : null;
+        _countBackGround.SetActive(amount > 1);
+        _remainingUse.gameObject.SetActive(false);
+    }
+
+    private void SetRemainingUse(float remainingUse, float maxUse)
+    {
+        _remainingUse.gameObject.SetActive(true);
+        _countBackGround.SetActive(false);
+
+        float width = _remainingUse.rectTransform.rect.width;
+        float ratio = Mathf.Clamp01(remainingUse / maxUse);
+        float padding = width * (1f - ratio);
+
+        _remainingUse.padding = new Vector4(0, 0, padding, 0);
+    }
+
+    protected void ClearBaseSlot()
+    {
+        StopPunchAnim();
+        _itemImage.sprite = null;
+        _itemName.text = null;
+        _itemAmount.text = null;
+        _nameBackGround.SetActive(false);
+        _countBackGround.SetActive(false);
+        _remainingUse.gameObject.SetActive(false);
+        _remainingUse.padding = Vector4.zero;
+        HideItem();
+    }
+
+    protected virtual void OnCtrlClick() { }
+
+    #region 외부 호출 함수
+    public virtual void SetIndex(int index)
+    {
+        _slotIndex = index;
+    }
+
+    public void SetSlot(ItemInstance itemInstance)
+    {
+        SetImageAndName(itemInstance.ItemData);
+
+        if (itemInstance.ItemData is ConsumableItemDataSO consumable && consumable.ReusableCount > 0)
+        {
+            SetRemainingUse(itemInstance.RemainingUse, consumable.ReusableCount);
+        }
+        else
+        {
+            SetAmount(itemInstance.Amount);
+        }
+
+        ShowItem();
+    }
+
+    public void PlayPunchAnim()
+    {
+        if (_itemImage == null)
+        {
+            return;
+        }
+
+        StopPunchAnim();
+
+        _punchTween = _itemImage.rectTransform.DOPunchScale(new Vector3(_punchValue, _punchValue, _punchValue), _punchDuration, _vibrato, _elasticity);
+    }
+
+    public void SetSlotCollection(ISlotCollection collection)
+    {
+        _slotCollection = collection;
+    }
+    #endregion
+
+    #region UI 이벤트 함수
+    public virtual void OnPointerClick(PointerEventData eventData)
+    {
+        if (!_canMouseInteract)
+        {
+            return;
+        }
+
+        if (eventData.button != PointerEventData.InputButton.Left)
+        {
+            return;
+        }
+
+        Keyboard keyboard = Keyboard.current;
+
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        bool isCtrlPressed = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
+
+        if (!isCtrlPressed)
+        {
+            // 추후에 아이템 정보 UI 패널을 여기서 켜줘야할듯??
+            PlayPunchAnim();
+            return;
+        }
+
+        foreach (var key in keyboard.allKeys)
+        {
+            if (key == null || !key.isPressed)
+            {
+                continue;
+            }
+
+            if (key == keyboard.leftCtrlKey || key == keyboard.rightCtrlKey)
+            {
+                continue;
+            }
+
+            return;
+        }
+
+        OnCtrlClick();
+    }
+
+    public virtual void OnBeginDrag(PointerEventData eventData)
+    {
+        if (!_canMouseInteract)
+        {
+            return;
+        }
+
+        if (eventData.button != PointerEventData.InputButton.Left)
+        {
+            return;
+        }
+
+        if (_cloneParents == null)
+        {
+            return;
+        }
+
+        _dragClone = Instantiate(this.gameObject, _cloneParents);
+
+        UI_SlotBase clone = _dragClone.GetComponent<UI_SlotBase>();
+
+        if (clone != null)
+        {
+            clone.SetDragCloneVisual();
+        }
+
+        CanvasGroup canvasGroup = _dragClone.GetComponent<CanvasGroup>();
+
+        if (canvasGroup != null)
+        {
+            canvasGroup.blocksRaycasts = false;
+            canvasGroup.interactable = false;
+            canvasGroup.alpha = _cloneAlphaValue;
+        }
+    }
+
+    public virtual void OnDrag(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left)
+        {
+            return;
+        }
+
+        if (_dragClone == null)
+        {
+            return;
+        }
+
+        _dragClone.transform.position = eventData.position;
+    }
+
+    public virtual void OnEndDrag(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left)
+        {
+            return;
+        }
+
+        if (_dragClone != null)
+        {
+            Destroy(_dragClone);
+            _dragClone = null;
+        }
+    }
+
+    public virtual void OnDrop(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left)
+        {
+            return;
+        }
+
+        if (eventData.pointerDrag == null)
+        {
+            return;
+        }
+
+        UI_SlotBase sourceSlot = eventData.pointerDrag.GetComponent<UI_SlotBase>();
+
+        if (sourceSlot == null)
+        {
+            return;
+        }
+
+        if (!sourceSlot._canMouseInteract)
+        {
+            return;
+        }
+
+        if (ItemTransferHandler.Instance != null)
+        {
+            ItemTransferHandler.Instance.MoveItem(sourceSlot.SlotCollection, sourceSlot.SlotIndex, SlotCollection, SlotIndex);
+        }
+    }
+
+    public virtual void OnPointerEnter(PointerEventData eventData)
+    {
+        _blurImage.color = new Color32(100, 100, 100, 255);
+        _blurImage.material = null;
+    }
+
+    public virtual void OnPointerExit(PointerEventData eventData)
+    {
+        _blurImage.color = _originColor;
+        _blurImage.material = _originMat;
+    }
+    #endregion
+}

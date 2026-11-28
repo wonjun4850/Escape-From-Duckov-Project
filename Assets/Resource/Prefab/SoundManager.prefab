@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4320073704566492326
 Transform:
   m_ObjectHideFlags: 0
@@ -274,6 +274,14 @@ MonoBehaviour:
     _clip: {fileID: 8300000, guid: dff7fde855ad0a24bb068aa3dd472443, type: 3}
     _volume: 0.6
     _description: "\uC778\uBCA4\uD1A0\uB9AC \uB2EB\uC558\uC744\uB54C"
+  - _name: Map_Open
+    _clip: {fileID: 8300000, guid: cd8b42642c278c44e8717aed2dd77e87, type: 3}
+    _volume: 0.6
+    _description: "\uB9F5 \uC5F4\uC5C8\uC744 \uB54C"
+  - _name: Map_Close
+    _clip: {fileID: 8300000, guid: e9b19495a33f3d145b48b4d2bc5d9800, type: 3}
+    _volume: 0.6
+    _description: "\uB9F5 \uB2EB\uC558\uC744 \uB54C"
 --- !u!1 &4914877735059146590
 GameObject:
   m_ObjectHideFlags: 0

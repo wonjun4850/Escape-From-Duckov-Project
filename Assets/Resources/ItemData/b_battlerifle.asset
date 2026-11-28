@@ -19,6 +19,6 @@ MonoBehaviour:
   _itemPrice: 60
   _itemWeight: 0.03
   _maxStackSize: 240
-  _itemIcon: {fileID: 0}
+  _itemIcon: {fileID: 21300000, guid: d88a2c5fb6a2af4489da52871e923a9d, type: 3}
   _itemPrefab: {fileID: 0}
   _ammoType: 4

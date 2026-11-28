@@ -5,10 +5,6 @@ using UnityEngine;
 public class Interaction : MonoBehaviour
 {
     #region 인스펙터
-    [Header("테스트 용")]
-    [SerializeField] private bool _isTest = true;
-    [SerializeField] private UI_InteractableMarker _markerUI;
-
     [Header("감지 범위 콜라이더 참조")]
     [SerializeField] private SphereCollider _detectionCollider;
 
@@ -40,23 +36,7 @@ public class Interaction : MonoBehaviour
 
     private void Update()
     {
-        UpdateCurrentInteractableTarget();
-
-        if (!_isTest)
-        {
-            return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            Interact();
-        }
-
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            _markerUI.SetUp(this);
-        }
-        
+        UpdateCurrentInteractableTarget();   
     }
 
     private void UpdateCurrentInteractableTarget()
@@ -107,26 +87,15 @@ public class Interaction : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void Interact()
+    public bool TryInteract()
     {
         if (_currentTarget == null)
-        {
-            return;
-        }
-
-        _currentTarget.Interact();
-    }
-
-    public bool IsWithinInteractionRange(Transform target)
-    {
-        if (target == null)
         {
             return false;
         }
 
-        float distance = Vector3.Distance(this.transform.position, target.position);
-
-        return distance <= _interactionRange;
+        _currentTarget.Interact();
+        return true;
     }
     #endregion
 

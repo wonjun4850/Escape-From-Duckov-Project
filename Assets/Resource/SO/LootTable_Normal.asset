@@ -12,36 +12,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0649eaf84080fea4f9bb150aa3b58597, type: 3}
   m_Name: LootTable_Normal
   m_EditorClassIdentifier: 
-  _lootItems:
+  _randomLootItems:
   - itemData: {fileID: 11400000, guid: 2f6230052a408c04ba9cb19fd01830a4, type: 2}
-    weight: 22.5
+    weight: 20
     minAmount: 1
-    maxAmount: 3
+    maxAmount: 2
   - itemData: {fileID: 11400000, guid: ae6a3e4d3ddd9ba48bb29d2acc52f906, type: 2}
-    weight: 22.5
+    weight: 20
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: be27292016615194fa1e773d1cae3e4a, type: 2}
-    weight: 22.5
+    weight: 20
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: ad6b38a3c6541b445aa4a0d1366bd112, type: 2}
-    weight: 22.5
+    weight: 20
     minAmount: 1
-    maxAmount: 3
+    maxAmount: 2
   - itemData: {fileID: 11400000, guid: 9d233944b42f0f84ca11fbee1f20a6d8, type: 2}
-    weight: 4
+    weight: 10
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: d193c544111c8b3448984d000ad970cf, type: 2}
-    weight: 3
+    weight: 5
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: 3bab2571ddd30b546aab5613afc39457, type: 2}
-    weight: 2.5
+    weight: 4
     minAmount: 1
     maxAmount: 1
   - itemData: {fileID: 11400000, guid: 06c4a15e0ac9f8d42892a71d216b0ff2, type: 2}
-    weight: 0.5
+    weight: 1
     minAmount: 1
     maxAmount: 1
+  _fixedLootItems: []

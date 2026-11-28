@@ -20,7 +20,7 @@ MonoBehaviour:
   _itemPrice: 1775
   _itemWeight: 3.57
   _maxStackSize: 1
-  _itemIcon: {fileID: 0}
+  _itemIcon: {fileID: 21300000, guid: 64bb30561ad46c344a1e1a11e9bcf556, type: 3}
   _itemPrefab: {fileID: 0}
   _equipmentSlot: 4
   _armorValue: 5
