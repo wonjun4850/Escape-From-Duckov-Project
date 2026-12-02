@@ -73,6 +73,22 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
     public IReadOnlyList<ItemInstance> GeneratedItem => _generatedItem;
     public IReadOnlyList<ELootSearchState> SearchStates => _searchStates;
     public int SlotCount => _slotCount;
+
+    public int UsedSlotCount
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < _generatedItem.Count; i++)
+            {
+                if (_generatedItem[i] != null)
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
     #endregion
 
     private void Awake()

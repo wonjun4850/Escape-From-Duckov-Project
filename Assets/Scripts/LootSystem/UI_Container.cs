@@ -16,7 +16,7 @@ public class UI_Container : MonoBehaviour
     [Header("컨테이너 정보")]
     [SerializeField] private TextMeshProUGUI _headerText;
     [SerializeField] private TextMeshProUGUI _middleText;
-    [SerializeField] private TextMeshProUGUI _countOfTotalText;
+    [SerializeField] private TextMeshProUGUI _countText;
 
     [Header("서칭시간SO 참조")]
     [SerializeField] private SearchTimeSettingSO _searchTimeSettingSO;
@@ -211,6 +211,7 @@ public class UI_Container : MonoBehaviour
     private void SlotChanged(int index)
     {
         RefreshSlot(_currentContainer, index);
+        UpdateCurrentItemCount();
     }
 
     private void ShowTransition()
@@ -239,6 +240,16 @@ public class UI_Container : MonoBehaviour
         });
     }
 
+    private void UpdateCurrentItemCount()
+    {
+        if (_currentContainer == null)
+        {
+            return;
+        }
+
+        _countText.text = $"( {_currentContainer.UsedSlotCount} / {_currentContainer.SlotCount} )";
+    }
+
     #region 외부 호출 함수
     public void Open(LootContainer container)
     {
@@ -265,21 +276,8 @@ public class UI_Container : MonoBehaviour
 
         _headerText.text = container.ObjectName;
         _middleText.text = container.ObjectName;
-
-        int lootItemCount = 0;
-
-        foreach (var item in container.GeneratedItem)
-        {
-            if (item != null)
-            {
-                lootItemCount++;
-            }
-        }
-
-        _countOfTotalText.text = $"( {lootItemCount} / {_slots.Count} )";
-
+        UpdateCurrentItemCount();
         ShowTransition();
-
         SearchItemAsync(_token, container).Forget();
     }
 

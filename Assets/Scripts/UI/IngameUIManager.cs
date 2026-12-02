@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,7 +14,8 @@ public class IngameUIManager : MonoBehaviour
     [Header("Panel 연결")]
     [SerializeField] private UI_HUDTransition _hudTransition;
     [SerializeField] private UI_PausePanel _pausePanel;
-    [SerializeField] private UI_Inventory _inventory;
+    [SerializeField] private UI_Inventory _uiInventory;
+    [SerializeField] private UI_InventoryWeight _uiInventoryWeight;
     [SerializeField] private UI_Map _mapPanel;
     [SerializeField] private UI_QuestTransition _questTransition;
 
@@ -34,6 +33,7 @@ public class IngameUIManager : MonoBehaviour
     private Interaction _interaction;
     public event Action OnInventoryOpened;
     public event Action OnInventoryClosed;
+    private Player _player;
     #endregion
 
     #region 프로퍼티
@@ -64,6 +64,20 @@ public class IngameUIManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    private void OnDisable()
+    {
+        if (ItemTransferHandler.Instance != null)
+        {
+            ItemTransferHandler.Instance.OnItemTransferCompleted -= UpdateInventoryInfoUI;
+        }
+    }
+
+    private void UpdateInventoryInfoUI()
+    {
+        _uiInventory.UpdateCashAmount(_player.TotalCashAmount);
+        _uiInventoryWeight.UpdateWeight(_player.CurrentWeight, _player.MaxCarryWeight);
+    }
+
     void Start()
     {
         _canvasHUD_Camera.enabled = true;
@@ -72,7 +86,7 @@ public class IngameUIManager : MonoBehaviour
         _canvasPopup.enabled = true;
 
         _pausePanel.gameObject.SetActive(false);
-        _inventory.gameObject.SetActive(false);
+        _uiInventory.gameObject.SetActive(false);
         _questTransition.gameObject.SetActive(false);
         _mapPanel.gameObject.SetActive(false);
 
@@ -101,13 +115,14 @@ public class IngameUIManager : MonoBehaviour
 
     private void OpenInventory()
     {
-        _inventory.Open();
+        UpdateInventoryInfoUI();
+        _uiInventory.Open();
         OnInventoryOpened?.Invoke();
     }
 
     private void CloseInventory()
     {
-        _inventory.Close();
+        _uiInventory.Close();
         OnInventoryClosed?.Invoke();
     }
 
@@ -170,7 +185,7 @@ public class IngameUIManager : MonoBehaviour
             return;
         }
 
-        if (_inventory.gameObject.activeSelf)
+        if (_uiInventory.gameObject.activeSelf)
         {
             CloseInventory();
             _hudTransition.Show();
@@ -202,7 +217,7 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnInventoryCancel()
     {
-        if (_inventory.gameObject.activeSelf)
+        if (_uiInventory.gameObject.activeSelf)
         {
             CloseInventory();
             _hudTransition.Show();
@@ -243,6 +258,7 @@ public class IngameUIManager : MonoBehaviour
             return;
         }
 
+        _player = player;
         _playerMovement = player.Movement;
         _interaction = player.Interaction;
 
@@ -262,8 +278,14 @@ public class IngameUIManager : MonoBehaviour
             s.Setup(player.Survival);
         }
 
-        _inventory.Setup(player.Inventory);
+        _uiInventory.Setup(player.Inventory);
         GetComponentInChildren<UI_InteractableMarker>(true)?.Setup(player.Interaction);
+
+        if (ItemTransferHandler.Instance != null)
+        {
+            ItemTransferHandler.Instance.OnItemTransferCompleted -= UpdateInventoryInfoUI;
+            ItemTransferHandler.Instance.OnItemTransferCompleted += UpdateInventoryInfoUI;
+        }
     }
 
     public void RegisterCamera(IngameCamera ingameCamera)
@@ -298,7 +320,7 @@ public class IngameUIManager : MonoBehaviour
 
     public void SetQuickMoveTarget(ISlotCollection target)
     {
-        _inventory.SetQuickMoveTarget(target);
+        _uiInventory.SetQuickMoveTarget(target);
     }
     #endregion
 }

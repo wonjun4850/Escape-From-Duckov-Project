@@ -17,15 +17,16 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     [SerializeField] protected RectMask2D _remainingUse;
 
     [Header("아이템 이미지 펀치 연출 설정")]
+    [SerializeField] protected bool _useEffect = true;
     [SerializeField] protected float _punchValue = 0.2f;
     [SerializeField] protected float _punchDuration = 0.3f;
     [SerializeField] protected int _vibrato = 2;
     [SerializeField] protected float _elasticity = 1.0f;
 
     [Header("클론(드래그기능) 설정")]
-    [SerializeField] protected Transform _cloneParents;
+    [SerializeField] protected bool _useClone = true;
     [SerializeField] protected float _cloneAlphaValue = 0.6f;
-    [SerializeField] protected GameObject _blur;
+    [SerializeField] protected Image _blurImage;
     #endregion
 
     #region 내부 변수
@@ -34,41 +35,46 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     protected GameObject _dragClone;
     protected Color _originColor;
     protected Material _originMat;
-    protected Image _blurImage;
     protected int _slotIndex;
     protected ISlotCollection _slotCollection;
     protected bool _canMouseInteract = true;
+    protected Transform _cloneParents;
     #endregion
 
     #region 프로퍼티
     public int SlotIndex => _slotIndex;
     public ISlotCollection SlotCollection => _slotCollection;
+    public static UI_SlotBase HoveredSlot { get; private set; }
     #endregion
 
     protected virtual void Awake()
     {
-        _cloneParents = IngameUIManager.Instance.CloneParents;
+        if (_useClone)
+        {
+            _cloneParents = IngameUIManager.Instance.CloneParents;
+        }
 
         if (_itemImage != null)
         {
             _baseScale = _itemImage.rectTransform.localScale;
         }
 
-        if (_blur != null)
+        if (_blurImage != null)
         {
-            _blurImage = _blur.GetComponent<Image>();
-
-            if (_blurImage != null)
-            {
-                _originColor = _blurImage.color;
-                _originMat = _blurImage.material;
-            }
+            _originColor = _blurImage.color;
+            _originMat = _blurImage.material;
         }
     }
 
     protected virtual void OnDisable()
     {
         StopPunchAnim();
+
+        if (_dragClone != null)
+        {
+            Destroy(_dragClone);
+            _dragClone = null;
+        }
     }
 
     protected void ShowItem()
@@ -83,6 +89,11 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
     protected void StopPunchAnim()
     {
+        if (!_useEffect)
+        {
+            return;
+        }
+
         _punchTween?.Kill();
         _punchTween = null;
 
@@ -94,12 +105,12 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
     protected void SetDragCloneVisual()
     {
-        if (_blur == null)
+        if (_blurImage == null)
         {
             return;
         }
 
-        _blur.SetActive(false);
+        _blurImage.gameObject.SetActive(false);
     }
 
     private void SetImageAndName(BaseItemDataSO itemData)
@@ -141,15 +152,20 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         HideItem();
     }
 
-    protected virtual void OnCtrlClick() { }
+    protected virtual void OnQuickMoveItem() { }
 
     #region 외부 호출 함수
+    public void QuickMove()
+    {
+        OnQuickMoveItem();
+    }
+
     public virtual void SetIndex(int index)
     {
         _slotIndex = index;
     }
 
-    public void SetSlot(ItemInstance itemInstance)
+    public virtual void SetSlot(ItemInstance itemInstance)
     {
         SetImageAndName(itemInstance.ItemData);
 
@@ -167,6 +183,11 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
     public void PlayPunchAnim()
     {
+        if (!_useEffect)
+        {
+            return;
+        }
+
         if (_itemImage == null)
         {
             return;
@@ -196,38 +217,8 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             return;
         }
 
-        Keyboard keyboard = Keyboard.current;
-
-        if (keyboard == null)
-        {
-            return;
-        }
-
-        bool isCtrlPressed = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
-
-        if (!isCtrlPressed)
-        {
-            // 추후에 아이템 정보 UI 패널을 여기서 켜줘야할듯??
-            PlayPunchAnim();
-            return;
-        }
-
-        foreach (var key in keyboard.allKeys)
-        {
-            if (key == null || !key.isPressed)
-            {
-                continue;
-            }
-
-            if (key == keyboard.leftCtrlKey || key == keyboard.rightCtrlKey)
-            {
-                continue;
-            }
-
-            return;
-        }
-
-        OnCtrlClick();
+        PlayPunchAnim();
+        // 추후에 아이템 정보 UI 패널을 여기서 켜줘야할듯??
     }
 
     public virtual void OnBeginDrag(PointerEventData eventData)
@@ -243,6 +234,11 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         }
 
         if (_cloneParents == null)
+        {
+            return;
+        }
+
+        if (!_useClone)
         {
             return;
         }
@@ -327,14 +323,27 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
     public virtual void OnPointerEnter(PointerEventData eventData)
     {
-        _blurImage.color = new Color32(100, 100, 100, 255);
-        _blurImage.material = null;
+        HoveredSlot = this;
+
+        if (_blurImage != null)
+        {
+            _blurImage.color = new Color32(120, 120, 120, 255);
+            _blurImage.material = null;
+        }
     }
 
     public virtual void OnPointerExit(PointerEventData eventData)
     {
-        _blurImage.color = _originColor;
-        _blurImage.material = _originMat;
+        if (HoveredSlot == this)
+        {
+            HoveredSlot = null;
+        }
+
+        if (_blurImage != null)
+        {
+            _blurImage.color = _originColor;
+            _blurImage.material = _originMat;
+        }
     }
     #endregion
 }

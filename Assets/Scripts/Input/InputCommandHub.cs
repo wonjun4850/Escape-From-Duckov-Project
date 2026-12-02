@@ -67,6 +67,28 @@ public class InputCommandHub : MonoBehaviour
         _dispatcher.OnInventoryCancel += HandleInventoryCancel;
         _dispatcher.OnMapCancel += HandleMapCancel;
         _dispatcher.OnQuestCancel += HandleQuestCancel;
+        _dispatcher.OnMeleeSlot += HandleMeleeSlot;
+        _dispatcher.OnWeaponSlot1 += HandleWeaponSlot1;
+        _dispatcher.OnWeaponSlot2 += HandleWeaponSlot2;
+        _dispatcher.OnQuickSlot3 += HandleQuickSlot3;
+        _dispatcher.OnQuickSlot4 += HandleQuickSlot4;
+        _dispatcher.OnQuickSlot5 += HandleQuickSlot5;
+        _dispatcher.OnQuickSlot6 += HandleQuickSlot6;
+        _dispatcher.OnQuickSlot7 += HandleQuickSlot7;
+        _dispatcher.OnQuickSlot8 += HandleQuickSlot8;
+        _dispatcher.OnCancelAction += HandleCancelAction;
+        _dispatcher.OnQuickMoveItem += HandleQuickMoveItem;
+        _dispatcher.OnDropItem += HandleDropItem;
+        _dispatcher.OnUseItem += HandleUseItem;
+        _dispatcher.OnQuickSlotRegister3 += HandleQuickSlotRegister3;
+        _dispatcher.OnQuickSlotRegister4 += HandleQuickSlotRegister4;
+        _dispatcher.OnQuickSlotRegister5 += HandleQuickSlotRegister5;
+        _dispatcher.OnQuickSlotRegister6 += HandleQuickSlotRegister6;
+        _dispatcher.OnQuickSlotRegister7 += HandleQuickSlotRegister7;
+        _dispatcher.OnQuickSlotRegister8 += HandleQuickSlotRegister8;
+        
+        
+
 
         if (_showBindLog)
         {
@@ -93,6 +115,25 @@ public class InputCommandHub : MonoBehaviour
         _dispatcher.OnInventoryCancel -= HandleInventoryCancel;
         _dispatcher.OnMapCancel -= HandleMapCancel;
         _dispatcher.OnQuestCancel -= HandleQuestCancel;
+        _dispatcher.OnMeleeSlot -= HandleMeleeSlot;
+        _dispatcher.OnWeaponSlot1 -= HandleWeaponSlot1;
+        _dispatcher.OnWeaponSlot2 -= HandleWeaponSlot2;
+        _dispatcher.OnQuickSlot3 -= HandleQuickSlot3;
+        _dispatcher.OnQuickSlot4 -= HandleQuickSlot4;
+        _dispatcher.OnQuickSlot5 -= HandleQuickSlot5;
+        _dispatcher.OnQuickSlot6 -= HandleQuickSlot6;
+        _dispatcher.OnQuickSlot7 -= HandleQuickSlot7;
+        _dispatcher.OnQuickSlot8 -= HandleQuickSlot8;
+        _dispatcher.OnCancelAction -= HandleCancelAction;
+        _dispatcher.OnQuickMoveItem -= HandleQuickMoveItem;
+        _dispatcher.OnDropItem -= HandleDropItem;
+        _dispatcher.OnUseItem -= HandleUseItem;
+        _dispatcher.OnQuickSlotRegister3 -= HandleQuickSlotRegister3;
+        _dispatcher.OnQuickSlotRegister4 -= HandleQuickSlotRegister4;
+        _dispatcher.OnQuickSlotRegister5 -= HandleQuickSlotRegister5;
+        _dispatcher.OnQuickSlotRegister6 -= HandleQuickSlotRegister6;
+        _dispatcher.OnQuickSlotRegister7 -= HandleQuickSlotRegister7;
+        _dispatcher.OnQuickSlotRegister8 -= HandleQuickSlotRegister8;
 
         if (_showBindLog)
         {
@@ -185,6 +226,104 @@ public class InputCommandHub : MonoBehaviour
     {
         Execute("Ui.QuestCancel");
     }
+
+    private void HandleQuickMoveItem()
+    {
+        Execute("Ui.QuickMoveItem");
+    }
+
+    private void HandleDropItem()
+    {
+        Execute("Ui.DropItem");
+    }
+
+    private void HandleQuickSlot3()
+    {
+        Execute("Player.QuickSlot3");
+    }
+
+    private void HandleQuickSlot4()
+    {
+        Execute("Player.QuickSlot4");
+    }
+
+    private void HandleQuickSlot5()
+    {
+        Execute("Player.QuickSlot5");
+    }
+
+    private void HandleQuickSlot6()
+    {
+        Execute("Player.QuickSlot6");
+    }
+
+    private void HandleQuickSlot7()
+    {
+        Execute("Player.QuickSlot7");
+    }
+
+    private void HandleQuickSlot8()
+    {
+        Execute("Player.QuickSlot8");
+    }
+
+    private void HandleQuickSlotRegister3()
+    {
+        Execute("Ui.QuickSlotRegister3");
+    }
+
+    private void HandleQuickSlotRegister4()
+    {
+        Execute("Ui.QuickSlotRegister4");
+    }
+
+    private void HandleQuickSlotRegister5()
+    {
+        Execute("Ui.QuickSlotRegister5");
+    }
+
+    private void HandleQuickSlotRegister6()
+    {
+        Execute("Ui.QuickSlotRegister6");
+    }
+
+    private void HandleQuickSlotRegister7()
+    {
+        Execute("Ui.QuickSlotRegister7");
+    }
+
+    private void HandleQuickSlotRegister8()
+    {
+        Execute("Ui.QuickSlotRegister8");
+    }
+
+
+    // 여기 아래에서 부터 미구현
+
+    private void HandleMeleeSlot()
+    {
+        Execute("Player.MeleeSlot");
+    }
+
+    private void HandleWeaponSlot1()
+    {
+        Execute("Player.WeaponSlot1");
+    }
+
+    private void HandleWeaponSlot2()
+    {
+        Execute("Player.WeaponSlot2");
+    }       
+
+    private void HandleCancelAction()
+    {
+        Execute("Player.CancelAction");
+    }
+
+    private void HandleUseItem()
+    {
+        Execute("Ui.UseItem");
+    }    
     #endregion
 
     private void Execute(string key)

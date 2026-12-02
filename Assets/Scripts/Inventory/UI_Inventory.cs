@@ -1,6 +1,8 @@
-using System.Collections.Generic;
-using UnityEngine;
 using DG.Tweening;
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 
 public class UI_Inventory : MonoBehaviour
 {
@@ -20,6 +22,13 @@ public class UI_Inventory : MonoBehaviour
 
     [Header("시간 설정")]
     [SerializeField] private float _duration = 0.25f;
+
+    [Header("버튼 참조")]
+    [SerializeField] private GameObject _arrangeButton;
+
+    [Header("수량 갱신")]
+    [SerializeField] private TextMeshProUGUI _countText;
+    [SerializeField] private TextMeshProUGUI _cashText;
     #endregion
 
     #region 내부 변수
@@ -85,6 +94,7 @@ public class UI_Inventory : MonoBehaviour
     private void SlotChanged(int index)
     {
         RefreshSlot(_inventory, index);
+        UpdateInventoryInfo();
     }
 
     private void RefreshSlot(Inventory inventory, int index)
@@ -109,6 +119,16 @@ public class UI_Inventory : MonoBehaviour
             slot.SetSlot(item);
         }
     }
+
+    private void UpdateInventoryInfo()
+    {
+        if (_inventory == null)
+        {
+            return;
+        }
+
+        _countText.text = $"( {_inventory.UsedSlotCount} / {_inventory.SlotCount} )";
+    }
     #endregion
 
     #region 화면 연출
@@ -120,6 +140,7 @@ public class UI_Inventory : MonoBehaviour
         CursorManager.Instance.SetCursorByScene("Ui");
         SoundManager.Instance.PlaySFX("Inventory_Open");
 
+        UpdateInventoryInfo();
         gameObject.SetActive(true);
 
         _canvasGroup.alpha = 0f;
@@ -192,6 +213,21 @@ public class UI_Inventory : MonoBehaviour
     public void SetQuickMoveTarget(ISlotCollection target)
     {
         _quickMoveTarget = target;
+    }
+
+    public void UpdateCashAmount(int cashAmount)
+    {
+        _cashText.text = cashAmount.ToString("N0");
+    }
+    #endregion
+
+    #region 버튼 함수
+    public void OnClickArrangeButton()
+    {
+        if (_inventory.CanArrange)
+        {
+            _inventory.Arrange();
+        }
     }
     #endregion
 }

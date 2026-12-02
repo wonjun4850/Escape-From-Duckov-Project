@@ -36,7 +36,6 @@ public class InputDispatcher : MonoBehaviour
     public event Action OnMap;
     public event Action OnInventory;
     public event Action OnQuest;
-    public event Action OnDiscard;
     public event Action OnMeleeSlot;
     public event Action OnWeaponSlot1;
     public event Action OnWeaponSlot2;
@@ -47,12 +46,22 @@ public class InputDispatcher : MonoBehaviour
     public event Action OnQuickSlot7;
     public event Action OnQuickSlot8;
     public event Action OnPause;
+    public event Action OnCancelAction;
 
     // UI 액션
     public event Action OnPauseCancel;
     public event Action OnInventoryCancel;
     public event Action OnMapCancel;
     public event Action OnQuestCancel;
+    public event Action OnQuickMoveItem;
+    public event Action OnDropItem;
+    public event Action OnUseItem;
+    public event Action OnQuickSlotRegister3;
+    public event Action OnQuickSlotRegister4;
+    public event Action OnQuickSlotRegister5;
+    public event Action OnQuickSlotRegister6;
+    public event Action OnQuickSlotRegister7;
+    public event Action OnQuickSlotRegister8;
 
     // 로비 액션
     public event Action OnPressAnyKey;
@@ -145,7 +154,6 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ingame.Map.performed += OnMapPerformed;
         _inputActions.Ingame.Inventory.performed += OnInventoryPerformed;
         _inputActions.Ingame.Quest.performed += OnQuestPerformed;
-        _inputActions.Ingame.Discard.performed += OnDiscardPerformed;
         _inputActions.Ingame.MeleeSlot.performed += OnMeleeSlotPerformed;
         _inputActions.Ingame.WeaponSlot1.performed += OnWeaponSlot1Performed;
         _inputActions.Ingame.WeaponSlot2.performed += OnWeaponSlot2Performed;
@@ -156,10 +164,20 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ingame.QuickSlot7.performed += OnQuickSlot7Performed;
         _inputActions.Ingame.QuickSlot8.performed += OnQuickSlot8Performed;
         _inputActions.Ingame.Pause.performed += OnPausePerformed;
+        _inputActions.Ingame.CancelAction.performed += OnCancelActionPerformed;
         _inputActions.Ui.PauseCancel.performed += OnPauseCancelPerformed;
         _inputActions.Ui.InventoryCancel.performed += OnInventoryCancelPerformed;
         _inputActions.Ui.MapCancel.performed += OnMapCancelPerformed;
         _inputActions.Ui.QuestCancel.performed += OnQuestCancelPerformed;
+        _inputActions.Ui.QuickMoveItem.performed += OnQuickMoveItemPerformed;
+        _inputActions.Ui.DropItem.performed += OnDropItemPerformed;
+        _inputActions.Ui.UseItem.performed += OnUseItemPerformed;
+        _inputActions.Ui.QuickSlotRegister3.performed += OnQuickSlotRegister3Performed;
+        _inputActions.Ui.QuickSlotRegister4.performed += OnQuickSlotRegister4Performed;
+        _inputActions.Ui.QuickSlotRegister5.performed += OnQuickSlotRegister5Performed;
+        _inputActions.Ui.QuickSlotRegister6.performed += OnQuickSlotRegister6Performed;
+        _inputActions.Ui.QuickSlotRegister7.performed += OnQuickSlotRegister7Performed;
+        _inputActions.Ui.QuickSlotRegister8.performed += OnQuickSlotRegister8Performed;
         _inputActions.Lobby.PressAnyKey.performed += OnPressAnyKeyPerformed;
         _inputActions.Lobby.Back.performed += OnBackPerformed;
 
@@ -192,7 +210,6 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ingame.Map.performed -= OnMapPerformed;
         _inputActions.Ingame.Inventory.performed -= OnInventoryPerformed;
         _inputActions.Ingame.Quest.performed -= OnQuestPerformed;
-        _inputActions.Ingame.Discard.performed -= OnDiscardPerformed;
         _inputActions.Ingame.MeleeSlot.performed -= OnMeleeSlotPerformed;
         _inputActions.Ingame.WeaponSlot1.performed -= OnWeaponSlot1Performed;
         _inputActions.Ingame.WeaponSlot2.performed -= OnWeaponSlot2Performed;
@@ -203,10 +220,20 @@ public class InputDispatcher : MonoBehaviour
         _inputActions.Ingame.QuickSlot7.performed -= OnQuickSlot7Performed;
         _inputActions.Ingame.QuickSlot8.performed -= OnQuickSlot8Performed;
         _inputActions.Ingame.Pause.performed -= OnPausePerformed;
+        _inputActions.Ingame.CancelAction.performed -= OnCancelActionPerformed;
         _inputActions.Ui.PauseCancel.performed -= OnPauseCancelPerformed;
         _inputActions.Ui.InventoryCancel.performed -= OnInventoryCancelPerformed;
         _inputActions.Ui.MapCancel.performed -= OnMapCancelPerformed;
         _inputActions.Ui.QuestCancel.performed -= OnQuestCancelPerformed;
+        _inputActions.Ui.QuickMoveItem.performed -= OnQuickMoveItemPerformed;
+        _inputActions.Ui.DropItem.performed -= OnDropItemPerformed;
+        _inputActions.Ui.UseItem.performed -= OnUseItemPerformed;
+        _inputActions.Ui.QuickSlotRegister3.performed -= OnQuickSlotRegister3Performed;
+        _inputActions.Ui.QuickSlotRegister4.performed -= OnQuickSlotRegister4Performed;
+        _inputActions.Ui.QuickSlotRegister5.performed -= OnQuickSlotRegister5Performed;
+        _inputActions.Ui.QuickSlotRegister6.performed -= OnQuickSlotRegister6Performed;
+        _inputActions.Ui.QuickSlotRegister7.performed -= OnQuickSlotRegister7Performed;
+        _inputActions.Ui.QuickSlotRegister8.performed -= OnQuickSlotRegister8Performed;
         _inputActions.Lobby.PressAnyKey.performed -= OnPressAnyKeyPerformed;
         _inputActions.Lobby.Back.performed -= OnBackPerformed;
 
@@ -363,16 +390,6 @@ public class InputDispatcher : MonoBehaviour
         OnQuest?.Invoke();
     }
 
-    private void OnDiscardPerformed(InputAction.CallbackContext ctx)
-    {
-        if (_showInputLog)
-        {
-            Debug.Log($"Input Discard");
-        }
-
-        OnDiscard?.Invoke();
-    }
-
     private void OnMeleeSlotPerformed(InputAction.CallbackContext ctx)
     {
         if (_showInputLog)
@@ -471,7 +488,17 @@ public class InputDispatcher : MonoBehaviour
         }
 
         OnPause?.Invoke();
-    }    
+    }
+
+    private void OnCancelActionPerformed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input CancelAction");
+        }
+
+        OnCancelAction?.Invoke();
+    }
 
     private void OnPauseCancelPerformed(InputAction.CallbackContext ctx)
     {
@@ -511,6 +538,96 @@ public class InputDispatcher : MonoBehaviour
         }
 
         OnQuestCancel?.Invoke();
+    }
+
+    private void OnQuickMoveItemPerformed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickMoveItem");
+        }
+
+        OnQuickMoveItem?.Invoke();
+    }
+
+    private void OnDropItemPerformed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input DropItem");
+        }
+
+        OnDropItem?.Invoke();
+    }
+
+    private void OnUseItemPerformed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input UseItem");
+        }
+
+        OnUseItem?.Invoke();
+    }
+
+    private void OnQuickSlotRegister3Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister3");
+        }
+
+        OnQuickSlotRegister3?.Invoke();
+    }
+
+    private void OnQuickSlotRegister4Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister4");
+        }
+
+        OnQuickSlotRegister4?.Invoke();
+    }
+
+    private void OnQuickSlotRegister5Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister5");
+        }
+
+        OnQuickSlotRegister5?.Invoke();
+    }
+
+    private void OnQuickSlotRegister6Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister6");
+        }
+
+        OnQuickSlotRegister6?.Invoke();
+    }
+
+    private void OnQuickSlotRegister7Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister7");
+        }
+
+        OnQuickSlotRegister7?.Invoke();
+    }
+
+    private void OnQuickSlotRegister8Performed(InputAction.CallbackContext ctx)
+    {
+        if (_showInputLog)
+        {
+            Debug.Log($"Input QuickSlotRegister8");
+        }
+
+        OnQuickSlotRegister8?.Invoke();
     }
 
     private void OnPressAnyKeyPerformed(InputAction.CallbackContext ctx)

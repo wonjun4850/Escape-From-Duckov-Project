@@ -16,7 +16,7 @@ MonoBehaviour:
   _itemName: "\uD604\uAE08"
   _itemType: 5
   _itemDescription: "\uD604\uAE08 \uC9C0\uD3D0."
-  _itemPrice: 1
+  _itemPrice: 0
   _itemWeight: 0
   _maxStackSize: 9999
   _itemIcon: {fileID: 21300000, guid: 60ec5bc25fd07a94e8f381cc92c7fa71, type: 3}

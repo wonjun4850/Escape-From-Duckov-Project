@@ -11,6 +11,7 @@ public class ItemTransferHandler : MonoBehaviour
 
     #region 내부 변수
     public static ItemTransferHandler Instance { get; private set; }
+    public event System.Action OnItemTransferCompleted;
     #endregion
 
     private void Awake()
@@ -25,6 +26,12 @@ public class ItemTransferHandler : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void Start()
+    {
+        InputCommandHub.Instance.RegisterCommands("Ui.QuickMoveItem", new SimpleCommand(OnQuickMoveItem));
+        InputCommandHub.Instance.RegisterCommands("Ui.DropItem", new SimpleCommand(OnDropItem));
     }
 
     private void OnDestroy()
@@ -44,6 +51,30 @@ public class ItemTransferHandler : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
+
+    private void OnQuickMoveItem()
+    {
+        UI_SlotBase slot = UI_SlotBase.HoveredSlot;
+
+        if (slot == null)
+        {
+            return;
+        }
+
+        slot.QuickMove();
+    }
+
+    private void OnDropItem()
+    {
+        UI_SlotBase slot = UI_SlotBase.HoveredSlot;
+
+        if (slot == null)
+        {
+            return;
+        }
+
+        
     }
 
     #region 외부 호출 함수
@@ -76,6 +107,7 @@ public class ItemTransferHandler : MonoBehaviour
         {
             target.SetItem(targetIndex, sourceItem);
             source.SetItem(sourceIndex, null);
+            OnItemTransferCompleted?.Invoke();
             return;
         }
 
@@ -103,11 +135,13 @@ public class ItemTransferHandler : MonoBehaviour
             }
 
             target.SetItem(targetIndex, targetItem);
+            OnItemTransferCompleted?.Invoke();
             return;
         }
 
         source.SetItem(sourceIndex, targetItem);
         target.SetItem(targetIndex, sourceItem);
+        OnItemTransferCompleted?.Invoke();
     }
 
     public void AutoMoveItem(ISlotCollection source, int sourceIndex, ISlotCollection target)
@@ -128,6 +162,8 @@ public class ItemTransferHandler : MonoBehaviour
         {
             return;
         }
+
+        int totalMovedAmount = 0;
 
         for (int i = 0; i < target.SlotCount; i++)
         {
@@ -152,11 +188,13 @@ public class ItemTransferHandler : MonoBehaviour
             }
 
             sourceItem.Consume(movedAmount);
+            totalMovedAmount += movedAmount;
             target.SetItem(i, targetItem);
 
             if (sourceItem.IsDepleted())
             {
                 source.SetItem(sourceIndex, null);
+                OnItemTransferCompleted?.Invoke();
                 return;
             }
         }
@@ -170,10 +208,16 @@ public class ItemTransferHandler : MonoBehaviour
 
             target.SetItem(i, sourceItem);
             source.SetItem(sourceIndex, null);
+            OnItemTransferCompleted?.Invoke();
             return;
         }
 
         source.SetItem(sourceIndex, sourceItem);
+
+        if (totalMovedAmount > 0)
+        {
+            OnItemTransferCompleted?.Invoke();
+        }
     }
     #endregion
 }

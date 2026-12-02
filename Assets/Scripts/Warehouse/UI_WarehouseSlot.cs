@@ -4,15 +4,11 @@ using UnityEngine;
 
 public class UI_WarehouseSlot : UI_SlotBase
 {
-    #region 인스펙터
-
-    #endregion
-
     #region 내부 변수
     private WarehouseManager _warehouseManager;
     #endregion
 
-    protected override void OnCtrlClick()
+    protected override void OnQuickMoveItem()
     {
         if (_warehouseManager == null)
         {

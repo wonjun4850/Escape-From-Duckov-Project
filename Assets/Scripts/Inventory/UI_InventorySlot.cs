@@ -1,14 +1,10 @@
 public class UI_InventorySlot : UI_SlotBase
 {
-    #region 인스펙터
-
-    #endregion
-
     #region 내부 변수
     private UI_Inventory _inventoryUI;
     #endregion
 
-    protected override void OnCtrlClick()
+    protected override void OnQuickMoveItem()
     {
         _inventoryUI?.QuickMoveItem(SlotIndex);
     }

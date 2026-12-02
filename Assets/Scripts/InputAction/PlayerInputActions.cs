@@ -183,15 +183,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Discard"",
-                    ""type"": ""Button"",
-                    ""id"": ""be0add6b-5dca-4ed5-a972-3d27d8f9bfe3"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
                     ""name"": ""MeleeSlot"",
                     ""type"": ""Button"",
                     ""id"": ""57a8c218-a9d7-46a9-af96-a7c4ee4f6ac8"",
@@ -276,6 +267,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": ""Pause"",
                     ""type"": ""Button"",
                     ""id"": ""69e6480d-3d16-4f8d-919c-84fd5c469282"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CancelAction"",
+                    ""type"": ""Button"",
+                    ""id"": ""c2118a55-a1c7-41ea-88e9-b30667f9583d"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -450,17 +450,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""7f5837a0-dd37-417d-8039-67d647f69544"",
-                    ""path"": ""<Keyboard>/delete"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Discard"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""2db469e5-dde5-4a0d-b06b-b8194f39b2fa"",
                     ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
@@ -557,6 +546,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a24dea2a-dd44-4f03-893c-c1eeaccdc620"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelAction"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -595,6 +595,87 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": ""QuestCancel"",
                     ""type"": ""Button"",
                     ""id"": ""0cb5a6eb-33ae-4486-917f-8b009eb2329f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UseItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""d9566f99-c1c1-4f89-8e02-8cbb577be590"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickMoveItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""389407a0-7187-4ee9-8ad8-beca00169ce5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""DropItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""b8bece0b-17ac-400e-9850-2fca9de6dd39"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister3"",
+                    ""type"": ""Button"",
+                    ""id"": ""1bd677df-a8c3-4a41-b441-05bb9358e041"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister4"",
+                    ""type"": ""Button"",
+                    ""id"": ""293791f5-f94a-4322-890d-d31643020ce5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister5"",
+                    ""type"": ""Button"",
+                    ""id"": ""581b1a8a-cf0a-4800-9034-a4d7089e658b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister6"",
+                    ""type"": ""Button"",
+                    ""id"": ""14361b7a-0b86-48e6-8afa-0ec558cf544a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister7"",
+                    ""type"": ""Button"",
+                    ""id"": ""6849de9d-d25d-43f9-8608-b36fc7326cfb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickSlotRegister8"",
+                    ""type"": ""Button"",
+                    ""id"": ""619a6e04-f9da-4aca-9246-0d4615f2bf23"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -643,6 +724,105 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""QuestCancel"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e8884037-6d87-4f76-8a44-35843c559da7"",
+                    ""path"": ""<Keyboard>/u"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""UseItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9bc4df24-12e7-468b-a289-8bff0b7b1282"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickMoveItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7edc3afd-28df-4c9d-b7a5-b6c90baf57ad"",
+                    ""path"": ""<Keyboard>/delete"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DropItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e1dedc6c-9eab-4e93-94e6-f32a93b01b25"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0a09afa1-0741-4830-a148-bf4e59fea866"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a5cf9416-dc57-4a2f-b1e2-fb4babe77279"",
+                    ""path"": ""<Keyboard>/5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister5"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0becf2ee-916e-4c85-94b3-a413ce1c34c9"",
+                    ""path"": ""<Keyboard>/6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister6"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b58e8f7e-bf97-428f-9800-934436e09143"",
+                    ""path"": ""<Keyboard>/7"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister7"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""47508857-b633-421c-8f1c-c8f99439c32b"",
+                    ""path"": ""<Keyboard>/8"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickSlotRegister8"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -744,7 +924,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Ingame_Map = m_Ingame.FindAction("Map", throwIfNotFound: true);
         m_Ingame_Inventory = m_Ingame.FindAction("Inventory", throwIfNotFound: true);
         m_Ingame_Quest = m_Ingame.FindAction("Quest", throwIfNotFound: true);
-        m_Ingame_Discard = m_Ingame.FindAction("Discard", throwIfNotFound: true);
         m_Ingame_MeleeSlot = m_Ingame.FindAction("MeleeSlot", throwIfNotFound: true);
         m_Ingame_WeaponSlot1 = m_Ingame.FindAction("WeaponSlot1", throwIfNotFound: true);
         m_Ingame_WeaponSlot2 = m_Ingame.FindAction("WeaponSlot2", throwIfNotFound: true);
@@ -755,12 +934,22 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Ingame_QuickSlot7 = m_Ingame.FindAction("QuickSlot7", throwIfNotFound: true);
         m_Ingame_QuickSlot8 = m_Ingame.FindAction("QuickSlot8", throwIfNotFound: true);
         m_Ingame_Pause = m_Ingame.FindAction("Pause", throwIfNotFound: true);
+        m_Ingame_CancelAction = m_Ingame.FindAction("CancelAction", throwIfNotFound: true);
         // Ui
         m_Ui = asset.FindActionMap("Ui", throwIfNotFound: true);
         m_Ui_PauseCancel = m_Ui.FindAction("PauseCancel", throwIfNotFound: true);
         m_Ui_InventoryCancel = m_Ui.FindAction("InventoryCancel", throwIfNotFound: true);
         m_Ui_MapCancel = m_Ui.FindAction("MapCancel", throwIfNotFound: true);
         m_Ui_QuestCancel = m_Ui.FindAction("QuestCancel", throwIfNotFound: true);
+        m_Ui_UseItem = m_Ui.FindAction("UseItem", throwIfNotFound: true);
+        m_Ui_QuickMoveItem = m_Ui.FindAction("QuickMoveItem", throwIfNotFound: true);
+        m_Ui_DropItem = m_Ui.FindAction("DropItem", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister3 = m_Ui.FindAction("QuickSlotRegister3", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister4 = m_Ui.FindAction("QuickSlotRegister4", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister5 = m_Ui.FindAction("QuickSlotRegister5", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister6 = m_Ui.FindAction("QuickSlotRegister6", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister7 = m_Ui.FindAction("QuickSlotRegister7", throwIfNotFound: true);
+        m_Ui_QuickSlotRegister8 = m_Ui.FindAction("QuickSlotRegister8", throwIfNotFound: true);
         // Lobby
         m_Lobby = asset.FindActionMap("Lobby", throwIfNotFound: true);
         m_Lobby_PressAnyKey = m_Lobby.FindAction("PressAnyKey", throwIfNotFound: true);
@@ -857,7 +1046,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Ingame_Map;
     private readonly InputAction m_Ingame_Inventory;
     private readonly InputAction m_Ingame_Quest;
-    private readonly InputAction m_Ingame_Discard;
     private readonly InputAction m_Ingame_MeleeSlot;
     private readonly InputAction m_Ingame_WeaponSlot1;
     private readonly InputAction m_Ingame_WeaponSlot2;
@@ -868,6 +1056,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Ingame_QuickSlot7;
     private readonly InputAction m_Ingame_QuickSlot8;
     private readonly InputAction m_Ingame_Pause;
+    private readonly InputAction m_Ingame_CancelAction;
     /// <summary>
     /// Provides access to input actions defined in input action map "Ingame".
     /// </summary>
@@ -920,10 +1109,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Quest => m_Wrapper.m_Ingame_Quest;
         /// <summary>
-        /// Provides access to the underlying input action "Ingame/Discard".
-        /// </summary>
-        public InputAction @Discard => m_Wrapper.m_Ingame_Discard;
-        /// <summary>
         /// Provides access to the underlying input action "Ingame/MeleeSlot".
         /// </summary>
         public InputAction @MeleeSlot => m_Wrapper.m_Ingame_MeleeSlot;
@@ -963,6 +1148,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Ingame/Pause".
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_Ingame_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "Ingame/CancelAction".
+        /// </summary>
+        public InputAction @CancelAction => m_Wrapper.m_Ingame_CancelAction;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1019,9 +1208,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Quest.started += instance.OnQuest;
             @Quest.performed += instance.OnQuest;
             @Quest.canceled += instance.OnQuest;
-            @Discard.started += instance.OnDiscard;
-            @Discard.performed += instance.OnDiscard;
-            @Discard.canceled += instance.OnDiscard;
             @MeleeSlot.started += instance.OnMeleeSlot;
             @MeleeSlot.performed += instance.OnMeleeSlot;
             @MeleeSlot.canceled += instance.OnMeleeSlot;
@@ -1052,6 +1238,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @CancelAction.started += instance.OnCancelAction;
+            @CancelAction.performed += instance.OnCancelAction;
+            @CancelAction.canceled += instance.OnCancelAction;
         }
 
         /// <summary>
@@ -1093,9 +1282,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Quest.started -= instance.OnQuest;
             @Quest.performed -= instance.OnQuest;
             @Quest.canceled -= instance.OnQuest;
-            @Discard.started -= instance.OnDiscard;
-            @Discard.performed -= instance.OnDiscard;
-            @Discard.canceled -= instance.OnDiscard;
             @MeleeSlot.started -= instance.OnMeleeSlot;
             @MeleeSlot.performed -= instance.OnMeleeSlot;
             @MeleeSlot.canceled -= instance.OnMeleeSlot;
@@ -1126,6 +1312,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @CancelAction.started -= instance.OnCancelAction;
+            @CancelAction.performed -= instance.OnCancelAction;
+            @CancelAction.canceled -= instance.OnCancelAction;
         }
 
         /// <summary>
@@ -1167,6 +1356,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Ui_InventoryCancel;
     private readonly InputAction m_Ui_MapCancel;
     private readonly InputAction m_Ui_QuestCancel;
+    private readonly InputAction m_Ui_UseItem;
+    private readonly InputAction m_Ui_QuickMoveItem;
+    private readonly InputAction m_Ui_DropItem;
+    private readonly InputAction m_Ui_QuickSlotRegister3;
+    private readonly InputAction m_Ui_QuickSlotRegister4;
+    private readonly InputAction m_Ui_QuickSlotRegister5;
+    private readonly InputAction m_Ui_QuickSlotRegister6;
+    private readonly InputAction m_Ui_QuickSlotRegister7;
+    private readonly InputAction m_Ui_QuickSlotRegister8;
     /// <summary>
     /// Provides access to input actions defined in input action map "Ui".
     /// </summary>
@@ -1194,6 +1392,42 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Ui/QuestCancel".
         /// </summary>
         public InputAction @QuestCancel => m_Wrapper.m_Ui_QuestCancel;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/UseItem".
+        /// </summary>
+        public InputAction @UseItem => m_Wrapper.m_Ui_UseItem;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickMoveItem".
+        /// </summary>
+        public InputAction @QuickMoveItem => m_Wrapper.m_Ui_QuickMoveItem;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/DropItem".
+        /// </summary>
+        public InputAction @DropItem => m_Wrapper.m_Ui_DropItem;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister3".
+        /// </summary>
+        public InputAction @QuickSlotRegister3 => m_Wrapper.m_Ui_QuickSlotRegister3;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister4".
+        /// </summary>
+        public InputAction @QuickSlotRegister4 => m_Wrapper.m_Ui_QuickSlotRegister4;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister5".
+        /// </summary>
+        public InputAction @QuickSlotRegister5 => m_Wrapper.m_Ui_QuickSlotRegister5;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister6".
+        /// </summary>
+        public InputAction @QuickSlotRegister6 => m_Wrapper.m_Ui_QuickSlotRegister6;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister7".
+        /// </summary>
+        public InputAction @QuickSlotRegister7 => m_Wrapper.m_Ui_QuickSlotRegister7;
+        /// <summary>
+        /// Provides access to the underlying input action "Ui/QuickSlotRegister8".
+        /// </summary>
+        public InputAction @QuickSlotRegister8 => m_Wrapper.m_Ui_QuickSlotRegister8;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1232,6 +1466,33 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuestCancel.started += instance.OnQuestCancel;
             @QuestCancel.performed += instance.OnQuestCancel;
             @QuestCancel.canceled += instance.OnQuestCancel;
+            @UseItem.started += instance.OnUseItem;
+            @UseItem.performed += instance.OnUseItem;
+            @UseItem.canceled += instance.OnUseItem;
+            @QuickMoveItem.started += instance.OnQuickMoveItem;
+            @QuickMoveItem.performed += instance.OnQuickMoveItem;
+            @QuickMoveItem.canceled += instance.OnQuickMoveItem;
+            @DropItem.started += instance.OnDropItem;
+            @DropItem.performed += instance.OnDropItem;
+            @DropItem.canceled += instance.OnDropItem;
+            @QuickSlotRegister3.started += instance.OnQuickSlotRegister3;
+            @QuickSlotRegister3.performed += instance.OnQuickSlotRegister3;
+            @QuickSlotRegister3.canceled += instance.OnQuickSlotRegister3;
+            @QuickSlotRegister4.started += instance.OnQuickSlotRegister4;
+            @QuickSlotRegister4.performed += instance.OnQuickSlotRegister4;
+            @QuickSlotRegister4.canceled += instance.OnQuickSlotRegister4;
+            @QuickSlotRegister5.started += instance.OnQuickSlotRegister5;
+            @QuickSlotRegister5.performed += instance.OnQuickSlotRegister5;
+            @QuickSlotRegister5.canceled += instance.OnQuickSlotRegister5;
+            @QuickSlotRegister6.started += instance.OnQuickSlotRegister6;
+            @QuickSlotRegister6.performed += instance.OnQuickSlotRegister6;
+            @QuickSlotRegister6.canceled += instance.OnQuickSlotRegister6;
+            @QuickSlotRegister7.started += instance.OnQuickSlotRegister7;
+            @QuickSlotRegister7.performed += instance.OnQuickSlotRegister7;
+            @QuickSlotRegister7.canceled += instance.OnQuickSlotRegister7;
+            @QuickSlotRegister8.started += instance.OnQuickSlotRegister8;
+            @QuickSlotRegister8.performed += instance.OnQuickSlotRegister8;
+            @QuickSlotRegister8.canceled += instance.OnQuickSlotRegister8;
         }
 
         /// <summary>
@@ -1255,6 +1516,33 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuestCancel.started -= instance.OnQuestCancel;
             @QuestCancel.performed -= instance.OnQuestCancel;
             @QuestCancel.canceled -= instance.OnQuestCancel;
+            @UseItem.started -= instance.OnUseItem;
+            @UseItem.performed -= instance.OnUseItem;
+            @UseItem.canceled -= instance.OnUseItem;
+            @QuickMoveItem.started -= instance.OnQuickMoveItem;
+            @QuickMoveItem.performed -= instance.OnQuickMoveItem;
+            @QuickMoveItem.canceled -= instance.OnQuickMoveItem;
+            @DropItem.started -= instance.OnDropItem;
+            @DropItem.performed -= instance.OnDropItem;
+            @DropItem.canceled -= instance.OnDropItem;
+            @QuickSlotRegister3.started -= instance.OnQuickSlotRegister3;
+            @QuickSlotRegister3.performed -= instance.OnQuickSlotRegister3;
+            @QuickSlotRegister3.canceled -= instance.OnQuickSlotRegister3;
+            @QuickSlotRegister4.started -= instance.OnQuickSlotRegister4;
+            @QuickSlotRegister4.performed -= instance.OnQuickSlotRegister4;
+            @QuickSlotRegister4.canceled -= instance.OnQuickSlotRegister4;
+            @QuickSlotRegister5.started -= instance.OnQuickSlotRegister5;
+            @QuickSlotRegister5.performed -= instance.OnQuickSlotRegister5;
+            @QuickSlotRegister5.canceled -= instance.OnQuickSlotRegister5;
+            @QuickSlotRegister6.started -= instance.OnQuickSlotRegister6;
+            @QuickSlotRegister6.performed -= instance.OnQuickSlotRegister6;
+            @QuickSlotRegister6.canceled -= instance.OnQuickSlotRegister6;
+            @QuickSlotRegister7.started -= instance.OnQuickSlotRegister7;
+            @QuickSlotRegister7.performed -= instance.OnQuickSlotRegister7;
+            @QuickSlotRegister7.canceled -= instance.OnQuickSlotRegister7;
+            @QuickSlotRegister8.started -= instance.OnQuickSlotRegister8;
+            @QuickSlotRegister8.performed -= instance.OnQuickSlotRegister8;
+            @QuickSlotRegister8.canceled -= instance.OnQuickSlotRegister8;
         }
 
         /// <summary>
@@ -1473,13 +1761,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnQuest(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Discard" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDiscard(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "MeleeSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -1549,6 +1830,13 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CancelAction" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCancelAction(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Ui" which allows adding and removing callbacks.
@@ -1585,6 +1873,69 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnQuestCancel(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UseItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUseItem(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickMoveItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickMoveItem(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DropItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDropItem(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister4(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister5" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister5(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister6" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister6(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister7" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister7(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickSlotRegister8" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickSlotRegister8(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Lobby" which allows adding and removing callbacks.

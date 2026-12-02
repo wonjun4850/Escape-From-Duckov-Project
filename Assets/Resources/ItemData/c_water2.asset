@@ -26,3 +26,4 @@ MonoBehaviour:
   _hydrationRestore: 40
   _useTime: 1
   _reusableCount: 0
+  _consumableType: 2

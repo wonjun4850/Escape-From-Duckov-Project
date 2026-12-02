@@ -381,7 +381,8 @@ public class GoogleSheetImport : EditorWindow
                     float.TryParse(fields[2].Trim(), out float energyRestore) ? energyRestore : 0f,
                     float.TryParse(fields[3].Trim(), out float hydrationRestore) ? hydrationRestore : 0f,
                     float.TryParse(fields[4].Trim(), out float useTime) ? useTime : 0f,
-                    int.TryParse(fields[5].Trim(), out int reusableCount) ? reusableCount : 0
+                    int.TryParse(fields[5].Trim(), out int reusableCount) ? reusableCount : 0,
+                    Enum.TryParse(fields[6].Trim(), out ConsumableItemDataSO.EConsumableType consumableType) ? consumableType : ConsumableItemDataSO.EConsumableType.None
                     );
 
                 EditorUtility.SetDirty(consumableSO);

@@ -97,15 +97,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Discard",
-                    "type": "Button",
-                    "id": "be0add6b-5dca-4ed5-a972-3d27d8f9bfe3",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "MeleeSlot",
                     "type": "Button",
                     "id": "57a8c218-a9d7-46a9-af96-a7c4ee4f6ac8",
@@ -190,6 +181,15 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "69e6480d-3d16-4f8d-919c-84fd5c469282",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CancelAction",
+                    "type": "Button",
+                    "id": "c2118a55-a1c7-41ea-88e9-b30667f9583d",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -364,17 +364,6 @@
                 },
                 {
                     "name": "",
-                    "id": "7f5837a0-dd37-417d-8039-67d647f69544",
-                    "path": "<Keyboard>/delete",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Discard",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "2db469e5-dde5-4a0d-b06b-b8194f39b2fa",
                     "path": "<Keyboard>/1",
                     "interactions": "",
@@ -471,6 +460,17 @@
                     "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a24dea2a-dd44-4f03-893c-c1eeaccdc620",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CancelAction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -509,6 +509,87 @@
                     "name": "QuestCancel",
                     "type": "Button",
                     "id": "0cb5a6eb-33ae-4486-917f-8b009eb2329f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "UseItem",
+                    "type": "Button",
+                    "id": "d9566f99-c1c1-4f89-8e02-8cbb577be590",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickMoveItem",
+                    "type": "Button",
+                    "id": "389407a0-7187-4ee9-8ad8-beca00169ce5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "DropItem",
+                    "type": "Button",
+                    "id": "b8bece0b-17ac-400e-9850-2fca9de6dd39",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister3",
+                    "type": "Button",
+                    "id": "1bd677df-a8c3-4a41-b441-05bb9358e041",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister4",
+                    "type": "Button",
+                    "id": "293791f5-f94a-4322-890d-d31643020ce5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister5",
+                    "type": "Button",
+                    "id": "581b1a8a-cf0a-4800-9034-a4d7089e658b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister6",
+                    "type": "Button",
+                    "id": "14361b7a-0b86-48e6-8afa-0ec558cf544a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister7",
+                    "type": "Button",
+                    "id": "6849de9d-d25d-43f9-8608-b36fc7326cfb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "QuickSlotRegister8",
+                    "type": "Button",
+                    "id": "619a6e04-f9da-4aca-9246-0d4615f2bf23",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -557,6 +638,105 @@
                     "processors": "",
                     "groups": "",
                     "action": "QuestCancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e8884037-6d87-4f76-8a44-35843c559da7",
+                    "path": "<Keyboard>/u",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "UseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9bc4df24-12e7-468b-a289-8bff0b7b1282",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickMoveItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7edc3afd-28df-4c9d-b7a5-b6c90baf57ad",
+                    "path": "<Keyboard>/delete",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DropItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e1dedc6c-9eab-4e93-94e6-f32a93b01b25",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a09afa1-0741-4830-a148-bf4e59fea866",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a5cf9416-dc57-4a2f-b1e2-fb4babe77279",
+                    "path": "<Keyboard>/5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0becf2ee-916e-4c85-94b3-a413ce1c34c9",
+                    "path": "<Keyboard>/6",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister6",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b58e8f7e-bf97-428f-9800-934436e09143",
+                    "path": "<Keyboard>/7",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister7",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "47508857-b633-421c-8f1c-c8f99439c32b",
+                    "path": "<Keyboard>/8",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickSlotRegister8",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

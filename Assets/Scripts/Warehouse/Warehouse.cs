@@ -57,6 +57,51 @@ public class Warehouse : MonoBehaviour, ISlotCollection
             return count;
         }
     }
+
+    public int CashAmount
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < _warehouseItems.Count; i++)
+            {
+                if (_warehouseItems[i] == null || _warehouseItems[i].ItemData == null)
+                {
+                    continue;
+                }
+
+                if (_warehouseItems[i].ItemData.ItemId == "m_cash")
+                {
+                    count += _warehouseItems[i].Amount;
+                }
+            }
+
+            return count;
+        }
+    }
+
+    public bool CanArrange
+    {
+        get
+        {
+            bool foundEmptySlot = false;
+
+            foreach (ItemInstance item in _warehouseItems)
+            {
+                if (item == null)
+                {
+                    foundEmptySlot = true;
+                }
+
+                else if (foundEmptySlot)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
     #endregion
 
     #region 외부 호출 함수
@@ -82,6 +127,31 @@ public class Warehouse : MonoBehaviour, ISlotCollection
         for (int i = 0; i < amount; i++)
         {
             _warehouseItems.Add(null);
+        }
+    }
+
+    public void Arrange()
+    {
+        int nullCount = 0;
+
+        foreach(ItemInstance item in _warehouseItems)
+        {
+            if (item == null)
+            {
+                nullCount++;
+            }
+        }
+
+        _warehouseItems.RemoveAll(item => item == null);
+
+        for(int i = 0; i < nullCount; i++)
+        {
+            _warehouseItems.Add(null);
+        }
+
+        for (int i = 0; i < _warehouseItems.Count; i++)
+        {
+            OnSlotChanged?.Invoke(i);
         }
     }
     #endregion

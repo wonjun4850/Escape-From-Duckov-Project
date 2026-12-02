@@ -20,9 +20,6 @@ public class UI_ContainerSlot : UI_SlotBase
     private LootManager _lootManager;
     #endregion
 
-    #region 프로퍼티
-    #endregion
-
     protected override void Awake()
     {
         base.Awake();
@@ -39,7 +36,7 @@ public class UI_ContainerSlot : UI_SlotBase
         StopSearch();        
     }
 
-    protected override void OnCtrlClick()
+    protected override void OnQuickMoveItem()
     {
         if (_lootManager == null)
         {

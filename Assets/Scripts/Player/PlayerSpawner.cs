@@ -58,6 +58,11 @@ public class PlayerSpawner : MonoBehaviour
             {
                 _warehouseManager.SetPlayer(player);
             }
+
+            if (QuickSlotManager.Instance != null)
+            {
+                QuickSlotManager.Instance.SetPlayer(player);
+            }
         }
 
         else

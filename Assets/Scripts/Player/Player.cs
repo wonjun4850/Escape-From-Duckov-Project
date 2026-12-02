@@ -34,6 +34,25 @@ public class Player : MonoBehaviour
     public Interaction Interaction => _interaction;
     public Inventory Inventory => _inventory;
     public Warehouse Warehouse => _warehouse;
+
+    public int TotalCashAmount
+    {
+        get
+        {
+            int count = _inventory.CashAmount;
+
+            if (_warehouse != null)
+            {
+                count += _warehouse.CashAmount;
+            }
+
+            return count;
+        }
+    }
+
+    public float CurrentWeight => _inventory.CurrentWeight;
+    public float MaxCarryWeight => _inventory.MaxCarryWeight;
+  
     #endregion
 
     private void Awake()
