@@ -32,7 +32,7 @@ public class ConsumableItemDataSO : BaseItemDataSO
     public float HealthRestore => _healthRestore;
     public float EnergyRestore => _energyRestore;
     public float HydrationRestore => _hydrationRestore;
-    public float UseTime => _useTime;
+    public float UseTime => _useTime; 
     public float ReusableCount => _reusableCount;
     public EConsumableType ConsumableType => _consumableType;
     #endregion

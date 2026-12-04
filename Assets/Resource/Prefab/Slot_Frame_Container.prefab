@@ -1142,7 +1142,7 @@ MonoBehaviour:
   _elasticity: 0.5
   _useClone: 1
   _cloneAlphaValue: 0.6
-  _blur: {fileID: 5840429365947796163}
+  _blurImage: {fileID: 2242897595700655970}
   _stripeObj: {fileID: 6769753433362688305}
   _magnifierRect: {fileID: 8997978303849161034}
   _radius: 10

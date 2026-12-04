@@ -89,5 +89,47 @@ public class ItemInstance
     {
         isSearched = value;
     }
+
+    public bool CanUse(HpSystem hpsystem)
+    {
+        if (!(itemData is ConsumableItemDataSO consumable))
+        {
+            return false;
+        }
+
+        bool canRestore = false;
+
+        if (consumable.HealthRestore > 0)
+        {
+            if (hpsystem.GetCurrentHp() < hpsystem.GetMaxHp())
+            {
+                canRestore = true;
+            }
+        }
+
+        if (consumable.EnergyRestore > 0)
+        {
+            canRestore = true;
+        }
+
+        if (consumable.HydrationRestore > 0)
+        {
+            canRestore = true;
+        }
+
+        return canRestore;
+    }
+
+    public bool TryUse(ItemInstance item, HpSystem hpsystem)
+    {
+        if (!CanUse(hpsystem))
+        {
+            return false;
+        }
+
+        // 추후 타임 액션 시작
+
+        return true;
+    }
     #endregion
 }

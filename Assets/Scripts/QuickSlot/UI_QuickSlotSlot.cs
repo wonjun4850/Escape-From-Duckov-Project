@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class UI_QuickSlotSlot : UI_SlotBase
@@ -57,4 +58,12 @@ public class UI_QuickSlotSlot : UI_SlotBase
         ClearBaseSlot();
     }
     #endregion
+
+    #region UI 이벤트 함수
+    public override void OnDrop(PointerEventData eventData)
+    {
+        // 드래그 드롭을 통한 퀵슬롯 등록 방지
+    }
+    #endregion
+
 }

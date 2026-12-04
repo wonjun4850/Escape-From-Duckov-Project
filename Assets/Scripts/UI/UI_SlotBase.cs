@@ -70,6 +70,17 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     {
         StopPunchAnim();
 
+        if (HoveredSlot == this)
+        {
+            HoveredSlot = null;
+        }
+
+        if (_blurImage != null)
+        {
+            _blurImage.color = _originColor;
+            _blurImage.material = _originMat;
+        }
+
         if (_dragClone != null)
         {
             Destroy(_dragClone);
@@ -173,6 +184,7 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         {
             SetRemainingUse(itemInstance.RemainingUse, consumable.ReusableCount);
         }
+
         else
         {
             SetAmount(itemInstance.Amount);
@@ -317,6 +329,17 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
         if (ItemTransferHandler.Instance != null)
         {
+            ItemInstance sourceItem = sourceSlot.SlotCollection.GetItem(sourceSlot.SlotIndex);
+            ItemInstance targetItem = SlotCollection.GetItem(SlotIndex);
+
+            bool isCtrlPressed = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+
+            if (isCtrlPressed && targetItem == null && sourceItem != null && sourceItem.Amount >= 2)
+            {
+                ItemTransferHandler.Instance.StartSplit(sourceSlot.SlotCollection, sourceSlot.SlotIndex, SlotCollection, SlotIndex, sourceItem);
+                return;
+            }
+
             ItemTransferHandler.Instance.MoveItem(sourceSlot.SlotCollection, sourceSlot.SlotIndex, SlotCollection, SlotIndex);
         }
     }

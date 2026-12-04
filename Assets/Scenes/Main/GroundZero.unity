@@ -7065,7 +7065,7 @@ GameObject:
   - component: {fileID: 13931}
   - component: {fileID: 42773}
   - component: {fileID: 1785072087}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Lux_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7166,7 +7166,7 @@ GameObject:
   - component: {fileID: 13919}
   - component: {fileID: 41033}
   - component: {fileID: 41037}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_40
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7598,7 +7598,7 @@ GameObject:
   - component: {fileID: 13748}
   - component: {fileID: 40980}
   - component: {fileID: 730161599}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8294,7 +8294,7 @@ GameObject:
   - component: {fileID: 13775}
   - component: {fileID: 40937}
   - component: {fileID: 40938}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip_Lowlevel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11789,7 +11789,7 @@ GameObject:
   - component: {fileID: 13793}
   - component: {fileID: 42702}
   - component: {fileID: 42706}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11841,7 +11841,7 @@ GameObject:
   - component: {fileID: 13800}
   - component: {fileID: 42704}
   - component: {fileID: 42707}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Lux
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15180,7 +15180,7 @@ GameObject:
   - component: {fileID: 15158}
   - component: {fileID: 41242}
   - component: {fileID: 1664237071}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15233,7 +15233,7 @@ GameObject:
   - component: {fileID: 15142}
   - component: {fileID: 41243}
   - component: {fileID: 41244}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15387,7 +15387,7 @@ GameObject:
   - component: {fileID: 14809}
   - component: {fileID: 41239}
   - component: {fileID: 1092304677}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15656,7 +15656,7 @@ GameObject:
   - component: {fileID: 14540}
   - component: {fileID: 41231}
   - component: {fileID: 1830323692}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip 2_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15709,7 +15709,7 @@ GameObject:
   - component: {fileID: 14535}
   - component: {fileID: 41232}
   - component: {fileID: 849564260}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_40
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16352,7 +16352,7 @@ GameObject:
   - component: {fileID: 15292}
   - component: {fileID: 42564}
   - component: {fileID: 709510229}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17768,7 +17768,7 @@ GameObject:
   - component: {fileID: 20855}
   - component: {fileID: 41948}
   - component: {fileID: 1001307726}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Suitcase_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18851,7 +18851,7 @@ GameObject:
   - component: {fileID: 14852}
   - component: {fileID: 42490}
   - component: {fileID: 482563355}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19087,7 +19087,7 @@ GameObject:
   - component: {fileID: 14812}
   - component: {fileID: 42460}
   - component: {fileID: 42461}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: Loot_TechnicalSuppliesBox_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28879,7 +28879,7 @@ GameObject:
   - component: {fileID: 15501}
   - component: {fileID: 41490}
   - component: {fileID: 86788403}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29662,7 +29662,7 @@ GameObject:
   - component: {fileID: 15469}
   - component: {fileID: 41481}
   - component: {fileID: 41482}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29715,7 +29715,7 @@ GameObject:
   - component: {fileID: 22841}
   - component: {fileID: 42585}
   - component: {fileID: 813713915}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Suitcase_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30906,7 +30906,7 @@ GameObject:
   - component: {fileID: 15504}
   - component: {fileID: 41406}
   - component: {fileID: 41407}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31078,7 +31078,7 @@ GameObject:
   - component: {fileID: 15876}
   - component: {fileID: 41388}
   - component: {fileID: 41391}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31114,7 +31114,7 @@ GameObject:
   - component: {fileID: 15868}
   - component: {fileID: 41389}
   - component: {fileID: 141296947}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools2_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32069,7 +32069,7 @@ GameObject:
   - component: {fileID: 15845}
   - component: {fileID: 41274}
   - component: {fileID: 1563260595}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33232,7 +33232,7 @@ GameObject:
   - component: {fileID: 16135}
   - component: {fileID: 41778}
   - component: {fileID: 41779}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33748,7 +33748,7 @@ GameObject:
   - component: {fileID: 16684}
   - component: {fileID: 41878}
   - component: {fileID: 41880}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33870,7 +33870,7 @@ GameObject:
   - component: {fileID: 16692}
   - component: {fileID: 41881}
   - component: {fileID: 41882}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35508,7 +35508,7 @@ GameObject:
   - component: {fileID: 15942}
   - component: {fileID: 41680}
   - component: {fileID: 41681}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35702,7 +35702,7 @@ GameObject:
   - component: {fileID: 18471}
   - component: {fileID: 39874}
   - component: {fileID: 39879}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40591,7 +40591,7 @@ GameObject:
   - component: {fileID: 16800}
   - component: {fileID: 41952}
   - component: {fileID: 1366956908}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40626,7 +40626,7 @@ GameObject:
   - component: {fileID: 16046}
   - component: {fileID: 41795}
   - component: {fileID: 1140381330}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Lux_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45799,7 +45799,7 @@ GameObject:
   - component: {fileID: 17924}
   - component: {fileID: 39560}
   - component: {fileID: 1189061785}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46533,7 +46533,7 @@ GameObject:
   - component: {fileID: 16687}
   - component: {fileID: 41621}
   - component: {fileID: 41623}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46551,7 +46551,7 @@ GameObject:
   - component: {fileID: 16690}
   - component: {fileID: 41622}
   - component: {fileID: 1440734816}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46831,7 +46831,7 @@ GameObject:
   - component: {fileID: 16759}
   - component: {fileID: 41573}
   - component: {fileID: 454030896}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48569,7 +48569,7 @@ GameObject:
   - component: {fileID: 17077}
   - component: {fileID: 41965}
   - component: {fileID: 41969}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48741,7 +48741,7 @@ GameObject:
   - component: {fileID: 17274}
   - component: {fileID: 41950}
   - component: {fileID: 683950995}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50557,7 +50557,7 @@ GameObject:
   - component: {fileID: 17572}
   - component: {fileID: 41693}
   - component: {fileID: 41695}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51302,7 +51302,7 @@ GameObject:
   - component: {fileID: 16997}
   - component: {fileID: 41872}
   - component: {fileID: 41874}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51388,7 +51388,7 @@ GameObject:
   - component: {fileID: 16985}
   - component: {fileID: 41867}
   - component: {fileID: 2089224399}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_47
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54437,7 +54437,7 @@ GameObject:
   - component: {fileID: 16996}
   - component: {fileID: 41575}
   - component: {fileID: 757129357}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54557,7 +54557,7 @@ GameObject:
   - component: {fileID: 16977}
   - component: {fileID: 41572}
   - component: {fileID: 41574}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59713,7 +59713,7 @@ GameObject:
   - component: {fileID: 17351}
   - component: {fileID: 41786}
   - component: {fileID: 1838193001}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59747,7 +59747,7 @@ GameObject:
   - component: {fileID: 17353}
   - component: {fileID: 41785}
   - component: {fileID: 27666200}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59900,7 +59900,7 @@ GameObject:
   - component: {fileID: 17344}
   - component: {fileID: 41783}
   - component: {fileID: 1060006934}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59952,7 +59952,7 @@ GameObject:
   - component: {fileID: 17339}
   - component: {fileID: 41784}
   - component: {fileID: 937366636}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66075,7 +66075,7 @@ GameObject:
   - component: {fileID: 18956}
   - component: {fileID: 41514}
   - component: {fileID: 41515}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Medic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66411,7 +66411,7 @@ GameObject:
   - component: {fileID: 17842}
   - component: {fileID: 42355}
   - component: {fileID: 42356}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67502,7 +67502,7 @@ GameObject:
   - component: {fileID: 17817}
   - component: {fileID: 41277}
   - component: {fileID: 734856034}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69769,7 +69769,7 @@ GameObject:
   - component: {fileID: 18954}
   - component: {fileID: 42179}
   - component: {fileID: 1665604829}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70229,7 +70229,7 @@ GameObject:
   - component: {fileID: 18464}
   - component: {fileID: 42155}
   - component: {fileID: 42157}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72827,7 +72827,7 @@ GameObject:
   - component: {fileID: 17919}
   - component: {fileID: 41392}
   - component: {fileID: 1352060582}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72899,7 +72899,7 @@ GameObject:
   - component: {fileID: 18368}
   - component: {fileID: 41384}
   - component: {fileID: 41386}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Medic_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73772,7 +73772,7 @@ GameObject:
   - component: {fileID: 19475}
   - component: {fileID: 42537}
   - component: {fileID: 1837306620}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84963,7 +84963,7 @@ GameObject:
   - component: {fileID: 19703}
   - component: {fileID: 42457}
   - component: {fileID: 126101966}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85030,7 +85030,7 @@ GameObject:
   - component: {fileID: 19705}
   - component: {fileID: 42458}
   - component: {fileID: 1275561221}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86158,7 +86158,7 @@ GameObject:
   - component: {fileID: 19519}
   - component: {fileID: 42448}
   - component: {fileID: 42450}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86176,7 +86176,7 @@ GameObject:
   - component: {fileID: 19500}
   - component: {fileID: 41179}
   - component: {fileID: 41181}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87776,7 +87776,7 @@ GameObject:
   - component: {fileID: 19326}
   - component: {fileID: 41210}
   - component: {fileID: 41213}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89210,7 +89210,7 @@ GameObject:
   - component: {fileID: 20019}
   - component: {fileID: 42796}
   - component: {fileID: 42798}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89502,7 +89502,7 @@ GameObject:
   - component: {fileID: 20006}
   - component: {fileID: 42791}
   - component: {fileID: 42794}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89553,7 +89553,7 @@ GameObject:
   - component: {fileID: 20100}
   - component: {fileID: 42788}
   - component: {fileID: 1632595339}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_43
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89605,7 +89605,7 @@ GameObject:
   - component: {fileID: 20089}
   - component: {fileID: 42785}
   - component: {fileID: 42787}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90588,7 +90588,7 @@ GameObject:
   - component: {fileID: 20341}
   - component: {fileID: 41099}
   - component: {fileID: 41104}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90726,7 +90726,7 @@ GameObject:
   - component: {fileID: 19905}
   - component: {fileID: 42737}
   - component: {fileID: 42740}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92314,7 +92314,7 @@ GameObject:
   - component: {fileID: 20327}
   - component: {fileID: 42695}
   - component: {fileID: 1359627746}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100325,7 +100325,7 @@ GameObject:
   - component: {fileID: 20153}
   - component: {fileID: 42636}
   - component: {fileID: 42639}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_46
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101889,7 +101889,7 @@ GameObject:
   - component: {fileID: 20248}
   - component: {fileID: 42584}
   - component: {fileID: 841560198}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107333,7 +107333,7 @@ GameObject:
   - component: {fileID: 20661}
   - component: {fileID: 37931}
   - component: {fileID: 1049871203}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107401,7 +107401,7 @@ GameObject:
   - component: {fileID: 15163}
   - component: {fileID: 39552}
   - component: {fileID: 39556}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Suitcase_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109167,7 +109167,7 @@ GameObject:
   - component: {fileID: 21085}
   - component: {fileID: 37918}
   - component: {fileID: 14556181}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110909,7 +110909,7 @@ GameObject:
   - component: {fileID: 21154}
   - component: {fileID: 37875}
   - component: {fileID: 37877}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112462,7 +112462,7 @@ GameObject:
   - component: {fileID: 20861}
   - component: {fileID: 37865}
   - component: {fileID: 37870}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -114856,7 +114856,7 @@ GameObject:
   - component: {fileID: 21652}
   - component: {fileID: 38536}
   - component: {fileID: 38538}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118854,7 +118854,7 @@ GameObject:
   - component: {fileID: 21508}
   - component: {fileID: 39988}
   - component: {fileID: 1763877005}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119710,7 +119710,7 @@ GameObject:
   - component: {fileID: 13912}
   - component: {fileID: 39980}
   - component: {fileID: 1322414783}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120720,7 +120720,7 @@ GameObject:
   - component: {fileID: 21627}
   - component: {fileID: 40063}
   - component: {fileID: 40068}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126184,7 +126184,7 @@ GameObject:
   - component: {fileID: 22111}
   - component: {fileID: 38738}
   - component: {fileID: 793932806}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127961,7 +127961,7 @@ GameObject:
   - component: {fileID: 21904}
   - component: {fileID: 38712}
   - component: {fileID: 523130339}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129516,7 +129516,7 @@ GameObject:
   - component: {fileID: 22538}
   - component: {fileID: 39970}
   - component: {fileID: 39971}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Lux_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -130739,7 +130739,7 @@ GameObject:
   - component: {fileID: 22540}
   - component: {fileID: 39973}
   - component: {fileID: 39977}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Medic_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132173,7 +132173,7 @@ GameObject:
   - component: {fileID: 21984}
   - component: {fileID: 39497}
   - component: {fileID: 39502}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132191,7 +132191,7 @@ GameObject:
   - component: {fileID: 22005}
   - component: {fileID: 39498}
   - component: {fileID: 39499}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Medic_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132409,7 +132409,7 @@ GameObject:
   - component: {fileID: 22529}
   - component: {fileID: 38664}
   - component: {fileID: 38669}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137374,7 +137374,7 @@ GameObject:
   - component: {fileID: 22658}
   - component: {fileID: 38654}
   - component: {fileID: 1521737273}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144106,7 +144106,7 @@ GameObject:
   - component: {fileID: 22976}
   - component: {fileID: 39320}
   - component: {fileID: 39322}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144436,7 +144436,7 @@ GameObject:
   - component: {fileID: 22844}
   - component: {fileID: 39197}
   - component: {fileID: 39200}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_44
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147237,7 +147237,7 @@ GameObject:
   - component: {fileID: 22759}
   - component: {fileID: 39099}
   - component: {fileID: 1698493127}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_44
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148887,7 +148887,7 @@ GameObject:
   - component: {fileID: 23042}
   - component: {fileID: 39473}
   - component: {fileID: 839008649}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Lux_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149465,7 +149465,7 @@ GameObject:
   - component: {fileID: 22801}
   - component: {fileID: 39228}
   - component: {fileID: 182732444}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149905,7 +149905,7 @@ GameObject:
   - component: {fileID: 23068}
   - component: {fileID: 38995}
   - component: {fileID: 658588826}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150561,7 +150561,7 @@ GameObject:
   - component: {fileID: 23010}
   - component: {fileID: 38979}
   - component: {fileID: 38981}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155129,7 +155129,7 @@ GameObject:
   - component: {fileID: 23100}
   - component: {fileID: 38959}
   - component: {fileID: 754188635}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156985,7 +156985,7 @@ GameObject:
   - component: {fileID: 23093}
   - component: {fileID: 38957}
   - component: {fileID: 38958}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157342,7 +157342,7 @@ GameObject:
   - component: {fileID: 22936}
   - component: {fileID: 38943}
   - component: {fileID: 38946}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157360,7 +157360,7 @@ GameObject:
   - component: {fileID: 22937}
   - component: {fileID: 38944}
   - component: {fileID: 11207420}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip 2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160913,7 +160913,7 @@ GameObject:
   - component: {fileID: 22639}
   - component: {fileID: 41550}
   - component: {fileID: 1682828549}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160948,7 +160948,7 @@ GameObject:
   - component: {fileID: 23689}
   - component: {fileID: 39065}
   - component: {fileID: 1313638236}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Medic_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -161105,7 +161105,7 @@ GameObject:
   - component: {fileID: 23247}
   - component: {fileID: 39465}
   - component: {fileID: 1294249078}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162248,7 +162248,7 @@ GameObject:
   - component: {fileID: 23157}
   - component: {fileID: 39417}
   - component: {fileID: 207128055}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162300,7 +162300,7 @@ GameObject:
   - component: {fileID: 23145}
   - component: {fileID: 39406}
   - component: {fileID: 95888353}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162387,7 +162387,7 @@ GameObject:
   - component: {fileID: 23142}
   - component: {fileID: 39401}
   - component: {fileID: 188794910}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_TrashBin 1_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -163035,7 +163035,7 @@ GameObject:
   - component: {fileID: 22116}
   - component: {fileID: 41400}
   - component: {fileID: 41405}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -163332,7 +163332,7 @@ GameObject:
   - component: {fileID: 23991}
   - component: {fileID: 39277}
   - component: {fileID: 402506451}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -163494,7 +163494,7 @@ GameObject:
   - component: {fileID: 23769}
   - component: {fileID: 39278}
   - component: {fileID: 2048288014}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -163771,7 +163771,7 @@ GameObject:
   - component: {fileID: 23133}
   - component: {fileID: 38949}
   - component: {fileID: 38950}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165830,7 +165830,7 @@ GameObject:
   - component: {fileID: 23463}
   - component: {fileID: 39238}
   - component: {fileID: 39239}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178047,7 +178047,7 @@ GameObject:
   - component: {fileID: 24439}
   - component: {fileID: 39941}
   - component: {fileID: 85309924}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_48
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178065,7 +178065,7 @@ GameObject:
   - component: {fileID: 24440}
   - component: {fileID: 39942}
   - component: {fileID: 383877826}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178530,7 +178530,7 @@ GameObject:
   - component: {fileID: 24208}
   - component: {fileID: 39894}
   - component: {fileID: 39895}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179985,7 +179985,7 @@ GameObject:
   - component: {fileID: 24688}
   - component: {fileID: 39569}
   - component: {fileID: 1745922508}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180287,7 +180287,7 @@ GameObject:
   - component: {fileID: 24670}
   - component: {fileID: 39555}
   - component: {fileID: 1211482327}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180663,7 +180663,7 @@ GameObject:
   - component: {fileID: 24665}
   - component: {fileID: 39558}
   - component: {fileID: 359819976}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Darily_43
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -181134,7 +181134,7 @@ GameObject:
   - component: {fileID: 24530}
   - component: {fileID: 39542}
   - component: {fileID: 39544}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -181881,7 +181881,7 @@ GameObject:
   - component: {fileID: 24519}
   - component: {fileID: 39538}
   - component: {fileID: 39539}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182005,7 +182005,7 @@ GameObject:
   - component: {fileID: 24294}
   - component: {fileID: 38676}
   - component: {fileID: 2076311169}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182732,7 +182732,7 @@ GameObject:
   - component: {fileID: 24816}
   - component: {fileID: 40205}
   - component: {fileID: 40206}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182874,7 +182874,7 @@ GameObject:
   - component: {fileID: 25129}
   - component: {fileID: 40132}
   - component: {fileID: 591054284}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183792,7 +183792,7 @@ GameObject:
   - component: {fileID: 25116}
   - component: {fileID: 40131}
   - component: {fileID: 17549514}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_WeaponEquip 2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184071,7 +184071,7 @@ GameObject:
   - component: {fileID: 20024}
   - component: {fileID: 38935}
   - component: {fileID: 38937}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Suitcase_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184231,7 +184231,7 @@ GameObject:
   - component: {fileID: 25324}
   - component: {fileID: 38537}
   - component: {fileID: 1594678260}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Bullet_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -186280,7 +186280,7 @@ GameObject:
   - component: {fileID: 25325}
   - component: {fileID: 40060}
   - component: {fileID: 40062}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187894,7 +187894,7 @@ GameObject:
   - component: {fileID: 24660}
   - component: {fileID: 42150}
   - component: {fileID: 1714716605}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Suitcase_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -188000,7 +188000,7 @@ GameObject:
   - component: {fileID: 20650}
   - component: {fileID: 40387}
   - component: {fileID: 40388}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -188241,7 +188241,7 @@ GameObject:
   - component: {fileID: 24904}
   - component: {fileID: 38043}
   - component: {fileID: 38048}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Locker_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -188277,7 +188277,7 @@ GameObject:
   - component: {fileID: 20443}
   - component: {fileID: 40344}
   - component: {fileID: 1640509559}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Hangclothes_01_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189723,7 +189723,7 @@ GameObject:
   - component: {fileID: 25744}
   - component: {fileID: 40316}
   - component: {fileID: 40318}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191387,7 +191387,7 @@ GameObject:
   - component: {fileID: 25454}
   - component: {fileID: 40294}
   - component: {fileID: 768557154}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Tools3_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191844,7 +191844,7 @@ GameObject:
   - component: {fileID: 25430}
   - component: {fileID: 40285}
   - component: {fileID: 40286}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: LootBox_Food_39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193120,7 +193120,7 @@ GameObject:
   - component: {fileID: 26110}
   - component: {fileID: 42790}
   - component: {fileID: 1812741496}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LootBox_Starter_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -199899,7 +199899,7 @@ GameObject:
   - component: {fileID: 25625}
   - component: {fileID: 37919}
   - component: {fileID: 2040231264}
-  m_Layer: 8
+  m_Layer: 11
   m_Name: Loot_TechnicalSuppliesBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

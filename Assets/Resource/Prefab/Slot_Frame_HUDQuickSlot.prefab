@@ -1338,8 +1338,9 @@ MonoBehaviour:
   _elasticity: 0
   _useClone: 0
   _cloneAlphaValue: 0.6
-  _blur: {fileID: 0}
+  _blurImage: {fileID: 0}
   _outline: {fileID: 3748515035979172794}
+  _blur: {fileID: 4763646181409737467}
 --- !u!1 &7904718078853876131
 GameObject:
   m_ObjectHideFlags: 0

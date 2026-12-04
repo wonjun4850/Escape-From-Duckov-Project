@@ -63,6 +63,11 @@ public class PlayerSpawner : MonoBehaviour
             {
                 QuickSlotManager.Instance.SetPlayer(player);
             }
+
+            if (ItemTransferHandler.Instance != null)
+            {
+                ItemTransferHandler.Instance.SetPlayer(player);
+            }
         }
 
         else

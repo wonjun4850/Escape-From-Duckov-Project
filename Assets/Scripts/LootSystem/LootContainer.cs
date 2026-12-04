@@ -5,12 +5,14 @@ using UnityEngine;
 public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
 {
     #region 인터페이스 구현
-    public void Interact()
+    public void Interact(Player player)
     {
         _lootManager.OpenContainer(this);
     }
 
     public string ObjectName => _objectName;
+
+    public bool ShouldOpenInventory => true;
 
     public ItemInstance GetItem(int index)
     {
@@ -67,12 +69,16 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
     private List<ItemInstance> _generatedItem = new List<ItemInstance>();
     private List<ELootSearchState> _searchStates = new List<ELootSearchState>();
     public event System.Action<int> OnSlotChanged;
+    private int _searchedCount = 0;
+    private bool _isSearched = false;
+    public event System.Action OnContainerSearched;
     #endregion
 
     #region 프로퍼티
     public IReadOnlyList<ItemInstance> GeneratedItem => _generatedItem;
     public IReadOnlyList<ELootSearchState> SearchStates => _searchStates;
     public int SlotCount => _slotCount;
+    public bool IsSearched => _isSearched;
 
     public int UsedSlotCount
     {
@@ -195,6 +201,13 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
         if (state == ELootSearchState.Searched)
         {
             _generatedItem[index].SetSearched(true);
+            _searchedCount++;
+        }
+
+        if (_searchedCount >= UsedSlotCount && !_isSearched)
+        {
+            _isSearched = true;
+            OnContainerSearched?.Invoke();
         }
     }
 

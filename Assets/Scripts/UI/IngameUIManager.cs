@@ -117,12 +117,14 @@ public class IngameUIManager : MonoBehaviour
     {
         UpdateInventoryInfoUI();
         _uiInventory.Open();
+        _canvasInteraction.enabled = false;
         OnInventoryOpened?.Invoke();
     }
 
     private void CloseInventory()
     {
         _uiInventory.Close();
+        _canvasInteraction.enabled = true;
         OnInventoryClosed?.Invoke();
     }
 
@@ -146,6 +148,11 @@ public class IngameUIManager : MonoBehaviour
     private void OnInteract()
     {
         if (_interaction == null || !_interaction.TryInteract())
+        {
+            return;
+        }
+
+        if (!_interaction.ShouldOpenInventory())
         {
             return;
         }
@@ -280,6 +287,7 @@ public class IngameUIManager : MonoBehaviour
 
         _uiInventory.Setup(player.Inventory);
         GetComponentInChildren<UI_InteractableMarker>(true)?.Setup(player.Interaction);
+        GetComponentInChildren<UI_InteractionPrompt>(true)?.SetUp(player.Interaction);
 
         if (ItemTransferHandler.Instance != null)
         {

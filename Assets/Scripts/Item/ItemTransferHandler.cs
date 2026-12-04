@@ -6,12 +6,25 @@ using UnityEngine.SceneManagement;
 public class ItemTransferHandler : MonoBehaviour
 {
     #region 인스펙터
+    [Header("아이템 분할 UI 참조")]
+    [SerializeField] private UI_ItemSplit _uiItemSplit;
 
+    [Header("월드 아이템 프리팹")]
+    [SerializeField] private WorldItem _worldItemPrefab;
+
+    [Header("아이템 드롭 연출 설정")]
+    [SerializeField] private float _dropSpawnPointForwardOffset = 0.5f;
+    [SerializeField] private float _dropSpawnPointHeightOffset = 0.01f;
+    [SerializeField] private float _dropSpawnPointSideOffset = 0.2f;
+    [SerializeField] private float _dropThrowForceMin = 2f;
+    [SerializeField] private float _dropThrowForceMax = 5f;
+    [SerializeField] private float _dropUpwardForce = 2f;
     #endregion
 
     #region 내부 변수
     public static ItemTransferHandler Instance { get; private set; }
     public event System.Action OnItemTransferCompleted;
+    private Player _player;
     #endregion
 
     private void Awake()
@@ -74,7 +87,50 @@ public class ItemTransferHandler : MonoBehaviour
             return;
         }
 
-        
+        if (_player == null || _player.Inventory == null)
+        {
+            return;
+        }
+
+        if (!ReferenceEquals(slot.SlotCollection, _player.Inventory))
+        {
+            return;
+        }
+
+        ItemInstance item = slot.SlotCollection.GetItem(slot.SlotIndex);
+
+        if (item == null)
+        {
+            return;
+        }
+
+        Vector3 forward = _player.transform.forward;
+        Vector3 right = _player.transform.right;
+        float sideOffset = Random.Range(-_dropSpawnPointSideOffset, _dropSpawnPointSideOffset);
+
+        Vector3 spawnPosition = _player.transform.position + forward * _dropSpawnPointForwardOffset + right * sideOffset + Vector3.up * _dropSpawnPointHeightOffset;
+
+        if (_worldItemPrefab == null)
+        {
+            Debug.LogError("ItemTransferHandler 월드 아이템 프리팹 Null");
+            return;
+        }
+
+        WorldItem worldItem = Instantiate(_worldItemPrefab, spawnPosition, _worldItemPrefab.transform.rotation);
+
+        if (worldItem == null)
+        {
+            Debug.LogError("ItemTransferHandler worldItem Null");
+            return;
+        }
+
+        worldItem.Init(item);
+
+        float throwForce = Random.Range(_dropThrowForceMin, _dropThrowForceMax);
+        worldItem.Throw(forward, throwForce, _dropUpwardForce);
+
+        _player.Inventory.SetItem(slot.SlotIndex, null);
+        OnItemTransferCompleted?.Invoke();
     }
 
     #region 외부 호출 함수
@@ -218,6 +274,78 @@ public class ItemTransferHandler : MonoBehaviour
         {
             OnItemTransferCompleted?.Invoke();
         }
+    }
+
+    public void SplitItem(ISlotCollection source, int sourceIndex, ISlotCollection target, int targetIndex, int splitAmount)
+    {
+        if (source == null || target == null)
+        {
+            return;
+        }
+
+        if (source == target && sourceIndex == targetIndex)
+        {
+            return;
+        }
+
+        if (sourceIndex < 0 || sourceIndex >= source.SlotCount || targetIndex < 0 || targetIndex >= target.SlotCount)
+        {
+            return;
+        }
+
+        ItemInstance sourceItem = source.GetItem(sourceIndex);
+        ItemInstance targetItem = target.GetItem(targetIndex);
+
+        if (sourceItem == null)
+        {
+            return;
+        }
+
+        if (targetItem != null)
+        {
+            return;
+        }
+
+        if (splitAmount <= 0 || splitAmount >= sourceItem.Amount)
+        {
+            return;
+        }
+
+        ItemInstance splitItem = new ItemInstance(sourceItem.ItemData, splitAmount, sourceItem.RemainingUse, sourceItem.IsSearched);
+
+        if (!sourceItem.Consume(splitAmount))
+        {
+            return;
+        }
+
+        source.SetItem(sourceIndex, sourceItem);
+        target.SetItem(targetIndex, splitItem);
+        OnItemTransferCompleted?.Invoke();
+    }
+
+    public void StartSplit(ISlotCollection source, int sourceIndex, ISlotCollection target, int targetIndex, ItemInstance item)
+    {
+        if (source == null || target == null || item == null)
+        {
+            return;
+        }
+
+        if (item.Amount < 2)
+        {
+            return;
+        }
+
+        if (target.GetItem(targetIndex) != null)
+        {
+            return;
+        }
+
+        _uiItemSplit.StartSplit(source, sourceIndex, target, targetIndex, item);
+    }
+
+    public void SetPlayer(Player player)
+    {
+        _player = player;
     }
     #endregion
 }

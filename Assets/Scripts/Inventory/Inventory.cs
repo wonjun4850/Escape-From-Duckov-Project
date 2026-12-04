@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -172,6 +173,56 @@ public class Inventory : MonoBehaviour, ISlotCollection
         {
             OnSlotChanged?.Invoke(i);
         }
+    }
+
+    public bool TryAddItem(ItemInstance item)
+    {
+        if (item == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < _inventoryItems.Count; i++)
+        {
+            if (_inventoryItems[i] == null)
+            {
+                continue;
+            }
+
+            if (item.ItemData.ItemId != _inventoryItems[i].ItemData.ItemId)
+            {
+                continue;
+            }
+
+            int origin = item.Amount;
+            int remain = _inventoryItems[i].AddAmountAndGetRemaining(origin);
+            int add = origin - remain;
+            
+            if (add > 0)
+            {
+                item.Consume(add);
+                OnSlotChanged?.Invoke(i);
+            }
+
+            if (item.IsDepleted())
+            {
+                return true;
+            }
+        }
+
+        for (int i = 0; i < _inventoryItems.Count; i++)
+        {
+            if (_inventoryItems[i] != null)
+            {
+                continue;
+            }
+
+            _inventoryItems[i] = item;
+            OnSlotChanged?.Invoke(i);
+            return true;
+        }
+
+        return false;
     }
     #endregion
 }

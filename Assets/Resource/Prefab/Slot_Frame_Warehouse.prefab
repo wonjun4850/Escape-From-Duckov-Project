@@ -907,13 +907,14 @@ MonoBehaviour:
   _nameBackGround: {fileID: 5715102263920652792}
   _countBackGround: {fileID: 1368330929062734446}
   _remainingUse: {fileID: 1116883696432679683}
+  _useEffect: 1
   _punchValue: 0.1
   _punchDuration: 0.2
   _vibrato: 2
   _elasticity: 0.5
-  _cloneParents: {fileID: 0}
+  _useClone: 1
   _cloneAlphaValue: 0.6
-  _blur: {fileID: 8555373020745732472}
+  _blurImage: {fileID: 2632571469540926447}
 --- !u!1 &7077578487404318445
 GameObject:
   m_ObjectHideFlags: 0

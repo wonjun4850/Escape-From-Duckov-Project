@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,10 +15,11 @@ public class Interaction : MonoBehaviour
     #region 내부 변수
     private List<IInteractable> _nearbyTargets = new List<IInteractable>();
     private IInteractable _currentTarget = null;
-
     public event System.Action<IInteractable> OnCurrentTargetChanged;
     public event System.Action<IInteractable> OnInteractableEnter;
     public event System.Action<IInteractable> OnInteractableExit;
+    public event System.Action<IInteractable> OnInteractableDestroyed;
+    private Player _player;
     #endregion
 
     private void Awake()
@@ -32,6 +32,7 @@ public class Interaction : MonoBehaviour
         }
 
         _detectionCollider.radius = _detectionRange;
+        _player = GetComponent<Player>();
     }
 
     private void Update()
@@ -41,49 +42,57 @@ public class Interaction : MonoBehaviour
 
     private void UpdateCurrentInteractableTarget()
     {
-        if (_nearbyTargets.Count <= 0)
-        {
-            if (_currentTarget != null)
-            {
-                _currentTarget = null;
-                OnCurrentTargetChanged?.Invoke(_currentTarget);
-            }
+        RemoveInvalidTargets();
 
+        IInteractable nearestTarget = FindNearestTarget();
+
+        if (nearestTarget == _currentTarget)
+        {
             return;
         }
 
+        _currentTarget = nearestTarget;
+        OnCurrentTargetChanged?.Invoke(_currentTarget);
+    }
+
+    private void RemoveInvalidTargets()
+    {
+        for (int i = _nearbyTargets.Count - 1; i >= 0; i--)
+        {
+            IInteractable target = _nearbyTargets[i];
+
+            if (target == null || target is MonoBehaviour targetMono && targetMono == null)
+            {
+                _nearbyTargets.RemoveAt(i);
+                OnInteractableDestroyed?.Invoke(target);
+            }
+        }
+    }
+
+    private IInteractable FindNearestTarget()
+    {
         float nearestDistance = float.MaxValue;
         IInteractable nearestTarget = null;
-        Vector3 playerPos = this.transform.position;
+
+        Vector3 playerPosition = this.transform.position;
 
         foreach (var target in _nearbyTargets)
         {
-            if (target is MonoBehaviour targetMono)
+            if (target is not MonoBehaviour targetMono)
             {
-                float distance = Vector3.Distance(playerPos, targetMono.transform.position);
+                continue;
+            }
 
-                if (distance < nearestDistance)
-                {
-                    nearestDistance = distance;
-                    nearestTarget = target;
-                }
+            float distance = Vector3.Distance(playerPosition, targetMono.transform.position);
+
+            if (distance < nearestDistance && distance <= _interactionRange)
+            {
+                nearestDistance = distance;
+                nearestTarget = target;
             }
         }
 
-        IInteractable newTarget = null;
-
-        if (nearestDistance <= _interactionRange)
-        {
-            newTarget = nearestTarget;
-        }
-
-        if (_currentTarget == newTarget)
-        {
-            return;
-        }
-
-        _currentTarget = newTarget;
-        OnCurrentTargetChanged?.Invoke(_currentTarget);
+        return nearestTarget;
     }
 
     #region 외부 호출 함수
@@ -94,8 +103,24 @@ public class Interaction : MonoBehaviour
             return false;
         }
 
-        _currentTarget.Interact();
+        if (_player == null)
+        {
+            Debug.LogError("Player 참조 Null");
+            return false;
+        }
+
+        _currentTarget.Interact(_player);
         return true;
+    }
+
+    public bool ShouldOpenInventory()
+    {
+        if (_currentTarget == null)
+        {
+            return false;
+        }
+
+        return _currentTarget.ShouldOpenInventory;
     }
     #endregion
 

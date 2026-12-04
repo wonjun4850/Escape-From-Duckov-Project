@@ -9,7 +9,7 @@ public class UI_InteractableMarker : MonoBehaviour
     [Header("마커 프리팹")]
     [SerializeField] private GameObject _markerPrefab;
 
-    [Header("부모 오브젝트")]
+    [Header("프리팹 생성 경로 설정")]
     [SerializeField] private Transform _parent;
     #endregion
 
@@ -27,56 +27,91 @@ public class UI_InteractableMarker : MonoBehaviour
     {
         if (_interaction != null)
         {
-            _interaction.OnInteractableEnter -= OnInteractableEnter;
-            _interaction.OnInteractableExit -= OnInteractableExit;
+            _interaction.OnInteractableEnter -= InteractableEnter;
+            _interaction.OnInteractableExit -= InteractableExit;
+            _interaction.OnInteractableDestroyed -= InteractableDestroyed;
         }
     }
 
-    private void OnInteractableEnter(IInteractable interactable)
+    private void InteractableEnter(IInteractable interactable)
     {
         if (_markers.ContainsKey(interactable))
         {
             return;
         }
 
-        if (interactable is MonoBehaviour targetMono)
+        if (!(interactable is MonoBehaviour targetMono))
         {
-            GameObject markerObj = Instantiate(_markerPrefab, _parent);
+            return;
+        }
 
-            InteractableMarker marker = markerObj.GetComponent<InteractableMarker>();
+        GameObject markerObj = Instantiate(_markerPrefab, _parent);
 
-            if (marker != null)
+        InteractableMarker marker = markerObj.GetComponent<InteractableMarker>();
+
+        if (marker == null)
+        {
+            Destroy(markerObj);
+            return;
+        }
+
+        marker.Init(targetMono.transform, out bool isSuccess);
+
+        if (!isSuccess)
+        {
+            Destroy(markerObj);
+            return;
+        }
+
+        if (interactable is LootContainer container)
+        {
+            if (container.IsSearched)
             {
-                marker.Init(targetMono.transform, out bool isSuccess);
-
-                if (isSuccess)
-                {
-                    marker.PlayMarkerSequence();
-                    _markers.Add(interactable, marker);
-                }
-
-                else
-                {
-                    Destroy(markerObj);
-                }
+                marker.InitSearchedState();
             }
 
             else
             {
-                Destroy(markerObj);
+                container.OnContainerSearched += marker.SetSearched;
             }
         }
+
+        marker.PlayMarkerSequence();
+        _markers.Add(interactable, marker);
     }
 
-    private void OnInteractableExit(IInteractable interactable)
+    private void InteractableExit(IInteractable interactable)
     {
         if (_markers.TryGetValue(interactable, out InteractableMarker marker))
         {
-            if (marker != null)
+            if (interactable is LootContainer container)
             {
-                marker.ExitMarkerSequence();
-                _markers.Remove(interactable);
+                container.OnContainerSearched -= marker.SetSearched;
             }
+
+            _markers.Remove(interactable);
+
+            if (marker == null)
+            {
+                return;
+            }
+
+            marker.ExitMarkerSequence();
+        }
+    }
+
+    private void InteractableDestroyed(IInteractable interactable)
+    {
+        if (_markers.TryGetValue(interactable, out InteractableMarker marker))
+        {
+            _markers.Remove(interactable);
+
+            if (marker == null)
+            {
+                return;
+            }
+
+            marker.RemoveImmediately();
         }
     }
 
@@ -89,8 +124,9 @@ public class UI_InteractableMarker : MonoBehaviour
 
         if (_interaction != null)
         {
-            _interaction.OnInteractableEnter += OnInteractableEnter;
-            _interaction.OnInteractableExit += OnInteractableExit;
+            _interaction.OnInteractableEnter += InteractableEnter;
+            _interaction.OnInteractableExit += InteractableExit;
+            _interaction.OnInteractableDestroyed += InteractableDestroyed;
         }
 
         else

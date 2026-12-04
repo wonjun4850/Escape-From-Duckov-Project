@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class TestScript : MonoBehaviour, IInteractable
 {
-    public void Interact()
+    public void Interact(Player player)
     {
         Debug.Log("아이템 상호작용 완료");
     }
