@@ -18,6 +18,9 @@ public class IngameUIManager : MonoBehaviour
     [SerializeField] private UI_InventoryWeight _uiInventoryWeight;
     [SerializeField] private UI_Map _mapPanel;
     [SerializeField] private UI_QuestTransition _questTransition;
+    [SerializeField] private UI_ItemInfoPanel _itemInfoPanel;
+    [SerializeField] private UI_HoverKeyGuide _hoverKeyGuide;
+    [SerializeField] private UI_ItemContextMenu _itemContextMenu;
 
     [Header("탈출UI 연결")]
     [SerializeField] private UI_EscapeTimer _escapeTimer;
@@ -29,8 +32,6 @@ public class IngameUIManager : MonoBehaviour
     #region 내부 변수
     public static IngameUIManager Instance { get; private set; }
     private IngameCamera _ingameCamera;
-    private PlayerMovement _playerMovement;
-    private Interaction _interaction;
     public event Action OnInventoryOpened;
     public event Action OnInventoryClosed;
     private Player _player;
@@ -76,6 +77,9 @@ public class IngameUIManager : MonoBehaviour
     {
         _uiInventory.UpdateCashAmount(_player.TotalCashAmount);
         _uiInventoryWeight.UpdateWeight(_player.CurrentWeight, _player.MaxCarryWeight);
+        _itemContextMenu.Hide();
+        _itemInfoPanel.Hide();
+        _hoverKeyGuide.Hide();
     }
 
     void Start()
@@ -89,6 +93,9 @@ public class IngameUIManager : MonoBehaviour
         _uiInventory.gameObject.SetActive(false);
         _questTransition.gameObject.SetActive(false);
         _mapPanel.gameObject.SetActive(false);
+        _itemInfoPanel.gameObject.SetActive(false);
+        _hoverKeyGuide.gameObject.SetActive(false);
+        _itemContextMenu.gameObject.SetActive(false);
 
         // Ingame 키 등록
         InputCommandHub.Instance.RegisterCommands("Player.Pause", new SimpleCommand(OnPause));
@@ -102,6 +109,7 @@ public class IngameUIManager : MonoBehaviour
         InputCommandHub.Instance.RegisterCommands("Ui.InventoryCancel", new SimpleCommand(OnInventoryCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.MapCancel", new SimpleCommand(OnMapCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.QuestCancel", new SimpleCommand(OnQuestCancel));
+        InputCommandHub.Instance.RegisterCommands("Ui.UseItem", new SimpleCommand(OnUseItem));
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -124,6 +132,7 @@ public class IngameUIManager : MonoBehaviour
     private void CloseInventory()
     {
         _uiInventory.Close();
+        _itemInfoPanel.Hide();
         _canvasInteraction.enabled = true;
         OnInventoryClosed?.Invoke();
     }
@@ -134,7 +143,7 @@ public class IngameUIManager : MonoBehaviour
         _pausePanel.Show();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
-        _playerMovement.SetRotateToMouse(false);
+        _player.Movement.SetRotateToMouse(false);
     }
 
     private void OnInventory()
@@ -142,17 +151,17 @@ public class IngameUIManager : MonoBehaviour
         OpenInventory();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
-        _playerMovement.SetRotateToMouse(false);
+        _player.Movement.SetRotateToMouse(false);
     }
 
     private void OnInteract()
     {
-        if (_interaction == null || !_interaction.TryInteract())
+        if (_player.Interaction == null || !_player.Interaction.TryInteract())
         {
             return;
         }
 
-        if (!_interaction.ShouldOpenInventory())
+        if (!_player.Interaction.ShouldOpenInventory())
         {
             return;
         }
@@ -160,7 +169,7 @@ public class IngameUIManager : MonoBehaviour
         OpenInventory();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
-        _playerMovement.SetRotateToMouse(false);
+        _player.Movement.SetRotateToMouse(false);
     }
 
     private void OnMap()
@@ -168,7 +177,7 @@ public class IngameUIManager : MonoBehaviour
         _mapPanel.Show();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
-        _playerMovement.SetRotateToMouse(false);
+        _player.Movement.SetRotateToMouse(false);
     }
 
     private void OnQuest()
@@ -176,7 +185,7 @@ public class IngameUIManager : MonoBehaviour
         _questTransition.Show();
         _hudTransition.Hide();
         _ingameCamera.SetFocusPlayer(true);
-        _playerMovement.SetRotateToMouse(false);
+        _player.Movement.SetRotateToMouse(false);
     }
     #endregion
 
@@ -188,7 +197,7 @@ public class IngameUIManager : MonoBehaviour
             _hudTransition.Show();
             _pausePanel.Hide();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
             return;
         }
 
@@ -197,7 +206,7 @@ public class IngameUIManager : MonoBehaviour
             CloseInventory();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
             return;
         }
 
@@ -206,7 +215,7 @@ public class IngameUIManager : MonoBehaviour
             _mapPanel.Hide();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
             return;
         }
 
@@ -215,7 +224,7 @@ public class IngameUIManager : MonoBehaviour
             _questTransition.Hide();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
             return;
         }
 
@@ -229,7 +238,7 @@ public class IngameUIManager : MonoBehaviour
             CloseInventory();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
         }
     }
 
@@ -240,7 +249,7 @@ public class IngameUIManager : MonoBehaviour
             _mapPanel.Hide();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
         }
     }
 
@@ -251,8 +260,20 @@ public class IngameUIManager : MonoBehaviour
             _questTransition.Hide();
             _hudTransition.Show();
             _ingameCamera.SetFocusPlayer(false);
-            _playerMovement.SetRotateToMouse(true);
+            _player.Movement.SetRotateToMouse(true);
         }
+    }
+
+    private void OnUseItem()
+    {
+        UI_SlotBase slot = UI_SlotBase.HoveredSlot;
+
+        if (slot == null)
+        {
+            return;
+        }
+
+        _player.ItemUseHandler.TryUse(slot.SlotCollection, slot.SlotIndex);
     }
     #endregion
 
@@ -266,8 +287,6 @@ public class IngameUIManager : MonoBehaviour
         }
 
         _player = player;
-        _playerMovement = player.Movement;
-        _interaction = player.Interaction;
 
         if (_canvasHUD_Camera != null)
         {
@@ -291,9 +310,10 @@ public class IngameUIManager : MonoBehaviour
 
         if (ItemTransferHandler.Instance != null)
         {
-            ItemTransferHandler.Instance.OnItemTransferCompleted -= UpdateInventoryInfoUI;
             ItemTransferHandler.Instance.OnItemTransferCompleted += UpdateInventoryInfoUI;
         }
+
+        _itemContextMenu.SetPlayer(player);
     }
 
     public void RegisterCamera(IngameCamera ingameCamera)
@@ -330,5 +350,38 @@ public class IngameUIManager : MonoBehaviour
     {
         _uiInventory.SetQuickMoveTarget(target);
     }
+
+    public void ShowItemInfo(UI_SlotBase slot)
+    {
+        _itemInfoPanel.Show(slot);
+        _itemContextMenu.Hide();
+    }
+
+    public void ShowItemContextMenu(UI_SlotBase slot)
+    {
+        _itemContextMenu.Show(slot);
+    }
+
+    public void ShowHoverKeyGuide(UI_SlotBase slot)
+    {
+        _hoverKeyGuide.Show(slot);
+    }
+
+    public void HideItemInfo()
+    {
+        _itemInfoPanel.Hide();
+    }
+
+    public void HideItemContextMenu()
+    {
+        _itemContextMenu.Hide();
+    }
+
+    public void HideHoverKeyGuide()
+    {
+        _hoverKeyGuide.Hide();
+    }
+
+
     #endregion
 }

@@ -405,6 +405,8 @@ public class UI_Warehouse : MonoBehaviour
         if (_warehouse.CanArrange)
         {
             _warehouse.Arrange();
+            IngameUIManager.Instance.HideItemInfo();
+            IngameUIManager.Instance.HideItemContextMenu();
         }
     }
     #endregion

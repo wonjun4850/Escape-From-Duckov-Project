@@ -22,6 +22,7 @@ public class Player : MonoBehaviour
     private Interaction _interaction;
     private Inventory _inventory;
     private Warehouse _warehouse;
+    private ItemUseHandler _itemUseHandler;
     #endregion
 
     #region 프로퍼티
@@ -34,6 +35,8 @@ public class Player : MonoBehaviour
     public Interaction Interaction => _interaction;
     public Inventory Inventory => _inventory;
     public Warehouse Warehouse => _warehouse;
+
+    public ItemUseHandler ItemUseHandler => _itemUseHandler;
 
     public int TotalCashAmount
     {
@@ -57,6 +60,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        _itemUseHandler = GetComponent<ItemUseHandler>();
         _playerMovement = GetComponent<PlayerMovement>();
         _staminaSystem = GetComponent<StaminaSystem>();
         _survivalSystem = GetComponent<SurvivalSystem>();

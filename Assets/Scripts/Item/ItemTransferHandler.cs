@@ -87,50 +87,7 @@ public class ItemTransferHandler : MonoBehaviour
             return;
         }
 
-        if (_player == null || _player.Inventory == null)
-        {
-            return;
-        }
-
-        if (!ReferenceEquals(slot.SlotCollection, _player.Inventory))
-        {
-            return;
-        }
-
-        ItemInstance item = slot.SlotCollection.GetItem(slot.SlotIndex);
-
-        if (item == null)
-        {
-            return;
-        }
-
-        Vector3 forward = _player.transform.forward;
-        Vector3 right = _player.transform.right;
-        float sideOffset = Random.Range(-_dropSpawnPointSideOffset, _dropSpawnPointSideOffset);
-
-        Vector3 spawnPosition = _player.transform.position + forward * _dropSpawnPointForwardOffset + right * sideOffset + Vector3.up * _dropSpawnPointHeightOffset;
-
-        if (_worldItemPrefab == null)
-        {
-            Debug.LogError("ItemTransferHandler 월드 아이템 프리팹 Null");
-            return;
-        }
-
-        WorldItem worldItem = Instantiate(_worldItemPrefab, spawnPosition, _worldItemPrefab.transform.rotation);
-
-        if (worldItem == null)
-        {
-            Debug.LogError("ItemTransferHandler worldItem Null");
-            return;
-        }
-
-        worldItem.Init(item);
-
-        float throwForce = Random.Range(_dropThrowForceMin, _dropThrowForceMax);
-        worldItem.Throw(forward, throwForce, _dropUpwardForce);
-
-        _player.Inventory.SetItem(slot.SlotIndex, null);
-        OnItemTransferCompleted?.Invoke();
+        DropItem(slot.SlotCollection, slot.SlotIndex);
     }
 
     #region 외부 호출 함수
@@ -341,6 +298,73 @@ public class ItemTransferHandler : MonoBehaviour
         }
 
         _uiItemSplit.StartSplit(source, sourceIndex, target, targetIndex, item);
+    }
+
+    public void StartSplit(ISlotCollection source, int sourceIndex, ItemInstance item)
+    {
+        if (source == null || item == null || item.Amount < 2)
+        {
+            return;
+        }
+
+        for (int i = 0; i < source.SlotCount; i++)
+        {
+            if (source.GetItem(i) != null)
+            {
+                continue;
+            }
+
+            _uiItemSplit.StartSplit(source, sourceIndex, source, i, item);
+            return;
+        }
+    }
+
+    public void DropItem(ISlotCollection source, int sourceIndex)
+    {
+        if (source == null || _player == null || _player.Inventory == null)
+        {
+            return;
+        }
+
+        if (sourceIndex < 0 || sourceIndex >= source.SlotCount)
+        {
+            return;
+        }
+
+        ItemInstance item = source.GetItem(sourceIndex);
+
+        if (item == null)
+        {
+            return;
+        }
+
+        Vector3 forward = _player.transform.forward;
+        Vector3 right = _player.transform.right;
+        float sideOffset = Random.Range(-_dropSpawnPointSideOffset, _dropSpawnPointSideOffset);
+
+        Vector3 spawnPosition = _player.transform.position + forward * _dropSpawnPointForwardOffset + right * sideOffset + Vector3.up * _dropSpawnPointHeightOffset;
+
+        if (_worldItemPrefab == null)
+        {
+            Debug.LogError("ItemTransferHandler 월드 아이템 프리팹 Null");
+            return;
+        }
+
+        WorldItem worldItem = Instantiate(_worldItemPrefab, spawnPosition, _worldItemPrefab.transform.rotation);
+
+        if (worldItem == null)
+        {
+            Debug.LogError("ItemTransferHandler worldItem Null");
+            return;
+        }
+
+        worldItem.Init(item);
+
+        float throwForce = Random.Range(_dropThrowForceMin, _dropThrowForceMax);
+        worldItem.Throw(forward, throwForce, _dropUpwardForce);
+
+        source.SetItem(sourceIndex, null);
+        OnItemTransferCompleted?.Invoke();
     }
 
     public void SetPlayer(Player player)

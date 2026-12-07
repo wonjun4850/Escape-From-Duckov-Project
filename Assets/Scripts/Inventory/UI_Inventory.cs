@@ -227,6 +227,8 @@ public class UI_Inventory : MonoBehaviour
         if (_inventory.CanArrange)
         {
             _inventory.Arrange();
+            IngameUIManager.Instance.HideItemInfo();
+            IngameUIManager.Instance.HideItemContextMenu();
         }
     }
     #endregion

@@ -97,6 +97,22 @@ public class ItemInstance
             return false;
         }
 
+        if (consumable.ReusableCount > 0)
+        {
+            if (remainingUse <= 0)
+            {
+                return false;
+            }
+        }
+
+        else
+        {
+            if (amount <= 0)
+            {
+                return false;
+            }
+        }
+
         bool canRestore = false;
 
         if (consumable.HealthRestore > 0)
@@ -120,7 +136,7 @@ public class ItemInstance
         return canRestore;
     }
 
-    public bool TryUse(ItemInstance item, HpSystem hpsystem)
+    public bool TryUse(HpSystem hpsystem)
     {
         if (!CanUse(hpsystem))
         {
@@ -128,6 +144,36 @@ public class ItemInstance
         }
 
         // 추후 타임 액션 시작
+
+        return true;
+    }
+
+    public bool CompleteUse(HpSystem hpsystem, SurvivalSystem survivalSystem)
+    {
+        if (!(itemData is ConsumableItemDataSO consumable))
+        {
+            return false;
+        }
+
+        if (!Consume(1))
+        {
+            return false;
+        }
+
+        if (consumable.HealthRestore > 0)
+        {
+            hpsystem.Heal(consumable.HealthRestore);
+        }
+
+        if (consumable.EnergyRestore > 0)
+        {
+            survivalSystem.RestoreEnergy(consumable.EnergyRestore);
+        }
+
+        if (consumable.HydrationRestore > 0)
+        {
+            survivalSystem.RestoreHydration(consumable.HydrationRestore);
+        }
 
         return true;
     }

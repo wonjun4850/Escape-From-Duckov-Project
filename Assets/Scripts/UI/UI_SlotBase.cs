@@ -224,13 +224,17 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             return;
         }
 
-        if (eventData.button != PointerEventData.InputButton.Left)
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            return;
+            PlayPunchAnim();
+            IngameUIManager.Instance.ShowItemInfo(this);
         }
 
-        PlayPunchAnim();
-        // 추후에 아이템 정보 UI 패널을 여기서 켜줘야할듯??
+        else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            PlayPunchAnim();
+            IngameUIManager.Instance.ShowItemContextMenu(this);
+        }
     }
 
     public virtual void OnBeginDrag(PointerEventData eventData)
@@ -353,6 +357,8 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             _blurImage.color = new Color32(120, 120, 120, 255);
             _blurImage.material = null;
         }
+
+        IngameUIManager.Instance.ShowHoverKeyGuide(this);
     }
 
     public virtual void OnPointerExit(PointerEventData eventData)
@@ -367,6 +373,8 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             _blurImage.color = _originColor;
             _blurImage.material = _originMat;
         }
+
+        IngameUIManager.Instance.HideHoverKeyGuide();
     }
     #endregion
 }

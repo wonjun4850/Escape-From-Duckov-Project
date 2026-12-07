@@ -13,6 +13,7 @@ public class InputCommandHub : MonoBehaviour
     private readonly Dictionary<string, IInputCommand> _commands = new Dictionary<string, IInputCommand>();
     private readonly Dictionary<string, object> _valueCommands = new Dictionary<string, object>();
     private InputDispatcher _dispatcher;
+    private bool _isTimeActionRunning;
     #endregion
 
     private void Awake()
@@ -297,6 +298,10 @@ public class InputCommandHub : MonoBehaviour
         Execute("Ui.QuickSlotRegister8");
     }
 
+    private void HandleUseItem()
+    {
+        Execute("Ui.UseItem");
+    }
 
     // 여기 아래에서 부터 미구현
 
@@ -320,14 +325,16 @@ public class InputCommandHub : MonoBehaviour
         Execute("Player.CancelAction");
     }
 
-    private void HandleUseItem()
-    {
-        Execute("Ui.UseItem");
-    }    
+        
     #endregion
 
     private void Execute(string key)
     {
+        if (!IsInputAllowed(key))
+        {
+            return;
+        }
+
         if (_commands.TryGetValue(key, out IInputCommand command) == false || command == null)
         {
             return;
@@ -338,6 +345,11 @@ public class InputCommandHub : MonoBehaviour
 
     private void ExecuteValue<T>(string key, T value)
     {
+        if (!IsInputAllowed(key))
+        {
+            return;
+        }
+
         if (_valueCommands.TryGetValue(key, out object obj) == false || obj == null)
         {
             return;
@@ -349,6 +361,16 @@ public class InputCommandHub : MonoBehaviour
         }
     }
 
+    private bool IsInputAllowed(string key)
+    {
+        if (!_isTimeActionRunning)
+        {
+            return true;
+        }
+
+        return key == "Player.Move" || key == "Player.CancelAction";
+    }
+
     #region 외부 호출 함수
     public void RegisterCommands(string key, IInputCommand command)
     {
@@ -358,6 +380,11 @@ public class InputCommandHub : MonoBehaviour
     public void RegisterValueCommands<T>(string key, IInputCommand<T> command)
     {
         _valueCommands[key] = command;
+    }
+
+    public void SetTimeActionState(bool isRunning)
+    {
+        _isTimeActionRunning = isRunning;
     }
     #endregion
 }
