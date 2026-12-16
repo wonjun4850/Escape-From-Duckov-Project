@@ -64,10 +64,10 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         // 테스트용
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.Init(_currentWeapon.WeaponData, this.gameObject);
-        }
+        //if (_currentWeapon != null)
+        //{
+        //    _currentWeapon.Init(_currentWeapon.WeaponData, this.gameObject);
+        //}
     }
 
     private void HandleWeaponFire(WeaponItemDataSO.EWeaponType weaponType)

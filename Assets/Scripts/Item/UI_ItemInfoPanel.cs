@@ -72,6 +72,9 @@ public class UI_ItemInfoPanel : MonoBehaviour
     }
 
     #region 인스펙터
+    [Header("스크롤 라인 참조")]
+    [SerializeField] private ItemInfoScrollLineController _scrollLineController;
+
     [Header("캔버스 그룹")]
     [SerializeField] private CanvasGroup _canvasGroup;
 
@@ -86,6 +89,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
     [SerializeField] private GameObject _remainingObj;
     [SerializeField] private TextMeshProUGUI _remainingText;
+    [SerializeField] private RectMask2D _remainingUseMask;
 
     [SerializeField] private GameObject _amountObj;
     [SerializeField] private TextMeshProUGUI _amountText;
@@ -117,13 +121,21 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
     #region 내부 변수
     private ItemInstance _currentItem;
+    private UI_SlotBase _currentSlot;
     private Dictionary<EItemTag, GameObject> _tagDictionary = new Dictionary<EItemTag, GameObject>();
     private HashSet<EItemTag> _tagSet = new HashSet<EItemTag>();
     private Dictionary<EWeaponOptionType, TextMeshProUGUI> _weaponDictonary = new Dictionary<EWeaponOptionType, TextMeshProUGUI>();
     private Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle> _nonWeaponDictonary = new Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle>();
+    private bool _onlyOnce = false;
     #endregion
 
-    private void Awake()
+    private void OnDisable()
+    {
+        _canvasGroup.DOKill();
+        _canvasGroup.alpha = 0f;
+    }
+
+    private void Init()
     {
         _tagDictionary.Clear();
 
@@ -163,12 +175,8 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
             _nonWeaponDictonary.Add(nonWeapon.OptionType, nonWeapon);
         }
-    }
 
-    private void OnDisable()
-    {
-        _canvasGroup.DOKill();
-        _canvasGroup.alpha = 0f;
+        _onlyOnce = true;
     }
 
     private void Appear()
@@ -180,7 +188,13 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
         _canvasGroup.DOKill();
         this.gameObject.SetActive(true);
-        _canvasGroup.DOFade(1f, _duration);
+        _canvasGroup.DOFade(1f, _duration).OnComplete(() =>
+        {
+            if (_scrollLineController != null)
+            {
+                _scrollLineController.SetActiveScrollLine(true);
+            }
+        });
     }
 
     private void Disappear()
@@ -191,6 +205,12 @@ public class UI_ItemInfoPanel : MonoBehaviour
         }
 
         _canvasGroup.DOKill();
+
+        if (_scrollLineController != null)
+        {
+            _scrollLineController.SetActiveScrollLine(false);
+        }
+
         _canvasGroup.DOFade(0f, _duration).OnComplete(() => this.gameObject.SetActive(false));
     }
 
@@ -216,6 +236,8 @@ public class UI_ItemInfoPanel : MonoBehaviour
             {
                 _remainingText.text = $"{item.RemainingUse} / {consumable.ReusableCount}";
                 _remainingObj.SetActive(true);
+
+                SetRemainingUse(item.RemainingUse, consumable.ReusableCount);
             }
         }
 
@@ -229,6 +251,15 @@ public class UI_ItemInfoPanel : MonoBehaviour
         _descriptionText.text = item.ItemData.ItemDescription;
 
         ApplyTag(item.ItemData);
+    }
+
+    private void SetRemainingUse(float remainingUse, float maxUse)
+    {
+        float width = _remainingUseMask.rectTransform.rect.width;
+        float ratio = Mathf.Clamp01(remainingUse / maxUse);
+        float padding = width * (1f - ratio);
+
+        _remainingUseMask.padding = new Vector4(0, 0, padding, 0);
     }
 
     private void CollectTag(BaseItemDataSO baseItem)
@@ -339,7 +370,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
         else if (item.ItemData is EquipmentItemDataSO equipment)
         {
             UpdateNonWeaponOptionText(equipment);
-            _nonWeaponTypeObj.SetActive(true); 
+            _nonWeaponTypeObj.SetActive(true);
             _variableEquipment.SetActive(true);
         }
 
@@ -438,7 +469,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
     private void UpdateNonWeaponOptionText(EquipmentItemDataSO equipment)
     {
-        foreach(var nonWeapon in _nonWeaponDictonary)
+        foreach (var nonWeapon in _nonWeaponDictonary)
         {
             if (nonWeapon.Value.OptionObject != null)
             {
@@ -491,7 +522,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
             }
         }
     }
-    
+
     private void SetNonWeaponOption(ENonWeaponOptionType type, string valueText)
     {
         if (!_nonWeaponDictonary.TryGetValue(type, out var bundle))
@@ -513,6 +544,11 @@ public class UI_ItemInfoPanel : MonoBehaviour
     #region 외부 호출 함수
     public void Show(UI_SlotBase slot)
     {
+        if (!_onlyOnce)
+        {
+            Init();
+        }
+
         if (slot == null)
         {
             Hide();
@@ -533,6 +569,14 @@ public class UI_ItemInfoPanel : MonoBehaviour
             return;
         }
 
+        if (_currentSlot != null)
+        {
+            _currentSlot.SetSelectBorder(false);
+        }
+
+        _currentSlot = slot;
+        _currentSlot.SetSelectBorder(true);
+
         _currentItem = item;
         SetFixedArea(_currentItem);
         SetVariableArea(_currentItem);
@@ -548,6 +592,12 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
         if (_currentItem != null)
         {
+            _currentItem = null;
+        }
+
+        if (_currentSlot != null)
+        {
+            _currentSlot.SetSelectBorder(false);
             _currentItem = null;
         }
 

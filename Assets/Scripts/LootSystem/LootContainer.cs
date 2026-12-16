@@ -34,6 +34,11 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
         _generatedItem[index] = item;
         OnSlotChanged?.Invoke(index);
     }
+
+    public bool CanSetItem(int index, ItemInstance item)
+    {
+        return index >= 0 && index < SlotCount;
+    }
     #endregion
 
     public enum EObjectType

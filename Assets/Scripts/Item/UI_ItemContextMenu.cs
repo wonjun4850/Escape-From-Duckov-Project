@@ -5,6 +5,7 @@ public class UI_ItemContextMenu : MonoBehaviour
     #region 인스펙터
     [SerializeField] private GameObject _useButton;
     [SerializeField] private GameObject _equipButton;
+    [SerializeField] private GameObject _unequipButton;
     [SerializeField] private GameObject _splitButton;
 
     [Header("위치 보정값")]
@@ -32,8 +33,11 @@ public class UI_ItemContextMenu : MonoBehaviour
             return;
         }
 
+        bool isEquipped = _player.EquipmentHandler.IsEquippedSlot(_currentSlotCollection);
+
         _useButton.SetActive(_currentItem.ItemData is ConsumableItemDataSO);
-        _equipButton.SetActive(_currentItem.ItemData is EquipmentItemDataSO);
+        _equipButton.SetActive(!isEquipped && _currentItem.ItemData is EquipmentItemDataSO);
+        _unequipButton.SetActive(isEquipped && _currentItem.ItemData is EquipmentItemDataSO);
         _splitButton.SetActive(_currentItem.Amount > 1);
     }
 
@@ -104,7 +108,7 @@ public class UI_ItemContextMenu : MonoBehaviour
     #region 버튼 함수
     public void OnClickUseButton()
     {
-        if (_player == null || _currentSlotCollection == null)
+        if (_currentSlotCollection == null)
         {
             return;
         }
@@ -115,8 +119,24 @@ public class UI_ItemContextMenu : MonoBehaviour
 
     public void OnClickEquipButton()
     {
-        Hide();
+        if (_currentSlotCollection == null)
+        {
+            return;
+        }
 
+        _player.EquipmentHandler.TryEquip(_currentSlotCollection, _currentSlotIndex);
+        Hide();
+    }
+
+    public void OnClickUnequipButton()
+    {
+        if (_currentSlotCollection == null)
+        {
+            return;
+        }
+
+        _player.EquipmentHandler.TryUnequip(_currentSlotIndex);
+        Hide();
     }
 
     public void OnClickSplitButton()

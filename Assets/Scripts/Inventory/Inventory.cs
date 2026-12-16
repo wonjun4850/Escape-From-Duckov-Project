@@ -27,6 +27,11 @@ public class Inventory : MonoBehaviour, ISlotCollection
         OnSlotChanged?.Invoke(index);
     }
 
+    public bool CanSetItem(int index, ItemInstance item)
+    {
+        return index >= 0 && index < SlotCount;
+    }
+
     public int SlotCount => _inventoryItems.Count;
     #endregion
 
@@ -39,11 +44,13 @@ public class Inventory : MonoBehaviour, ISlotCollection
     private int _baseInventorySlots;
     private float _baseCarryWeight;
     public event System.Action<int> OnSlotChanged;
+    public event Action OnSlotCountChanged;
     #endregion
 
     #region 프로퍼티
     public IReadOnlyList<ItemInstance> InventorySlots => _inventoryItems;
     public float MaxCarryWeight => _baseCarryWeight;
+    public int BaseInventorySlots => _baseInventorySlots;
 
     public float CurrentWeight
     {
@@ -197,7 +204,7 @@ public class Inventory : MonoBehaviour, ISlotCollection
             int origin = item.Amount;
             int remain = _inventoryItems[i].AddAmountAndGetRemaining(origin);
             int add = origin - remain;
-            
+
             if (add > 0)
             {
                 item.Consume(add);
@@ -223,6 +230,64 @@ public class Inventory : MonoBehaviour, ISlotCollection
         }
 
         return false;
+    }
+
+    public bool CanReduceSlots(int targetSlotCount)
+    {
+        if (targetSlotCount < 0 || targetSlotCount > SlotCount)
+        {
+            return false;
+        }
+
+        return UsedSlotCount <= targetSlotCount;
+    }
+
+    public bool SetSlotCount(int targetSlotCount)
+    {
+        if (targetSlotCount == SlotCount)
+        {
+            return true;
+        }
+
+        if (!CanReduceSlots(targetSlotCount) && targetSlotCount < SlotCount)
+        {
+            return false;
+        }
+
+        if (targetSlotCount > SlotCount)
+        {
+            AddSlots(targetSlotCount - SlotCount);
+        }
+
+        else if (targetSlotCount < SlotCount)
+        {
+            for (int i = targetSlotCount; i < SlotCount; i++)
+            {
+                if (_inventoryItems[i] != null)
+                {
+                    int emptyIndex = _inventoryItems.FindIndex(0, targetSlotCount, item => item == null);
+
+                    if (emptyIndex == -1)
+                    {
+                        return false;
+                    }
+
+                    _inventoryItems[emptyIndex] = _inventoryItems[i];
+                    _inventoryItems[i] = null;
+                }
+            }
+
+            _inventoryItems.RemoveRange(targetSlotCount, _inventoryItems.Count - targetSlotCount);
+        }
+
+        OnSlotCountChanged?.Invoke();
+
+        for (int i = 0; i < SlotCount; i++)
+        {
+            OnSlotChanged?.Invoke(i);
+        }
+
+        return true;
     }
     #endregion
 }

@@ -12,6 +12,9 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private string _paramAttack = "tAttack";
 
     [SerializeField] private float _stepCoolDown = 0.2f;
+
+    [Header("레이어 가중치 변환 속도")]
+    [SerializeField] private float _swapSpeed = 5f;
     #endregion
 
     #region 내부 변수
@@ -24,6 +27,10 @@ public class PlayerAnimation : MonoBehaviour
     private int _hashAttack;
 
     private float _lastEventTime;
+
+    private float _targetLayerWeight;
+    private int _handSlotIndex = -1;
+    private float _nextTargetLayerWeight = -1f;
     #endregion
 
     private void Awake()
@@ -41,6 +48,73 @@ public class PlayerAnimation : MonoBehaviour
         _hashMoveY = Animator.StringToHash(_paramMoveY);
         _hashDodge = Animator.StringToHash(_paramDodge);
         _hashAttack = Animator.StringToHash(_paramAttack);
+    }
+
+    private void OnEnable()
+    {
+        if (QuickSlotManager.Instance != null)
+        {
+            QuickSlotManager.Instance.OnHighlightSlotChanged += HighlightSlotChanged;
+            HighlightSlotChanged();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (QuickSlotManager.Instance != null)
+        {
+            QuickSlotManager.Instance.OnHighlightSlotChanged -= HighlightSlotChanged;
+        }
+    }
+
+    void Update()
+    {
+        if (_anim == null)
+        {
+            return;
+        }
+
+        float current = _anim.GetLayerWeight(1);
+
+        if (Mathf.Approximately(current, _targetLayerWeight))
+        {
+            if (_nextTargetLayerWeight >= 0f)
+            {
+                _targetLayerWeight = _nextTargetLayerWeight;
+                _nextTargetLayerWeight = -1f;
+            }
+
+            return;
+        }
+
+        current = Mathf.MoveTowards(current, _targetLayerWeight, _swapSpeed * Time.deltaTime);
+
+        _anim.SetLayerWeight(1, current);
+    }
+
+    private void HighlightSlotChanged()
+    {
+        int index = QuickSlotManager.Instance.HighlightIndex;
+        bool hasItemInHand = index >= 0;
+
+        if (index == _handSlotIndex)
+        {
+            return;
+        }
+
+        if (_handSlotIndex >= 0 && hasItemInHand)
+        {
+            _targetLayerWeight = 0f;
+            _nextTargetLayerWeight = 1f;
+        }
+
+        else
+        {
+            _targetLayerWeight = hasItemInHand ? 1f : 0f;
+            _nextTargetLayerWeight = -1f;
+        }
+
+        _handSlotIndex = index;
     }
 
     #region 외부 호출 함수
@@ -82,26 +156,4 @@ public class PlayerAnimation : MonoBehaviour
         _lastEventTime = Time.time;
     }
     #endregion
-
-
-    /// <summary>
-    /// 아래는 테스트용도
-    /// </summary>
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) ChangeWeaponMode(true);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) ChangeWeaponMode(false);
-    }
-    private void ChangeWeaponMode(bool b)
-    {
-        if (b)
-        {
-            _anim.SetLayerWeight(1, 0f);
-        }
-
-        else
-        {
-            _anim.SetLayerWeight(1, 1f);
-        }
-    }
 }

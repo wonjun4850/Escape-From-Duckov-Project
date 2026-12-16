@@ -91,21 +91,21 @@ public class ItemTransferHandler : MonoBehaviour
     }
 
     #region 외부 호출 함수
-    public void MoveItem(ISlotCollection source, int sourceIndex, ISlotCollection target, int targetIndex)
+    public bool MoveItem(ISlotCollection source, int sourceIndex, ISlotCollection target, int targetIndex)
     {
         if (source == null || target == null)
         {
-            return;
+            return false;
         }
 
         if (source == target && sourceIndex == targetIndex)
         {
-            return;
+            return false;
         }
 
         if (sourceIndex < 0 || sourceIndex >= source.SlotCount || targetIndex < 0 || targetIndex >= target.SlotCount)
         {
-            return;
+            return false;
         }
 
         ItemInstance sourceItem = source.GetItem(sourceIndex);
@@ -113,7 +113,22 @@ public class ItemTransferHandler : MonoBehaviour
 
         if (sourceItem == null)
         {
-            return;
+            return false;
+        }
+
+        if (!target.CanSetItem(targetIndex, sourceItem))
+        {
+            return false;
+        }
+
+        if (!source.CanSetItem(sourceIndex, targetItem))
+        {
+            return false;
+        }
+
+        if (targetItem == null && source is EquipmentSlot equipmentSource && !equipmentSource.CanUnequip(sourceIndex, target))
+        {
+            return false;
         }
 
         if (targetItem == null)
@@ -121,7 +136,7 @@ public class ItemTransferHandler : MonoBehaviour
             target.SetItem(targetIndex, sourceItem);
             source.SetItem(sourceIndex, null);
             OnItemTransferCompleted?.Invoke();
-            return;
+            return true;
         }
 
         if (sourceItem.ItemData.ItemId == targetItem.ItemData.ItemId)
@@ -132,7 +147,7 @@ public class ItemTransferHandler : MonoBehaviour
 
             if (movedAmount <= 0)
             {
-                return;
+                return false;
             }
 
             sourceItem.Consume(movedAmount);
@@ -149,37 +164,53 @@ public class ItemTransferHandler : MonoBehaviour
 
             target.SetItem(targetIndex, targetItem);
             OnItemTransferCompleted?.Invoke();
-            return;
+            return true;
         }
 
         source.SetItem(sourceIndex, targetItem);
         target.SetItem(targetIndex, sourceItem);
         OnItemTransferCompleted?.Invoke();
+        return true;
     }
 
-    public void AutoMoveItem(ISlotCollection source, int sourceIndex, ISlotCollection target)
+    public bool AutoMoveItem(ISlotCollection source, int sourceIndex, ISlotCollection target)
     {
         if (source == null || target == null || source == target)
         {
-            return;
+            return false;
         }
 
         if (sourceIndex < 0 || sourceIndex >= source.SlotCount)
         {
-            return;
+            return false;
         }
 
         ItemInstance sourceItem = source.GetItem(sourceIndex);
 
         if (sourceItem == null)
         {
-            return;
+            return false;
+        }
+
+        if (!source.CanSetItem(sourceIndex, null))
+        {
+            return false;
+        }
+
+        if (source is EquipmentSlot equipmentSource && !equipmentSource.CanUnequip(sourceIndex, target))
+        {
+            return false;
         }
 
         int totalMovedAmount = 0;
 
         for (int i = 0; i < target.SlotCount; i++)
         {
+            if (!target.CanSetItem(i, sourceItem))
+            {
+                continue;
+            }
+
             ItemInstance targetItem = target.GetItem(i);
 
             if (targetItem == null)
@@ -208,12 +239,17 @@ public class ItemTransferHandler : MonoBehaviour
             {
                 source.SetItem(sourceIndex, null);
                 OnItemTransferCompleted?.Invoke();
-                return;
+                return true;
             }
         }
 
         for (int i = 0; i < target.SlotCount; i++)
         {
+            if (!target.CanSetItem(i, sourceItem))
+            {
+                continue;
+            }
+
             if (target.GetItem(i) != null)
             {
                 continue;
@@ -222,7 +258,7 @@ public class ItemTransferHandler : MonoBehaviour
             target.SetItem(i, sourceItem);
             source.SetItem(sourceIndex, null);
             OnItemTransferCompleted?.Invoke();
-            return;
+            return true;
         }
 
         source.SetItem(sourceIndex, sourceItem);
@@ -231,6 +267,8 @@ public class ItemTransferHandler : MonoBehaviour
         {
             OnItemTransferCompleted?.Invoke();
         }
+
+        return totalMovedAmount > 0;
     }
 
     public void SplitItem(ISlotCollection source, int sourceIndex, ISlotCollection target, int targetIndex, int splitAmount)
@@ -269,6 +307,11 @@ public class ItemTransferHandler : MonoBehaviour
         }
 
         ItemInstance splitItem = new ItemInstance(sourceItem.ItemData, splitAmount, sourceItem.RemainingUse, sourceItem.IsSearched);
+
+        if (!target.CanSetItem(targetIndex, splitItem))
+        {
+            return;
+        }
 
         if (!sourceItem.Consume(splitAmount))
         {
@@ -334,6 +377,11 @@ public class ItemTransferHandler : MonoBehaviour
         ItemInstance item = source.GetItem(sourceIndex);
 
         if (item == null)
+        {
+            return;
+        }
+
+        if (!source.CanSetItem(sourceIndex, null))
         {
             return;
         }

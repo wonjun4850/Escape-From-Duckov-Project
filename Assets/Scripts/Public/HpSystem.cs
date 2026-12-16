@@ -14,6 +14,8 @@ public class HpSystem : MonoBehaviour, IDamageable
     private SurvivalSystem _survivalSystem;
 
     private float _baseMaxHealth;
+    private float _maxHealth;
+    private float _defense;
 
     private float _currentHP;
     private float _hungerTickTimer;
@@ -82,8 +84,10 @@ public class HpSystem : MonoBehaviour, IDamageable
             return;
         }
 
-        _currentHP -= amount;
-        _currentHP = Mathf.Clamp(_currentHP, 0, _baseMaxHealth);
+        float finalDamage = amount * (10f / (10f + _defense));
+
+        _currentHP -= finalDamage;
+        _currentHP = Mathf.Clamp(_currentHP, 0, _maxHealth);
 
         OnDamaged?.Invoke();
         OnHpChanged?.Invoke(GetHpRatio());
@@ -99,6 +103,7 @@ public class HpSystem : MonoBehaviour, IDamageable
     public void Init(float max, float current)
     {
         _baseMaxHealth = max;
+        _maxHealth = max;
         _currentHP = current;
         _isInit = true;
     }
@@ -121,14 +126,14 @@ public class HpSystem : MonoBehaviour, IDamageable
         }
 
         _currentHP += amount;
-        _currentHP = Mathf.Clamp(_currentHP, 0, _baseMaxHealth);
+        _currentHP = Mathf.Clamp(_currentHP, 0, _maxHealth);
         OnHpChanged?.Invoke(GetHpRatio());
     }
 
     // UI 에서 사용할 함수
     public float GetHpRatio()
     {
-        return _currentHP / _baseMaxHealth;
+        return _currentHP / _maxHealth;
     }
 
     public float GetCurrentHp()
@@ -138,7 +143,28 @@ public class HpSystem : MonoBehaviour, IDamageable
 
     public float GetMaxHp()
     {
-        return _baseMaxHealth;
+        return _maxHealth;
+    }
+
+    public void SetBonusMaxHealth(float bonus)
+    {
+        float beforeMaxHealth = _maxHealth;
+
+        _maxHealth = _baseMaxHealth + bonus;
+
+        float maxHealthChange = _maxHealth - beforeMaxHealth;
+
+        if (!_isDead)
+        {
+            _currentHP = Mathf.Clamp(_currentHP + maxHealthChange, 1f, _maxHealth);
+        }
+
+        OnHpChanged?.Invoke(GetHpRatio());
+    }
+
+    public void SetDefense(float defense)
+    {
+        _defense = Mathf.Max(0, defense);
     }
     #endregion
 }

@@ -16,6 +16,22 @@ public class WarehouseManager : MonoBehaviour
     [SerializeField] private BaseItemDataSO _testItemData4;
     [SerializeField] private BaseItemDataSO _testItemData5;
     [SerializeField] private BaseItemDataSO _testItemData6;
+    [SerializeField] private BaseItemDataSO _testItemData7;
+    [SerializeField] private BaseItemDataSO _testItemData8;
+    [SerializeField] private BaseItemDataSO _testItemData9;
+    [SerializeField] private BaseItemDataSO _testItemData10;
+
+    [SerializeField] private BaseItemDataSO _testItemData11;
+    [SerializeField] private BaseItemDataSO _testItemData12;
+    [SerializeField] private BaseItemDataSO _testItemData13;
+    [SerializeField] private BaseItemDataSO _testItemData14;
+    [SerializeField] private BaseItemDataSO _testItemData15;
+    [SerializeField] private BaseItemDataSO _testItemData16;
+    [SerializeField] private BaseItemDataSO _testItemData17;
+    [SerializeField] private BaseItemDataSO _testItemData18;
+    [SerializeField] private BaseItemDataSO _testItemData19;
+    [SerializeField] private BaseItemDataSO _testItemData20;
+
     #endregion
 
     #region 내부 변수
@@ -97,12 +113,43 @@ public class WarehouseManager : MonoBehaviour
         ItemInstance testItem4 = new ItemInstance(_testItemData4, 1, 0f, true);
         ItemInstance testItem5 = new ItemInstance(_testItemData5, 1, 5f, true);
         ItemInstance testItem6 = new ItemInstance(_testItemData6, 7777, 0f, true);
+        ItemInstance testItem7 = new ItemInstance(_testItemData7, 1, 0f, true);
+        ItemInstance testItem8 = new ItemInstance(_testItemData8, 1, 0f, true);
+        ItemInstance testItem9 = new ItemInstance(_testItemData9, 1, 0f, true);
+        ItemInstance testItem10 = new ItemInstance(_testItemData10, 1, 0f, true);
+
+        ItemInstance testItem11 = new ItemInstance(_testItemData11, 1, 0f, true);
+        ItemInstance testItem12 = new ItemInstance(_testItemData12, 1, 0f, true);
+        ItemInstance testItem13 = new ItemInstance(_testItemData13, 1, 0f, true);
+        ItemInstance testItem14 = new ItemInstance(_testItemData14, 1, 0f, true);
+        ItemInstance testItem15 = new ItemInstance(_testItemData15, 1, 0f, true);
+        ItemInstance testItem16 = new ItemInstance(_testItemData16, 1, 0f, true);
+        ItemInstance testItem17 = new ItemInstance(_testItemData17, 1, 0f, true);
+        ItemInstance testItem18 = new ItemInstance(_testItemData18, 1, 0f, true);
+        ItemInstance testItem19 = new ItemInstance(_testItemData19, 1, 0f, true);
+        ItemInstance testItem20 = new ItemInstance(_testItemData20, 1, 0f, true);
+
         player.Warehouse.SetItem(0, testItem1);
         player.Warehouse.SetItem(1, testItem2);
         player.Warehouse.SetItem(2, testItem3);
         player.Warehouse.SetItem(3, testItem4);
         player.Warehouse.SetItem(4, testItem5);
         player.Warehouse.SetItem(5, testItem6);
+        player.Warehouse.SetItem(6, testItem7);
+        player.Warehouse.SetItem(7, testItem8);
+        player.Warehouse.SetItem(8, testItem9);
+        player.Warehouse.SetItem(9, testItem10);
+
+        player.Warehouse.SetItem(10, testItem11);
+        player.Warehouse.SetItem(11, testItem12);
+        player.Warehouse.SetItem(12, testItem13);
+        player.Warehouse.SetItem(13, testItem14);
+        player.Warehouse.SetItem(14, testItem15);
+        player.Warehouse.SetItem(15, testItem16);
+        player.Warehouse.SetItem(16, testItem17);
+        player.Warehouse.SetItem(17, testItem18);
+        player.Warehouse.SetItem(18, testItem19);
+        player.Warehouse.SetItem(19, testItem20);
     }
     #endregion
 }

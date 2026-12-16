@@ -333,5 +333,11 @@ public class PlayerMovement : MonoBehaviour
     {
         _canRotateToMouse = canRotate;
     }
+
+    public void StopRunning()
+    {
+        _requestRun = false;
+        _isRunning = false;
+    }
     #endregion
 }

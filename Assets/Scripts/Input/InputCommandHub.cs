@@ -298,16 +298,14 @@ public class InputCommandHub : MonoBehaviour
         Execute("Ui.QuickSlotRegister8");
     }
 
+    private void HandleCancelAction()
+    {
+        Execute("Player.CancelAction");
+    }
+
     private void HandleUseItem()
     {
         Execute("Ui.UseItem");
-    }
-
-    // 여기 아래에서 부터 미구현
-
-    private void HandleMeleeSlot()
-    {
-        Execute("Player.MeleeSlot");
     }
 
     private void HandleWeaponSlot1()
@@ -318,14 +316,14 @@ public class InputCommandHub : MonoBehaviour
     private void HandleWeaponSlot2()
     {
         Execute("Player.WeaponSlot2");
-    }       
-
-    private void HandleCancelAction()
-    {
-        Execute("Player.CancelAction");
     }
 
-        
+    // 여기 아래에서 부터 미구현
+
+    private void HandleMeleeSlot()
+    {
+        Execute("Player.MeleeSlot");
+    }
     #endregion
 
     private void Execute(string key)

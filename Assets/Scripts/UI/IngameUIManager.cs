@@ -21,6 +21,8 @@ public class IngameUIManager : MonoBehaviour
     [SerializeField] private UI_ItemInfoPanel _itemInfoPanel;
     [SerializeField] private UI_HoverKeyGuide _hoverKeyGuide;
     [SerializeField] private UI_ItemContextMenu _itemContextMenu;
+    [SerializeField] private UI_TimeAction _timeAction;
+    [SerializeField] private UI_Equipment _uiEquipment;
 
     [Header("탈출UI 연결")]
     [SerializeField] private UI_EscapeTimer _escapeTimer;
@@ -96,6 +98,7 @@ public class IngameUIManager : MonoBehaviour
         _itemInfoPanel.gameObject.SetActive(false);
         _hoverKeyGuide.gameObject.SetActive(false);
         _itemContextMenu.gameObject.SetActive(false);
+        _timeAction.gameObject.SetActive(false);
 
         // Ingame 키 등록
         InputCommandHub.Instance.RegisterCommands("Player.Pause", new SimpleCommand(OnPause));
@@ -131,8 +134,10 @@ public class IngameUIManager : MonoBehaviour
 
     private void CloseInventory()
     {
+        _hoverKeyGuide.Hide();
         _uiInventory.Close();
         _itemInfoPanel.Hide();
+        _itemContextMenu.Hide();
         _canvasInteraction.enabled = true;
         OnInventoryClosed?.Invoke();
     }
@@ -274,6 +279,7 @@ public class IngameUIManager : MonoBehaviour
         }
 
         _player.ItemUseHandler.TryUse(slot.SlotCollection, slot.SlotIndex);
+        CloseInventory();
     }
     #endregion
 
@@ -314,6 +320,8 @@ public class IngameUIManager : MonoBehaviour
         }
 
         _itemContextMenu.SetPlayer(player);
+        player.GetComponent<PlayerTimeAction>().Init(_timeAction);
+        GetComponentInChildren<UI_Equipment>(true)?.Setup(player.EquipmentSlot, player.EquipmentHandler);
     }
 
     public void RegisterCamera(IngameCamera ingameCamera)
@@ -382,6 +390,15 @@ public class IngameUIManager : MonoBehaviour
         _hoverKeyGuide.Hide();
     }
 
-
+    public void CloseInventoryForTimeAction()
+    {
+        if (_uiInventory.gameObject.activeSelf)
+        {
+            CloseInventory();
+            _hudTransition.Show();
+            _ingameCamera.SetFocusPlayer(false);
+            _player.Movement.SetRotateToMouse(true);
+        }
+    }
     #endregion
 }

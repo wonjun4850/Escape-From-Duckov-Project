@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.Networking;
 using Cysharp.Threading.Tasks;
 
-
 public struct SheetData
 {
     public string SheetName;
@@ -243,7 +242,8 @@ public class GoogleSheetImport : EditorWindow
                     float.TryParse(fields[15].Trim(), out float projectileSpeed) ? projectileSpeed : 0f,
                     float.TryParse(fields[16].Trim(), out float projectileLifetime) ? projectileLifetime : 0f,
                     int.TryParse(fields[17].Trim(), out int perShot) ? perShot : 0,
-                    null
+                    null,
+                    Enum.TryParse(fields[19].Trim(), out AmmoItemDataSO.EAmmoType ammoType) ? ammoType : AmmoItemDataSO.EAmmoType.None
                     //AssetDatabase.LoadAssetAtPath<GameObject>(fields[18].Trim()) ÃÑ¾Ë ÇÁ¸®ÆÕ
                     );
 

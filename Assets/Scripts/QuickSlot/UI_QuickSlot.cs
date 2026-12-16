@@ -9,8 +9,14 @@ public class UI_QuickSlot : MonoBehaviour
     [Header("매니저 참조")]
     [SerializeField] private QuickSlotManager _quickSlotManager;
 
-    [Header("슬롯 오브젝트 참조")]
-    [SerializeField] private UI_QuickSlotSlot[] _slots;
+    [Header("무기슬롯 오브젝트 참조")]
+    [SerializeField] private UI_QuickSlotSlot[] _weaponSlots;
+
+    [Header("퀵슬롯 오브젝트 참조")]
+    [SerializeField] private UI_QuickSlotSlot[] _quickSlots;
+
+    [Header("HUD 에서만 체크")]
+    [SerializeField] private bool _isHud = false;
     #endregion
 
     #region 내부 변수
@@ -24,19 +30,12 @@ public class UI_QuickSlot : MonoBehaviour
             Debug.LogError("UI_QuickSlot 매니저 참조 Null");
         }
 
-        for (int i = 0; i < _slots.Length; i++)
+        if (_isHud && _weaponSlots.Length != QuickSlotManager.WEAPON_SLOT_COUNT)
         {
-            if (_slots[i] == null)
-            {
-                Debug.LogError($"UI_QuickSlot: {i}번 슬롯 참조 Null");
-            }
-        }
-
-        if (_slots.Length != 6)
-        {
-            Debug.LogError("UI_QuickSlot 슬롯 참조 개수 확인");
+            Debug.LogError("슬롯 확인필요");
         }
     }
+
     private void OnEnable()
     {
         _bindCoroutine = StartCoroutine(CO_Bind());
@@ -53,6 +52,11 @@ public class UI_QuickSlot : MonoBehaviour
         if (_quickSlotManager != null)
         {
             _quickSlotManager.OnQuickSlotChanged -= QuickSlotChanged;
+
+            if (_isHud)
+            {
+                _quickSlotManager.OnHighlightSlotChanged -= HighlightSlotChanged;
+            }
         }
     }
 
@@ -62,6 +66,12 @@ public class UI_QuickSlot : MonoBehaviour
 
         _quickSlotManager.OnQuickSlotChanged += QuickSlotChanged;
 
+        if (_isHud)
+        {
+            _quickSlotManager.OnHighlightSlotChanged += HighlightSlotChanged;
+            HighlightSlotChanged();
+        }
+
         Refresh();
 
         _bindCoroutine = null;
@@ -69,26 +79,41 @@ public class UI_QuickSlot : MonoBehaviour
 
     private void QuickSlotChanged(int quickSlotIndex)
     {
-        if (quickSlotIndex < 0 || quickSlotIndex >= _slots.Length)
+        if (quickSlotIndex < 0 || quickSlotIndex >= _quickSlots.Length)
         {
             return;
         }
 
-        _slots[quickSlotIndex].ClearSlot();
+        _quickSlots[quickSlotIndex].ClearSlot();
 
         ItemInstance item = _quickSlotManager.QuickSlots[quickSlotIndex].ItemInstance;
 
         if (item != null)
         {
-            _slots[quickSlotIndex].SetSlot(item);
+            _quickSlots[quickSlotIndex].SetSlot(item);
         }
     }
 
     private void Refresh()
     {
-        for (int i = 0; i < _slots.Length; i++)
+        for (int i = 0; i < _quickSlots.Length; i++)
         {
             QuickSlotChanged(i);
+        }
+    }
+
+    private void HighlightSlotChanged()
+    {
+        int highlightIndex = _quickSlotManager.HighlightIndex;
+
+        for (int i = 0; i < _weaponSlots.Length; i++)
+        {
+            _weaponSlots[i].SetSelectBorder(i == highlightIndex);
+        }
+
+        for (int i = 0; i < _quickSlots.Length; i++)
+        {
+            _quickSlots[i].SetSelectBorder(i + QuickSlotManager.WEAPON_SLOT_COUNT == highlightIndex);
         }
     }
 }

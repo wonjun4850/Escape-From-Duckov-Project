@@ -6,7 +6,7 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     #region 인스펙터
-    [SerializeField] private WeaponItemDataSO _weaponData;
+    
     #endregion
 
     #region 내부 변수
@@ -15,6 +15,7 @@ public class Weapon : MonoBehaviour
     public bool IsAiming { get; private set; }
     public float FinalSpread { get; private set; }
 
+    private ItemInstance _weaponItem;
     private WeaponShooter _shooter;
     private WeaponAmmo _ammo;
     private WeaponRecoil _recoil;
@@ -24,61 +25,57 @@ public class Weapon : MonoBehaviour
     #endregion
 
     #region 프로퍼티
-    public WeaponItemDataSO WeaponData => _weaponData;
+    public WeaponItemDataSO WeaponData => _weaponItem?.ItemData as WeaponItemDataSO;
     public WeaponShooter Shooter => _shooter;
     public WeaponAmmo Ammo => _ammo;
     public WeaponRecoil Recoil => _recoil;
     public WeaponAudio Audio => _audio;
+    public ItemInstance WeaponItem => _weaponItem;
     #endregion
 
     #region 외부 호출 함수
-    public void Init(WeaponItemDataSO data, GameObject owner)
+    public void Init(ItemInstance item, GameObject owner)
     {
+        _weaponItem = item;
         _shooter = GetComponent<WeaponShooter>();
         _ammo = GetComponent<WeaponAmmo>();
         _recoil = GetComponent<WeaponRecoil>();
         _audio = GetComponent<WeaponAudio>();
         _camera = Camera.main.GetComponent<IngameCamera>();
 
-        _weaponData = data;
         Owner = owner;
         _isPlayer = Owner.CompareTag("Player");
-        FinalSpread = _weaponData.Spread;
+        FinalSpread = WeaponData.Spread;
 
         if (_shooter != null)
         {
             _shooter.Init(this);
-            //Debug.Log("총 슈터 초기화");
         }
 
         if (_ammo != null)
         {
             _ammo.Init(this);
-            //Debug.Log("총 총알 초기화");
         }
 
         if (_recoil != null)
         {
             _recoil.Init(this);
-            //Debug.Log("총 반동 초기화");
         }
 
         if (_audio != null)
         {
             _audio.Init(this);
-            //Debug.Log("총 오디오 초기화");
         }
 
         if (_camera != null && _isPlayer)
         {
             _camera.ActiveWeapon(this);
-            //Debug.Log("카메라 활성화");
         }
 
         if (!_isPlayer)
         {
             float enemySpreadOffset = owner.CompareTag("Boss") ? 0.7f : 1.3f;
-            FinalSpread = _weaponData.Spread * enemySpreadOffset;
+            FinalSpread = WeaponData.Spread * enemySpreadOffset;
         }
     }
 
@@ -90,7 +87,7 @@ public class Weapon : MonoBehaviour
             {
                 _shooter.Fire(target, isHeadShot);
                 _ammo.ConsumeAmmo();
-                OnWeaponFire?.Invoke(_weaponData.WeaponType);
+                OnWeaponFire?.Invoke(WeaponData.WeaponType);
 
                 if (_isPlayer)
                 {
@@ -113,7 +110,7 @@ public class Weapon : MonoBehaviour
 
             else
             {
-                if (_ammo.CurrentAmmo == 0 && !_ammo.IsReloading && _weaponData.WeaponType != WeaponItemDataSO.EWeaponType.Melee)
+                if (_ammo.CurrentAmmo == 0 && !_ammo.IsReloading && WeaponData.WeaponType != WeaponItemDataSO.EWeaponType.Melee)
                 {
                     if (Input.GetMouseButtonDown(0))
                     {

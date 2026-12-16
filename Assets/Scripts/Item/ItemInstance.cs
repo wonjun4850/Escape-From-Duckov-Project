@@ -8,19 +8,22 @@ public class ItemInstance
     private int amount;
     private float remainingUse;
     private bool isSearched;
+    private int currentAmmo;
 
     public BaseItemDataSO ItemData => itemData;
     public int Amount => amount;
     public float RemainingUse => remainingUse;
     public bool IsSearched => isSearched;
     public float TotalWeight => itemData != null ? itemData.ItemWeight * amount : 0f;
+    public int CurrentAmmo => currentAmmo;
 
-    public ItemInstance(BaseItemDataSO itemData, int amount, float remainingUse, bool isSearched = true)
+    public ItemInstance(BaseItemDataSO itemData, int amount, float remainingUse, bool isSearched = true, int currentAmmo = 0)
     {
         this.itemData = itemData;
         this.amount = amount;
         this.remainingUse = remainingUse;
         this.isSearched = isSearched;
+        this.currentAmmo = currentAmmo;
     }
 
     #region 외부 호출 함수
@@ -136,18 +139,6 @@ public class ItemInstance
         return canRestore;
     }
 
-    public bool TryUse(HpSystem hpsystem)
-    {
-        if (!CanUse(hpsystem))
-        {
-            return false;
-        }
-
-        // 추후 타임 액션 시작
-
-        return true;
-    }
-
     public bool CompleteUse(HpSystem hpsystem, SurvivalSystem survivalSystem)
     {
         if (!(itemData is ConsumableItemDataSO consumable))
@@ -176,6 +167,32 @@ public class ItemInstance
         }
 
         return true;
+    }
+
+    public bool ConsumeAmmo(int count = 1)
+    {
+        if (itemData is not WeaponItemDataSO)
+        {
+            return false;
+        }
+
+        if (count <= 0 || currentAmmo < count)
+        {
+            return false;
+        }
+
+        currentAmmo -= count;
+        return true;
+    }
+
+    public void ReloadAmmo(int amount)
+    {
+        if (itemData is not WeaponItemDataSO weaponData)
+        {
+            return;
+        }
+
+        currentAmmo = Mathf.Clamp(currentAmmo + amount, 0, weaponData.MagazineSize);
     }
     #endregion
 }

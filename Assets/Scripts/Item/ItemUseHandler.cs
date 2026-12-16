@@ -11,12 +11,15 @@ public class ItemUseHandler : MonoBehaviour
     #region 내부 변수
     private HpSystem _hpSystem;
     private SurvivalSystem _survivalSystem;
+    private PlayerTimeAction _action;
+    public event System.Action OnCompleteUse;
     #endregion
 
     private void Awake()
     {
         _hpSystem = GetComponent<HpSystem>();
         _survivalSystem = GetComponent<SurvivalSystem>();
+        _action = GetComponent<PlayerTimeAction>();
     }
 
     #region 외부 호출 함수
@@ -39,7 +42,11 @@ public class ItemUseHandler : MonoBehaviour
             return false;
         }
 
-        return true;
+        ConsumableItemDataSO consumable = item.ItemData as ConsumableItemDataSO;
+
+        float useTime = consumable.UseTime;
+
+        return _action.StartUse(useTime, () => CompleteUse(slot, index));
     }
 
     public bool CompleteUse(ISlotCollection slot, int index)
@@ -64,10 +71,12 @@ public class ItemUseHandler : MonoBehaviour
         if (item.IsDepleted())
         {
             slot.SetItem(index, null);
+            OnCompleteUse?.Invoke();
             return true;
         }
 
         slot.SetItem(index, item);
+        OnCompleteUse?.Invoke();
         return true;
     }
     #endregion

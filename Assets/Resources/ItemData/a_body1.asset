@@ -21,7 +21,8 @@ MonoBehaviour:
   _itemWeight: 2
   _maxStackSize: 1
   _itemIcon: {fileID: 21300000, guid: 8c2805dd88ca0744faa59a2f89f28751, type: 3}
-  _itemPrefab: {fileID: 0}
+  _itemPrefab: {fileID: 9217512686548775398, guid: 2ccfdceaf25414e4292c89611efd5601,
+    type: 3}
   _equipmentSlot: 4
   _armorValue: 1
   _extraInventorySlots: 0

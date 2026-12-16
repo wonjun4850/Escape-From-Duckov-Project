@@ -25,9 +25,11 @@ MonoBehaviour:
   _itemWeight: 3.65
   _maxStackSize: 1
   _itemIcon: {fileID: 21300000, guid: 1522e0725527b1745bbdc3677697b913, type: 3}
-  _itemPrefab: {fileID: 0}
+  _itemPrefab: {fileID: 8619548731229622491, guid: 806c897d0920b7d448d40f5c0fbc99ea,
+    type: 3}
   _equipmentSlot: 1
   _weaponType: 5
+  _ammoType: 4
   _isAutomatic: 0
   _damage: 18
   _effectiveRange: 28.3

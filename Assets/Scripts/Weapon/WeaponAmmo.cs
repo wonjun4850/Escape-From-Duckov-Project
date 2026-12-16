@@ -6,15 +6,13 @@ public class WeaponAmmo : MonoBehaviour
 {
     #region 내부 변수
     private Weapon _weapon;
-
     private bool _isInit = false;
     private bool _isReloading = false;
-    private int _currentAmmo = 0;
     #endregion
 
     #region 프로퍼티
     public bool IsReloading => _isReloading;
-    public int CurrentAmmo => _currentAmmo;
+    public int CurrentAmmo => _weapon.WeaponItem.CurrentAmmo;
     #endregion
 
     private IEnumerator CoReload()
@@ -28,7 +26,7 @@ public class WeaponAmmo : MonoBehaviour
 
         yield return new WaitForSeconds(_weapon.WeaponData.ReloadTime);
 
-        _currentAmmo = _weapon.WeaponData.MagazineSize;
+        _weapon.WeaponItem.ReloadAmmo(_weapon.WeaponData.MagazineSize);
 
         if (_weapon.Audio != null)
         {
@@ -42,7 +40,6 @@ public class WeaponAmmo : MonoBehaviour
     public void Init(Weapon weapon)
     {
         _weapon = weapon;
-        _currentAmmo = 0;
         _isInit = true;
     }
 
@@ -53,16 +50,13 @@ public class WeaponAmmo : MonoBehaviour
             return;
         }
 
-        if (_currentAmmo > 0)
-        {
-            _currentAmmo--;
+        _weapon.WeaponItem.ConsumeAmmo();
 
-            if (_currentAmmo == 0)
+        if (CurrentAmmo == 0)
+        {
+            if (_weapon.Audio != null)
             {
-                if (_weapon.Audio != null)
-                {
-                    _weapon.Audio.PlayAmmoEmptySound();
-                }
+                _weapon.Audio.PlayAmmoEmptySound();
             }
         }
     }
@@ -79,7 +73,7 @@ public class WeaponAmmo : MonoBehaviour
             return true;
         }
 
-        return _currentAmmo > 0 && !_isReloading;
+        return CurrentAmmo > 0 && !_isReloading;
     }
 
     public void TryReload()
@@ -89,7 +83,7 @@ public class WeaponAmmo : MonoBehaviour
             return;
         }
 
-        if (_currentAmmo >= _weapon.WeaponData.MagazineSize)
+        if (CurrentAmmo >= _weapon.WeaponData.MagazineSize)
         {
             return;
         }

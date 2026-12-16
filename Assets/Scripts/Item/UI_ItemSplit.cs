@@ -81,6 +81,7 @@ public class UI_ItemSplit : MonoBehaviour
         }
 
         IngameUIManager.Instance.HideItemContextMenu();
+        IngameUIManager.Instance.HideItemInfo();
 
         _source = source;
         _sourceIndex = sourceIndex;

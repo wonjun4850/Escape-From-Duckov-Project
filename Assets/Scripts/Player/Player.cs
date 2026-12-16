@@ -23,6 +23,9 @@ public class Player : MonoBehaviour
     private Inventory _inventory;
     private Warehouse _warehouse;
     private ItemUseHandler _itemUseHandler;
+    private EquipmentHandler _equipmentHandler;
+    private EquipmentSlot _equipmentSlot;
+    private PlayerTimeAction _playerTimeAction;
     #endregion
 
     #region 프로퍼티
@@ -35,8 +38,10 @@ public class Player : MonoBehaviour
     public Interaction Interaction => _interaction;
     public Inventory Inventory => _inventory;
     public Warehouse Warehouse => _warehouse;
-
     public ItemUseHandler ItemUseHandler => _itemUseHandler;
+    public EquipmentHandler EquipmentHandler => _equipmentHandler;
+    public EquipmentSlot EquipmentSlot => _equipmentSlot;
+    public PlayerTimeAction PlayerTimeAction => _playerTimeAction;
 
     public int TotalCashAmount
     {
@@ -53,14 +58,12 @@ public class Player : MonoBehaviour
         }
     }
 
-    public float CurrentWeight => _inventory.CurrentWeight;
-    public float MaxCarryWeight => _inventory.MaxCarryWeight;
-  
+    public float CurrentWeight => _inventory.CurrentWeight + _equipmentSlot.CurrentWeight;
+    public float MaxCarryWeight => _inventory.MaxCarryWeight + _equipmentHandler.BonusCarryWeight;
     #endregion
 
     private void Awake()
     {
-        _itemUseHandler = GetComponent<ItemUseHandler>();
         _playerMovement = GetComponent<PlayerMovement>();
         _staminaSystem = GetComponent<StaminaSystem>();
         _survivalSystem = GetComponent<SurvivalSystem>();
@@ -69,8 +72,12 @@ public class Player : MonoBehaviour
         _interaction = GetComponent<Interaction>();
         _inventory = GetComponent<Inventory>();
         _warehouse = GetComponent<Warehouse>();
+        _itemUseHandler = GetComponent<ItemUseHandler>();
+        _equipmentHandler = GetComponent<EquipmentHandler>();
+        _equipmentSlot = GetComponent<EquipmentSlot>();
+        _playerTimeAction = GetComponent<PlayerTimeAction>();
 
-        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null || _inventory == null || _warehouse == null)
+        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null || _inventory == null || _warehouse == null || _itemUseHandler == null || _equipmentHandler == null || _equipmentSlot == null || _playerTimeAction == null)
         {
             Debug.LogError("Player 겟컴포넌트 오류 : 인스펙터 확인");
             return;
@@ -147,7 +154,8 @@ public class Player : MonoBehaviour
         _playerMovement.Init(data.BaseMoveSpeed, data.RunMultiplier, data.DodgeForce, data.DodgeDuration);
         _staminaSystem.Init(data.MaxStamina, data.StaminaRegenRate, data.DodgeCost, data.RunCost);
         _survivalSystem.Init(data.MaxEnergy, data.MaxHydration, data.EnergyLossRate, data.HydrationLossRate, data.CurrentEnergy, data.CurrentHydration);
-        _hpSystem.Init(data.MaxHp, data.CurrentHp);
+        //_hpSystem.Init(data.MaxHp, data.CurrentHp);
+        _hpSystem.Init(data.MaxHp, 1);
         _inventory.Init(data.BaseInventorySlots, data.BaseCarryWeight);
         _warehouse.Init(data.StashSlots);
     }

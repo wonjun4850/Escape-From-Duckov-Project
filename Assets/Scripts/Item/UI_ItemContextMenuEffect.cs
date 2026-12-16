@@ -6,10 +6,8 @@ public class UI_ItemContextMenuEffect : MonoBehaviour, IPointerDownHandler, IPoi
 {
     #region 인스펙터
     [SerializeField] private RectTransform _rectTransform;
-    [SerializeField] private float _punchScale = 0.95f;
+    [SerializeField] private float _targetScale = 0.95f;
     [SerializeField] private float _duration = 0.1f;
-    [SerializeField] private int _vibrato = 6;
-    [SerializeField] private float _elasticity = 0.6f;
 
     [Header("참조")]
     [SerializeField] private UI_ItemContextMenu _itemContextMenu;
@@ -30,19 +28,13 @@ public class UI_ItemContextMenuEffect : MonoBehaviour, IPointerDownHandler, IPoi
         _rectTransform.localScale = _originScale;
     }
 
-    private void PlayPunch()
-    {
-        _rectTransform.DOKill();
-        _rectTransform.localScale = _originScale;
-        _rectTransform.DOPunchScale(Vector3.one * _punchScale, _duration, _vibrato, _elasticity);
-    }
-
     #region UI 이벤트
     public void OnPointerDown(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left || eventData.button == PointerEventData.InputButton.Right)
         {
-            PlayPunch();
+            _rectTransform.DOKill();
+            _rectTransform.DOScale(_originScale * _targetScale, _duration).SetEase(Ease.OutQuad);
         }
     }
 
@@ -50,7 +42,8 @@ public class UI_ItemContextMenuEffect : MonoBehaviour, IPointerDownHandler, IPoi
     {
         if (eventData.button == PointerEventData.InputButton.Left || eventData.button == PointerEventData.InputButton.Right)
         {
-            PlayPunch();
+            _rectTransform.DOKill();
+            _rectTransform.DOScale(_originScale, _duration).SetEase(Ease.OutQuad);
         }
 
         if (eventData.button == PointerEventData.InputButton.Right)

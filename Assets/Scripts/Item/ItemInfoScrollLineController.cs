@@ -46,6 +46,15 @@ public class ItemInfoScrollLineController : MonoBehaviour
             return;
         }
 
+        bool canScroll = _scrollRect.content.rect.height > _scrollRect.viewport.rect.height;
+
+        if (!canScroll)
+        {
+            SetLineAlpha(_topLine, 0f);
+            SetLineAlpha(_bottomLine, 0f);
+            return;
+        }
+
         float scrollValue = _scrollRect.verticalNormalizedPosition;
         float topLineAlpha = scrollValue >= 0.99f ? 0f : 1f;
         float bottomLineAlpha = scrollValue <= 0.01f ? 0f : 1f;
@@ -65,4 +74,13 @@ public class ItemInfoScrollLineController : MonoBehaviour
         color.a = alpha;
         line.color = color;
     }
+
+    #region 외부 호출 함수
+    public void SetActiveScrollLine(bool active)
+    {
+        _topLine.gameObject.SetActive(active);
+        _bottomLine.gameObject.SetActive(active);
+        UpdateLineVisibleState();
+    }
+    #endregion
 }

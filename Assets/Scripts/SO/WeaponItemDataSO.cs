@@ -20,6 +20,9 @@ public class WeaponItemDataSO : EquipmentItemDataSO
     [Header("무기 세부 분류")]
     [SerializeField] private EWeaponType _weaponType = EWeaponType.None;
 
+    [Header("탄약 설정")]
+    [SerializeField] private AmmoItemDataSO.EAmmoType _ammoType;
+
     [Header("총기 성능 설정")]
     [SerializeField] private bool _isAutomatic = false;
     [SerializeField] private float _damage = 0f;
@@ -44,6 +47,7 @@ public class WeaponItemDataSO : EquipmentItemDataSO
 
     #region 프로퍼티
     public EWeaponType WeaponType => _weaponType;
+    public AmmoItemDataSO.EAmmoType AmmoType => _ammoType;
     public bool IsAutomatic => _isAutomatic;
     public float Damage => _damage;
     public float EffectiveRange => _effectiveRange;
@@ -64,9 +68,9 @@ public class WeaponItemDataSO : EquipmentItemDataSO
     #endregion
 
     public void Init(EEquipmentSlot equipmentSlot,
-        EWeaponType weaponType, bool isAutomatic, float damage, float effectiveRange, float damageOutsideEffectiveRange, float fireRate, int magazineSize, float reloadTime,
+        EWeaponType weaponType,bool isAutomatic, float damage, float effectiveRange, float damageOutsideEffectiveRange, float fireRate, int magazineSize, float reloadTime,
         float recoilX, float recoilY, float spread, float headshotMultiplier, float moveSpeedModifier,
-        float projectileSpeed, float projectileLifetime, int bulletsPerShot, GameObject projectilePrefab)
+        float projectileSpeed, float projectileLifetime, int bulletsPerShot, GameObject projectilePrefab, AmmoItemDataSO.EAmmoType ammoType)
     {
         base.EquipmentInit(equipmentSlot);
         _weaponType = weaponType;
@@ -86,5 +90,6 @@ public class WeaponItemDataSO : EquipmentItemDataSO
         _projectileLifetime = projectileLifetime;
         _bulletsPerShot = bulletsPerShot;
         _projectilePrefab = projectilePrefab;
+        _ammoType = ammoType;
     }
 }

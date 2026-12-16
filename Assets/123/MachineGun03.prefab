@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3778224933282856503}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 6455206578382831707}
   - component: {fileID: 7963899425165710961}
   - component: {fileID: 1212525815508424536}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MachineGun03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129,7 +129,7 @@ GameObject:
   - component: {fileID: 9033533440207790911}
   - component: {fileID: -1548751108288641017}
   - component: {fileID: 5473818764339376015}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MachineGun03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144,7 +144,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8619548731229622491}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.059, z: 0.042}
   m_LocalScale: {x: 0.4108391, y: 0.4108391, z: 0.4108391}
   m_ConstrainProportionsScale: 0

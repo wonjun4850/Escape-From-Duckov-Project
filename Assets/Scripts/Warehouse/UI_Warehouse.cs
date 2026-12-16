@@ -39,6 +39,9 @@ public class UI_Warehouse : MonoBehaviour
 
     [Header("수량 갱신")]
     [SerializeField] private TextMeshProUGUI _countText;
+
+    [Header("스크롤 라인 참조")]
+    [SerializeField] private ItemInfoScrollLineController _scrollLineController;
     #endregion
 
     #region 내부 변수
@@ -62,6 +65,8 @@ public class UI_Warehouse : MonoBehaviour
         _warehouseManager = GetComponentInParent<WarehouseManager>();
         _warehouseRect.anchoredPosition = _warehouseStartPos;
         _canvasGroup.alpha = 0f;
+        _canvasGroup.blocksRaycasts = false;
+        gameObject.SetActive(false);
     }
 
     private void OnDestroy()
@@ -223,11 +228,27 @@ public class UI_Warehouse : MonoBehaviour
         _sq.SetUpdate(true);
         _sq.Join(_canvasGroup.DOFade(1f, _duration));
         _sq.Join(_warehouseRect.DOAnchorPos(_warehouseEndPos, _duration));
+        _sq.OnComplete(() =>
+        {
+            _canvasGroup.blocksRaycasts = true;
+
+            if (_scrollLineController != null)
+            {
+                _scrollLineController.SetActiveScrollLine(true);
+            }
+        });
     }
 
     private void HideTransition()
     {
         _sq?.Kill();
+
+        if (_scrollLineController != null)
+        {
+            _scrollLineController.SetActiveScrollLine(false);
+        }
+
+        _canvasGroup.blocksRaycasts = false;
 
         _sq = DOTween.Sequence();
         _sq.SetUpdate(true);
@@ -332,6 +353,8 @@ public class UI_Warehouse : MonoBehaviour
         }
 
         _currentPage = page;
+        IngameUIManager.Instance.HideItemInfo();
+        IngameUIManager.Instance.HideItemContextMenu();
         UpdateSlots(_warehouse);
     }
 

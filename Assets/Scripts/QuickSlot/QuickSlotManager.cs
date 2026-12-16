@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,11 +10,18 @@ public class QuickSlotManager : MonoBehaviour
     private Player _player;
     public event System.Action<int> OnQuickSlotChanged;
     private bool _isInit = false;
+    private int _holdWeaponIndex = -1;
+    private int _highlightIndex = -1;
+    public event System.Action OnHighlightSlotChanged;
+    public event System.Action<int> OnHoldWeaponChanged;
+    public const int WEAPON_SLOT_COUNT = 2;
     #endregion
 
     #region 프로퍼티
     public QuickSlot[] QuickSlots => _quickSlots;
     public bool IsInit => _isInit;
+    public int HoldWeaponIndex => _holdWeaponIndex;
+    public int HighlightIndex => _highlightIndex;
     #endregion
 
     private void Awake()
@@ -49,6 +55,9 @@ public class QuickSlotManager : MonoBehaviour
     private void Start()
     {
         // Ingame 키맵
+        InputCommandHub.Instance.RegisterCommands("Player.MeleeSlot", new SimpleCommand(Unarm));
+        InputCommandHub.Instance.RegisterCommands("Player.WeaponSlot1", new SimpleCommand(WeaponSlot1));
+        InputCommandHub.Instance.RegisterCommands("Player.WeaponSlot2", new SimpleCommand(WeaponSlot2));
         InputCommandHub.Instance.RegisterCommands("Player.QuickSlot3", new SimpleCommand(UseQuickSlot3));
         InputCommandHub.Instance.RegisterCommands("Player.QuickSlot4", new SimpleCommand(UseQuickSlot4));
         InputCommandHub.Instance.RegisterCommands("Player.QuickSlot5", new SimpleCommand(UseQuickSlot5));
@@ -79,6 +88,21 @@ public class QuickSlotManager : MonoBehaviour
         {
             ItemTransferHandler.Instance.OnItemTransferCompleted -= ItemTransferCompleted;
         }
+
+        if (_player != null && _player.ItemUseHandler != null)
+        {
+            _player.ItemUseHandler.OnCompleteUse -= CompleteUse;
+        }
+
+        if (_player != null && _player.PlayerTimeAction != null)
+        {
+            _player.PlayerTimeAction.OnActionEnded -= ActionEnded;
+        }
+
+        if (_player != null && _player.EquipmentSlot != null)
+        {
+            _player.EquipmentSlot.OnSlotChanged -= SlotChanged;
+        }
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -88,6 +112,36 @@ public class QuickSlotManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
+
+    private void ActionEnded()
+    {
+        SetHighlightSlot(_holdWeaponIndex);
+    }
+
+    private void CompleteUse()
+    {
+        ItemTransferCompleted();
+    }
+
+    private void SlotChanged(int index)
+    {
+        if (index < 0 || index >= WEAPON_SLOT_COUNT)
+        {
+            return;
+        }
+
+        if (_holdWeaponIndex != index)
+        {
+            return;
+        }
+
+        if (_player.EquipmentSlot.HasWeaponInSlot(index))
+        {
+            return;
+        }
+
+        SetHoldWeapon(-1);
     }
 
     private void ItemTransferCompleted()
@@ -109,8 +163,9 @@ public class QuickSlotManager : MonoBehaviour
             if (!ContainsItem(item))
             {
                 _quickSlots[i].UnregisterItem();
-                OnQuickSlotChanged?.Invoke(i);
             }
+
+            OnQuickSlotChanged?.Invoke(i);
         }
     }
 
@@ -178,35 +233,88 @@ public class QuickSlotManager : MonoBehaviour
         }
     }
 
-    #region 키 입력 처리    
+    private void UseQuickSlot(int quickSlotIndex)
+    {
+        ItemInstance item = _quickSlots[quickSlotIndex].ItemInstance;
+
+        if (item == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _player.Inventory.InventorySlots.Count; i++)
+        {
+            if (item != _player.Inventory.InventorySlots[i])
+            {
+                continue;
+            }
+
+            bool isUsed = _player.ItemUseHandler.TryUse(_player.Inventory, i);
+            
+            if (isUsed)
+            {
+                SetHighlightSlot(quickSlotIndex + WEAPON_SLOT_COUNT);
+            }
+
+            return;
+        }
+    }
+
+    private void SetHighlightSlot(int hudIndex)
+    {
+        if (_highlightIndex == hudIndex)
+        {
+            return;
+        }
+
+        _highlightIndex = hudIndex;
+        OnHighlightSlotChanged?.Invoke();
+    }
+
+    private void Unarm()
+    {
+        SetHoldWeapon(-1);
+    }
+
+    private void WeaponSlot1()
+    {
+        SetHoldWeapon(0);
+    }
+
+    private void WeaponSlot2()
+    {
+        SetHoldWeapon(1);
+    }    
+
+    #region 키 입력 처리
     private void UseQuickSlot3()
     {
-
+        UseQuickSlot(0);
     }
 
     private void UseQuickSlot4()
     {
-
+        UseQuickSlot(1);
     }
 
     private void UseQuickSlot5()
     {
-
+        UseQuickSlot(2);
     }
 
     private void UseQuickSlot6()
     {
-
+        UseQuickSlot(3);
     }
 
     private void UseQuickSlot7()
     {
-
+        UseQuickSlot(4);
     }
 
     private void UseQuickSlot8()
     {
-
+        UseQuickSlot(5);
     }
 
     private void OnQuickSlotRegister3()
@@ -243,7 +351,65 @@ public class QuickSlotManager : MonoBehaviour
     #region 외부 호출 함수
     public void SetPlayer(Player player)
     {
+        if (_player != null)
+        {
+            if (_player.ItemUseHandler != null)
+            {
+                _player.ItemUseHandler.OnCompleteUse -= CompleteUse;
+            }
+
+            if (_player.PlayerTimeAction != null)
+            {
+                _player.PlayerTimeAction.OnActionEnded -= ActionEnded;
+            }
+
+            if (_player.EquipmentSlot != null)
+            {
+                _player.EquipmentSlot.OnSlotChanged -= SlotChanged;
+            }
+        }
+
         _player = player;
+
+        if (_player != null)
+        {
+            if (_player.ItemUseHandler != null)
+            {
+                _player.ItemUseHandler.OnCompleteUse += CompleteUse;
+            }
+
+            if (_player.PlayerTimeAction != null)
+            {
+                _player.PlayerTimeAction.OnActionEnded += ActionEnded;
+            }
+
+            if (_player.EquipmentSlot != null)
+            {
+                _player.EquipmentSlot.OnSlotChanged += SlotChanged;
+            }
+        }
+    }
+
+    public void SetHoldWeapon(int weaponIndex)
+    {
+        if (weaponIndex >= 0)
+        {
+            if (_player == null || !_player.EquipmentSlot.HasWeaponInSlot(weaponIndex))
+            {
+                return;
+            }
+        }
+
+        if (_holdWeaponIndex == weaponIndex)
+        {
+            return;
+        }
+
+        _holdWeaponIndex = weaponIndex;
+        SetHighlightSlot(weaponIndex);
+        OnHoldWeaponChanged?.Invoke(weaponIndex);
+
+        // 무기 변경 애니메이션/이벤트는 여기서 실행
     }
     #endregion
 }

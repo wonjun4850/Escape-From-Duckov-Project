@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,25 +6,39 @@ using UnityEngine;
 public class PlayerCombat : MonoBehaviour
 {
     #region 인스펙터
-    [SerializeField] private Weapon _currentWeapon;
+    [Header("무기 생성 위치")]
+    [SerializeField] private Transform _weaponLoot;
     #endregion
 
     #region 내부 변수
-    //private Weapon _currentWeapon;
-    private PlayerMovement _playerMovement;
+    private Player _player;
     private IngameCamera _camera;
     private bool _isAiming = false;
     private bool _isFiring = false;
+    private ItemInstance _currentWeaponItem;
+    private Weapon _currentWeapon;
+    private GameObject _currentWeaponObject;
     #endregion
 
     private void Awake()
     {
-        _playerMovement = GetComponent<PlayerMovement>();
+        _player = GetComponent<Player>();
+    }
 
-        if (_playerMovement == null)
+    private void OnEnable()
+    {
+        if (QuickSlotManager.Instance != null)
         {
-            Debug.LogError("PlayerCombat 겟컴포넌트 오류 : PlayerMovement 컴포넌트 없음");
-            return;
+            QuickSlotManager.Instance.OnHoldWeaponChanged += HoldWeaponChanged;
+            HoldWeaponChanged(QuickSlotManager.Instance.HoldWeaponIndex);
+        }
+    }    
+
+    private void OnDisable()
+    {
+        if (QuickSlotManager.Instance != null)
+        {
+            QuickSlotManager.Instance.OnHoldWeaponChanged -= HoldWeaponChanged;
         }
     }
 
@@ -38,10 +53,8 @@ public class PlayerCombat : MonoBehaviour
             _camera = Camera.main.GetComponent<IngameCamera>();
         }
 
-        if (_currentWeapon != null)
+        if (_currentWeapon != null) // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~이거 어케 할거고
         {
-            _currentWeapon.Init(_currentWeapon.WeaponData, this.gameObject);
-
             if (CursorManager.Instance != null)
             {
                 CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
@@ -51,29 +64,77 @@ public class PlayerCombat : MonoBehaviour
 
     void Update()
     {
-        if (_isFiring)
+        if (!_isFiring || _currentWeapon == null)
         {
-            if (_playerMovement != null && (_playerMovement.IsDodging || _playerMovement.IsRunning))
-            {
-                return;
-            }
-
-            bool isHeadShot;
-
-            Vector3 targetPos = GetMouseWorldPosition(out isHeadShot);
-
-            if (_currentWeapon.WeaponData.IsAutomatic)
-            {
-                _currentWeapon.TryFire(targetPos, isHeadShot);
-            }
-
-            else
-            {
-                _isFiring = false;
-
-                _currentWeapon.TryFire(targetPos, isHeadShot);
-            }
+            return;
         }
+
+        if (_player == null)
+        {
+            return;
+        }
+
+        if (_player.Movement.IsDodging || _player.Movement.IsRunning)
+        {
+            return;
+        }
+
+        bool isHeadShot;
+        Vector3 targetPos = GetMouseWorldPosition(out isHeadShot);
+
+        if (_currentWeapon.WeaponData.IsAutomatic)
+        {
+            _currentWeapon.TryFire(targetPos, isHeadShot);
+        }
+
+        else
+        {
+            _isFiring = false;
+            _currentWeapon.TryFire(targetPos, isHeadShot);
+        }
+    }
+
+    private void HoldWeaponChanged(int weaponIndex)
+    {
+        _currentWeaponItem = null;
+
+        if (_currentWeaponObject != null)
+        {
+            _currentWeapon.SetAimState(false);
+            _currentWeaponObject.SetActive(false);
+
+            Destroy(_currentWeaponObject);
+            _currentWeaponObject = null;
+            _currentWeapon = null;
+        }
+
+        _isAiming = false;
+        _isFiring = false;
+
+        if (weaponIndex < 0)
+        {
+            return;
+        }
+
+        ItemInstance item = _player.EquipmentSlot.GetItem(weaponIndex);
+
+        if (item == null || item.ItemData is not WeaponItemDataSO weaponData)
+        {
+            return;
+        }
+
+        _currentWeaponItem = item;
+        _currentWeaponObject = Instantiate(_currentWeaponItem.ItemData.ItemPrefab, _weaponLoot);
+        _currentWeapon = _currentWeaponObject.GetComponent<Weapon>();
+
+        if (_currentWeapon == null)
+        {
+            Destroy(_currentWeaponObject);
+            _currentWeaponObject = null;
+            return;
+        }
+
+        _currentWeapon.Init(_currentWeaponItem, _player.gameObject);
     }
 
     private void OnFire(bool isPress)
@@ -127,7 +188,12 @@ public class PlayerCombat : MonoBehaviour
     }
 
     private void OnReload()
-    { 
+    {
+        if (_currentWeapon == null)
+        {
+            return;
+        }
+
         _currentWeapon.TryReload();
     }
 
@@ -145,6 +211,20 @@ public class PlayerCombat : MonoBehaviour
         {
             _currentWeapon.SetAimState(_isAiming);
         }
+
+        /*
+                _currentWeapon = newWeapon;
+
+                if (CursorManager.Instance != null)
+                {
+                    CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
+                }
+
+                if (_currentWeapon != null)
+                {
+                    _currentWeapon.SetAimState(_isAiming);
+                }
+        */
     }
     #endregion
 }

@@ -29,6 +29,9 @@ public class UI_Inventory : MonoBehaviour
     [Header("수량 갱신")]
     [SerializeField] private TextMeshProUGUI _countText;
     [SerializeField] private TextMeshProUGUI _cashText;
+
+    [Header("스크롤 라인 참조")]
+    [SerializeField] private ItemInfoScrollLineController _scrollLineController;
     #endregion
 
     #region 내부 변수
@@ -87,6 +90,7 @@ public class UI_Inventory : MonoBehaviour
         if (_inventory != null)
         {
             _inventory.OnSlotChanged -= SlotChanged;
+            _inventory.OnSlotCountChanged -= SlotCountChanged;
             _inventory = null;
         }
     }
@@ -95,6 +99,11 @@ public class UI_Inventory : MonoBehaviour
     {
         RefreshSlot(_inventory, index);
         UpdateInventoryInfo();
+    }
+
+    private void SlotCountChanged()
+    {
+        UpdateSlots(_inventory);
     }
 
     private void RefreshSlot(Inventory inventory, int index)
@@ -149,11 +158,24 @@ public class UI_Inventory : MonoBehaviour
         _sq.SetUpdate(true);
         _sq.Join(_canvasGroup.DOFade(1f, _duration));
         _sq.Join(_inventoryRect.DOAnchorPos(_inventoryEndPos, _duration));
+
+        _sq.OnComplete(() => 
+        { 
+            if (_scrollLineController != null)
+            {
+                _scrollLineController.SetActiveScrollLine(true);
+            }
+        });
     }
 
     public void Close()
     {
         _sq?.Kill();
+
+        if (_scrollLineController != null)
+        {
+            _scrollLineController.SetActiveScrollLine(false);
+        }
 
         InputDispatcher.Instance.ChangeActionMap("Ingame");
         CursorManager.Instance.SetCursorByScene("Ingame");
@@ -165,7 +187,7 @@ public class UI_Inventory : MonoBehaviour
         _sq.Join(_inventoryRect.DOAnchorPos(_inventoryStartPos, _duration));
 
         _sq.OnComplete(() =>
-        {
+        {            
             gameObject.SetActive(false);
             _sq = null;
         });
@@ -188,6 +210,7 @@ public class UI_Inventory : MonoBehaviour
         UpdateSlots(_inventory);
 
         _inventory.OnSlotChanged += SlotChanged;
+        _inventory.OnSlotCountChanged += SlotCountChanged;
 
         for (int i = 0; i < _slots.Count; i++)
         {

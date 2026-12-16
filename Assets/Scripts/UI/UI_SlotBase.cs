@@ -1,8 +1,8 @@
 using DG.Tweening;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler, IDropHandler
@@ -15,6 +15,7 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     [SerializeField] protected GameObject _nameBackGround;
     [SerializeField] protected GameObject _countBackGround;
     [SerializeField] protected RectMask2D _remainingUse;
+    [SerializeField] protected Image _selectBorder;
 
     [Header("아이템 이미지 펀치 연출 설정")]
     [SerializeField] protected bool _useEffect = true;
@@ -39,6 +40,9 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     protected ISlotCollection _slotCollection;
     protected bool _canMouseInteract = true;
     protected Transform _cloneParents;
+    protected static event Action<UI_SlotBase, ItemInstance> OnDragStarted;
+    protected static event Action OnDragEnded;
+    private bool _isDragging;
     #endregion
 
     #region 프로퍼티
@@ -64,6 +68,11 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             _originColor = _blurImage.color;
             _originMat = _blurImage.material;
         }
+
+        if (_selectBorder != null)
+        {
+            _selectBorder.gameObject.SetActive(false);
+        }
     }
 
     protected virtual void OnDisable()
@@ -73,6 +82,11 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         if (HoveredSlot == this)
         {
             HoveredSlot = null;
+
+            if (IngameUIManager.Instance != null)
+            {
+                IngameUIManager.Instance.HideHoverKeyGuide();
+            }
         }
 
         if (_blurImage != null)
@@ -86,6 +100,13 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             Destroy(_dragClone);
             _dragClone = null;
         }
+
+        if (_selectBorder != null)
+        {
+            _selectBorder.gameObject.SetActive(false);
+        }
+
+        NotifyDragEnded();
     }
 
     protected void ShowItem()
@@ -114,14 +135,17 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         }
     }
 
-    protected void SetDragCloneVisual()
+    protected virtual void SetDragCloneVisual()
     {
-        if (_blurImage == null)
+        if (_blurImage != null)
         {
-            return;
-        }
+            _blurImage.gameObject.SetActive(false);
+        }        
 
-        _blurImage.gameObject.SetActive(false);
+        if (_selectBorder != null)
+        {
+            _selectBorder.gameObject.SetActive(false);
+        }        
     }
 
     private void SetImageAndName(BaseItemDataSO itemData)
@@ -164,6 +188,14 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     }
 
     protected virtual void OnQuickMoveItem() { }
+
+    protected void NotifyDragEnded()
+    {
+        if (!_isDragging) return;
+
+        _isDragging = false;
+        OnDragEnded?.Invoke();
+    }
 
     #region 외부 호출 함수
     public void QuickMove()
@@ -214,6 +246,16 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
     {
         _slotCollection = collection;
     }
+
+    public virtual void SetSelectBorder(bool isActive)
+    {
+        if (_selectBorder == null)
+        {
+            return;
+        }
+
+        _selectBorder.gameObject.SetActive(isActive);
+    }
     #endregion
 
     #region UI 이벤트 함수
@@ -259,6 +301,18 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             return;
         }
 
+        if (_slotCollection == null)
+        {
+            return;
+        }
+
+        ItemInstance item = _slotCollection.GetItem(_slotIndex);
+
+        if (item == null)
+        {
+            return;
+        }
+
         _dragClone = Instantiate(this.gameObject, _cloneParents);
 
         UI_SlotBase clone = _dragClone.GetComponent<UI_SlotBase>();
@@ -266,6 +320,13 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         if (clone != null)
         {
             clone.SetDragCloneVisual();
+        }
+
+        Image image = _dragClone.GetComponent<Image>();
+
+        if (image != null)
+        {
+            image.enabled = false;
         }
 
         CanvasGroup canvasGroup = _dragClone.GetComponent<CanvasGroup>();
@@ -276,6 +337,9 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
             canvasGroup.interactable = false;
             canvasGroup.alpha = _cloneAlphaValue;
         }
+
+        _isDragging = true;
+        OnDragStarted?.Invoke(this, item);
     }
 
     public virtual void OnDrag(PointerEventData eventData)
@@ -295,6 +359,8 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
 
     public virtual void OnEndDrag(PointerEventData eventData)
     {
+        NotifyDragEnded();
+
         if (eventData.button != PointerEventData.InputButton.Left)
         {
             return;
@@ -334,6 +400,12 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         if (ItemTransferHandler.Instance != null)
         {
             ItemInstance sourceItem = sourceSlot.SlotCollection.GetItem(sourceSlot.SlotIndex);
+
+            if (sourceItem == null)
+            {
+                return;
+            }
+
             ItemInstance targetItem = SlotCollection.GetItem(SlotIndex);
 
             bool isCtrlPressed = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);

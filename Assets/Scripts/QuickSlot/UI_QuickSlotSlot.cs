@@ -30,12 +30,12 @@ public class UI_QuickSlotSlot : UI_SlotBase
     #region 외부 호출 함수
     public override void SetSlot(ItemInstance itemInstance)
     {
-        if (itemInstance != null && _outline != null)
+        if (_outline != null)
         {
             _outline.color = new Color32(225, 225, 225, 255);
         }
 
-        if (itemInstance != null && _blur != null)
+        if (_blur != null)
         {
             _blur.color = new Color32(225, 225, 225, 255);
         }
@@ -65,5 +65,4 @@ public class UI_QuickSlotSlot : UI_SlotBase
         // 드래그 드롭을 통한 퀵슬롯 등록 방지
     }
     #endregion
-
 }
