@@ -21,6 +21,8 @@ public class UI_QuickSlot : MonoBehaviour
 
     #region 내부 변수
     private Coroutine _bindCoroutine;
+    private int _beforeHighlightIndex = -1;
+    private WeaponAmmo _currentAmmo;
     #endregion
 
     private void Awake()
@@ -49,13 +51,17 @@ public class UI_QuickSlot : MonoBehaviour
             _bindCoroutine = null;
         }
 
-        if (_quickSlotManager != null)
-        {
-            _quickSlotManager.OnQuickSlotChanged -= QuickSlotChanged;
+        _quickSlotManager.OnQuickSlotChanged -= QuickSlotChanged;
 
-            if (_isHud)
+        if (_isHud)
+        {
+            _quickSlotManager.OnHoldWeaponChanged -= HoldWeaponChanged;
+            _quickSlotManager.OnHighlightSlotChanged -= HighlightSlotChanged;
+
+            if (_quickSlotManager.Player != null)
             {
-                _quickSlotManager.OnHighlightSlotChanged -= HighlightSlotChanged;
+                _quickSlotManager.Player.EquipmentSlot.OnSlotChanged -= WeaponSlotChanged;
+                _quickSlotManager.Player.Inventory.OnSlotChanged -= InventorySlotChanged;
             }
         }
     }
@@ -69,10 +75,20 @@ public class UI_QuickSlot : MonoBehaviour
         if (_isHud)
         {
             _quickSlotManager.OnHighlightSlotChanged += HighlightSlotChanged;
+            _quickSlotManager.OnHoldWeaponChanged += HoldWeaponChanged;
+
+            if (_quickSlotManager.Player != null)
+            {
+                _quickSlotManager.Player.EquipmentSlot.OnSlotChanged += WeaponSlotChanged;
+                _quickSlotManager.Player.Inventory.OnSlotChanged += InventorySlotChanged;
+            }
+
             HighlightSlotChanged();
+            HoldWeaponChanged(_quickSlotManager.HoldWeaponIndex);
         }
 
-        Refresh();
+        RefreshQuickSlot();
+        RefreshWeaponSlot();
 
         _bindCoroutine = null;
     }
@@ -94,14 +110,6 @@ public class UI_QuickSlot : MonoBehaviour
         }
     }
 
-    private void Refresh()
-    {
-        for (int i = 0; i < _quickSlots.Length; i++)
-        {
-            QuickSlotChanged(i);
-        }
-    }
-
     private void HighlightSlotChanged()
     {
         int highlightIndex = _quickSlotManager.HighlightIndex;
@@ -109,11 +117,134 @@ public class UI_QuickSlot : MonoBehaviour
         for (int i = 0; i < _weaponSlots.Length; i++)
         {
             _weaponSlots[i].SetSelectBorder(i == highlightIndex);
+            _weaponSlots[i].SetAmmoTextActive(i == highlightIndex);
+
+            if (i == highlightIndex && _beforeHighlightIndex != highlightIndex)
+            {
+                _weaponSlots[i].PlayPunchAnim();
+            }
         }
 
         for (int i = 0; i < _quickSlots.Length; i++)
         {
             _quickSlots[i].SetSelectBorder(i + QuickSlotManager.WEAPON_SLOT_COUNT == highlightIndex);
+        }
+
+        _beforeHighlightIndex = highlightIndex;
+    }
+
+    private void WeaponSlotChanged(int weaponSlotIndex)
+    {
+        if (weaponSlotIndex < 0 || weaponSlotIndex >= _weaponSlots.Length)
+        {
+            return;
+        }
+
+        _weaponSlots[weaponSlotIndex].ClearSlot();
+
+        ItemInstance item = _quickSlotManager.Player.EquipmentSlot.GetItem(weaponSlotIndex);
+
+        if (item != null)
+        {
+            _weaponSlots[weaponSlotIndex].SetSlot(item);
+        }
+    }
+
+    private void RefreshQuickSlot()
+    {
+        for (int i = 0; i < _quickSlots.Length; i++)
+        {
+            QuickSlotChanged(i);
+        }
+    }
+
+    private void RefreshWeaponSlot()
+    {
+        if (!_isHud)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _weaponSlots.Length; i++)
+        {
+            WeaponSlotChanged(i);
+        }
+    }
+
+    private void HoldWeaponChanged(int weaponIndex)
+    {
+        if (_currentAmmo != null)
+        {
+            _currentAmmo.OnAmmoChanged -= AmmoChanged;
+            _currentAmmo = null;
+        }
+
+        if (weaponIndex < 0)
+        {
+            ClearAmmo();
+            return;
+        }
+
+        Weapon weapon = _quickSlotManager.Player.PlayerCombat.CurrentWeapon;
+
+        if (weapon == null || weapon.Ammo == null)
+        {
+            ClearAmmo();
+            return;
+        }
+
+        _currentAmmo = weapon.Ammo;
+        _currentAmmo.OnAmmoChanged += AmmoChanged;
+
+        AmmoChanged();
+    }
+
+    private void AmmoChanged()
+    {
+        if (_currentAmmo == null)
+        {
+            ClearAmmo();
+            return;
+        }
+
+        int weaponIndex = _quickSlotManager.HoldWeaponIndex;
+
+        if (weaponIndex < 0 || weaponIndex >= _weaponSlots.Length)
+        {
+            ClearAmmo();
+            return;
+        }
+
+        Weapon weapon = _quickSlotManager.Player.PlayerCombat.CurrentWeapon;
+
+        if (weapon == null)
+        {
+            ClearAmmo();
+            return;
+        }
+
+        int currentAmmo = _currentAmmo.CurrentAmmo;
+
+        int inventoryAmmo = _quickSlotManager.Player.Inventory.CountAmmo(
+            weapon.WeaponData.AmmoType
+        );
+
+        _weaponSlots[weaponIndex].SetAmmoText(currentAmmo, inventoryAmmo);
+    }
+
+    private void ClearAmmo()
+    {
+        for (int i = 0; i < _weaponSlots.Length; i++)
+        {
+            _weaponSlots[i].ClearAmmoText();
+        }
+    }
+
+    private void InventorySlotChanged(int index)
+    {
+        if (_currentAmmo != null)
+        {
+            AmmoChanged();
         }
     }
 }

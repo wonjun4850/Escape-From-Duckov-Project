@@ -6,15 +6,10 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     #region 인스펙터
-    
+
     #endregion
 
     #region 내부 변수
-    public event Action<WeaponItemDataSO.EWeaponType> OnWeaponFire;
-    public GameObject Owner { get; private set; }
-    public bool IsAiming { get; private set; }
-    public float FinalSpread { get; private set; }
-
     private ItemInstance _weaponItem;
     private WeaponShooter _shooter;
     private WeaponAmmo _ammo;
@@ -25,6 +20,7 @@ public class Weapon : MonoBehaviour
     #endregion
 
     #region 프로퍼티
+    public bool IsAiming { get; private set; }
     public WeaponItemDataSO WeaponData => _weaponItem?.ItemData as WeaponItemDataSO;
     public WeaponShooter Shooter => _shooter;
     public WeaponAmmo Ammo => _ammo;
@@ -34,18 +30,20 @@ public class Weapon : MonoBehaviour
     #endregion
 
     #region 외부 호출 함수
-    public void Init(ItemInstance item, GameObject owner)
+    public void Init(ItemInstance item, bool isPlayer)
     {
         _weaponItem = item;
+        _isPlayer = isPlayer;
+
         _shooter = GetComponent<WeaponShooter>();
         _ammo = GetComponent<WeaponAmmo>();
         _recoil = GetComponent<WeaponRecoil>();
         _audio = GetComponent<WeaponAudio>();
-        _camera = Camera.main.GetComponent<IngameCamera>();
 
-        Owner = owner;
-        _isPlayer = Owner.CompareTag("Player");
-        FinalSpread = WeaponData.Spread;
+        if (_isPlayer && Camera.main != null)
+        {
+            _camera = Camera.main.GetComponent<IngameCamera>();
+        }
 
         if (_shooter != null)
         {
@@ -71,12 +69,6 @@ public class Weapon : MonoBehaviour
         {
             _camera.ActiveWeapon(this);
         }
-
-        if (!_isPlayer)
-        {
-            float enemySpreadOffset = owner.CompareTag("Boss") ? 0.7f : 1.3f;
-            FinalSpread = WeaponData.Spread * enemySpreadOffset;
-        }
     }
 
     public void TryFire(Vector3 target, bool isHeadShot)
@@ -87,7 +79,6 @@ public class Weapon : MonoBehaviour
             {
                 _shooter.Fire(target, isHeadShot);
                 _ammo.ConsumeAmmo();
-                OnWeaponFire?.Invoke(WeaponData.WeaponType);
 
                 if (_isPlayer)
                 {
@@ -110,7 +101,7 @@ public class Weapon : MonoBehaviour
 
             else
             {
-                if (_ammo.CurrentAmmo == 0 && !_ammo.IsReloading && WeaponData.WeaponType != WeaponItemDataSO.EWeaponType.Melee)
+                if (_ammo.CurrentAmmo == 0 && !_ammo.IsReloading)
                 {
                     if (Input.GetMouseButtonDown(0))
                     {

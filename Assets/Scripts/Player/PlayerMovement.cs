@@ -28,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
     private bool _isRunning = false;
     private bool _isDodging = false;
     private bool _canRotateToMouse = true;
+
+    public event System.Action OnRunStarted;
     #endregion
 
     #region 프로퍼티
@@ -301,6 +303,7 @@ public class PlayerMovement : MonoBehaviour
                 if (_staminaSystem.CanRunStart())
                 {
                     _isRunning = true;
+                    OnRunStarted?.Invoke();
                 }
             }
 

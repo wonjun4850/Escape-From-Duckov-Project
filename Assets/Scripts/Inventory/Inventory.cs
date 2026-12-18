@@ -289,5 +289,86 @@ public class Inventory : MonoBehaviour, ISlotCollection
 
         return true;
     }
+
+    public int CountAmmo(AmmoItemDataSO.EAmmoType ammoType)
+    {
+        if (ammoType == AmmoItemDataSO.EAmmoType.None)
+        {
+            return 0;
+        }
+
+        int total = 0;
+
+        foreach (var item in _inventoryItems)
+        {
+            if (item == null)
+            {
+                continue;
+            }
+
+            if (item.ItemData is not AmmoItemDataSO ammoItem)
+            {
+                continue;
+            }
+
+            if (ammoItem.AmmoType == ammoType)
+            {
+                total += item.Amount;
+            }
+        }
+
+        return total;
+    }
+
+    public int RemoveAmmo(AmmoItemDataSO.EAmmoType ammoType, int count)
+    {
+        if (ammoType == AmmoItemDataSO.EAmmoType.None || count <= 0)
+        {
+            return 0;
+        }
+
+        int remain = count;
+
+        for (int i = 0; i < _inventoryItems.Count; i++)
+        {
+            if (remain <= 0)
+            {
+                break;
+            }
+
+            ItemInstance item = _inventoryItems[i];
+
+            if (item == null)
+            {
+                continue;
+            }
+
+            if (item.ItemData is not AmmoItemDataSO ammoItem || ammoItem.AmmoType != ammoType)
+            {
+                continue;
+            }
+
+            int take = Mathf.Min(remain, item.Amount);
+
+            if (!item.Consume(take))
+            {
+                continue;
+            }
+
+            remain -= take;
+
+            if (item.IsDepleted())
+            {
+                SetItem(i, null);
+            }
+
+            else
+            {
+                SetItem(i, item);
+            }
+        }
+
+        return count - remain;
+    }
     #endregion
 }

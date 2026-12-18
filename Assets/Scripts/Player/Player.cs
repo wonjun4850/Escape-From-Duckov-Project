@@ -18,7 +18,6 @@ public class Player : MonoBehaviour
     private SurvivalSystem _survivalSystem;
     private HpSystem _hpSystem;
     private PlayerAnimation _playerAnimation;
-    private Weapon _currentWeapon;
     private Interaction _interaction;
     private Inventory _inventory;
     private Warehouse _warehouse;
@@ -26,6 +25,7 @@ public class Player : MonoBehaviour
     private EquipmentHandler _equipmentHandler;
     private EquipmentSlot _equipmentSlot;
     private PlayerTimeAction _playerTimeAction;
+    private PlayerCombat _playerCombat;
     #endregion
 
     #region 프로퍼티
@@ -42,6 +42,7 @@ public class Player : MonoBehaviour
     public EquipmentHandler EquipmentHandler => _equipmentHandler;
     public EquipmentSlot EquipmentSlot => _equipmentSlot;
     public PlayerTimeAction PlayerTimeAction => _playerTimeAction;
+    public PlayerCombat PlayerCombat => _playerCombat;
 
     public int TotalCashAmount
     {
@@ -76,17 +77,13 @@ public class Player : MonoBehaviour
         _equipmentHandler = GetComponent<EquipmentHandler>();
         _equipmentSlot = GetComponent<EquipmentSlot>();
         _playerTimeAction = GetComponent<PlayerTimeAction>();
+        _playerCombat = GetComponent<PlayerCombat>();
 
-        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null || _inventory == null || _warehouse == null || _itemUseHandler == null || _equipmentHandler == null || _equipmentSlot == null || _playerTimeAction == null)
+        if (_playerMovement == null || _staminaSystem == null || _survivalSystem == null || _hpSystem == null || _playerAnimation == null || _interaction == null || _inventory == null || _warehouse == null || _itemUseHandler == null || _equipmentHandler == null || _equipmentSlot == null || _playerTimeAction == null || _playerCombat == null)
         {
             Debug.LogError("Player 겟컴포넌트 오류 : 인스펙터 확인");
             return;
         }
-    }
-
-    private void Start()
-    {
-        SetupWeapon();
     }
 
     private void OnEnable()
@@ -102,19 +99,6 @@ public class Player : MonoBehaviour
         if (_hpSystem != null)
         {
             _hpSystem.OnDead -= HandleDead;
-        }
-
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.OnWeaponFire -= HandleWeaponFire;
-        }
-    }
-
-    private void HandleWeaponFire(WeaponItemDataSO.EWeaponType weaponType)
-    {
-        if (weaponType == WeaponItemDataSO.EWeaponType.Melee)
-        {
-            _playerAnimation.Attack();
         }
     }
 
@@ -158,21 +142,6 @@ public class Player : MonoBehaviour
         _hpSystem.Init(data.MaxHp, 1);
         _inventory.Init(data.BaseInventorySlots, data.BaseCarryWeight);
         _warehouse.Init(data.StashSlots);
-    }
-
-    public void SetupWeapon()
-    {
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.OnWeaponFire -= HandleWeaponFire;
-        }
-
-        _currentWeapon = GetComponentInChildren<Weapon>();
-
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.OnWeaponFire += HandleWeaponFire;
-        }
     }
     #endregion
 }

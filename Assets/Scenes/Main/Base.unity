@@ -52469,7 +52469,7 @@ GameObject:
   - component: {fileID: 849060389}
   - component: {fileID: 849060388}
   m_Layer: 0
-  m_Name: Total_Text
+  m_Name: InventoryAmmo_Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58674,7 +58674,7 @@ GameObject:
   - component: {fileID: 1721536897}
   - component: {fileID: 1721536896}
   m_Layer: 0
-  m_Name: Total_Text
+  m_Name: InventoryAmmo_Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60065,7 +60065,7 @@ GameObject:
   - component: {fileID: 1822290304}
   - component: {fileID: 1822290303}
   m_Layer: 0
-  m_Name: Loaded_Text
+  m_Name: CurrentAmmo_Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61693,7 +61693,7 @@ GameObject:
   - component: {fileID: 2085522861}
   - component: {fileID: 2085522860}
   m_Layer: 0
-  m_Name: Loaded_Text
+  m_Name: CurrentAmmo_Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63199,7 +63199,7 @@ PrefabInstance:
         type: 3}
       propertyPath: _testItemData8
       value: 
-      objectReference: {fileID: 11400000, guid: f8179ef93c45bc34e8fd5ed025a56d16,
+      objectReference: {fileID: 11400000, guid: abe1e0ef4e7c23149a8ff178bb687ced,
         type: 2}
     - target: {fileID: 8050323018085994423, guid: 5aff4b609248da942b1a91f3744d55b6,
         type: 3}
@@ -63272,6 +63272,12 @@ PrefabInstance:
       propertyPath: _testItemData20
       value: 
       objectReference: {fileID: 11400000, guid: ff21dd8721f346c439dbb7a559460f16,
+        type: 2}
+    - target: {fileID: 8050323018085994423, guid: 5aff4b609248da942b1a91f3744d55b6,
+        type: 3}
+      propertyPath: _testItemData21
+      value: 
+      objectReference: {fileID: 11400000, guid: 3fc051c0b20639e4ea2492587f940de0,
         type: 2}
     - target: {fileID: 8151015629151175618, guid: 5aff4b609248da942b1a91f3744d55b6,
         type: 3}
@@ -65573,6 +65579,46 @@ PrefabInstance:
       propertyPath: _uiEquipment
       value: 
       objectReference: {fileID: 4107960152947885232}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _vibrato
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _useEffect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _elasticity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _punchValue
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _punchDuration
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _ammoParentsObj
+      value: 
+      objectReference: {fileID: 806273596}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _currentAmmoText
+      value: 
+      objectReference: {fileID: 1822290303}
+    - target: {fileID: 5471110929516620485, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _inventoryAmmoText
+      value: 
+      objectReference: {fileID: 1721536896}
     - target: {fileID: 5586649553402172445, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -66068,6 +66114,46 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _vibrato
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _useEffect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _elasticity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _punchValue
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _punchDuration
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _ammoParentsObj
+      value: 
+      objectReference: {fileID: 983023421}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _currentAmmoText
+      value: 
+      objectReference: {fileID: 2085522860}
+    - target: {fileID: 7151466292632648235, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: _inventoryAmmoText
+      value: 
+      objectReference: {fileID: 849060388}
     - target: {fileID: 7159149306330661927, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}
       propertyPath: m_AnchorMax.y

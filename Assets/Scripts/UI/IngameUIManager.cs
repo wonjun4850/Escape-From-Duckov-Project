@@ -29,6 +29,9 @@ public class IngameUIManager : MonoBehaviour
 
     [Header("드래그 기능 클론 부모 설정")]
     [SerializeField] private Transform _cloneParents;
+
+    [Header("인벤토리 타임액션 시간조절")]
+    [SerializeField] private float _inventoryOpenDuration = 0.25f;
     #endregion
 
     #region 내부 변수
@@ -130,6 +133,10 @@ public class IngameUIManager : MonoBehaviour
         _uiInventory.Open();
         _canvasInteraction.enabled = false;
         OnInventoryOpened?.Invoke();
+
+        _hudTransition.Hide();
+        _ingameCamera.SetFocusPlayer(true);
+        _player.Movement.SetRotateToMouse(false);
     }
 
     private void CloseInventory()
@@ -153,10 +160,7 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnInventory()
     {
-        OpenInventory();
-        _hudTransition.Hide();
-        _ingameCamera.SetFocusPlayer(true);
-        _player.Movement.SetRotateToMouse(false);
+        _player.PlayerTimeAction.StartInventory(_inventoryOpenDuration, OpenInventory);
     }
 
     private void OnInteract()
@@ -172,9 +176,6 @@ public class IngameUIManager : MonoBehaviour
         }
 
         OpenInventory();
-        _hudTransition.Hide();
-        _ingameCamera.SetFocusPlayer(true);
-        _player.Movement.SetRotateToMouse(false);
     }
 
     private void OnMap()

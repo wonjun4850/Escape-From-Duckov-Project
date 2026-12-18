@@ -41,11 +41,6 @@ public class Enemy : MonoBehaviour
         {
             _hpSystem.OnDead += HandleDead;
         }
-
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.OnWeaponFire += HandleWeaponFire;
-        }
     }
 
     private void OnDisable()
@@ -53,11 +48,6 @@ public class Enemy : MonoBehaviour
         if (_hpSystem != null)
         {
             _hpSystem.OnDead -= HandleDead;
-        }
-
-        if (_currentWeapon != null)
-        {
-            _currentWeapon.OnWeaponFire -= HandleWeaponFire;
         }
     }
 
@@ -68,14 +58,6 @@ public class Enemy : MonoBehaviour
         //{
         //    _currentWeapon.Init(_currentWeapon.WeaponData, this.gameObject);
         //}
-    }
-
-    private void HandleWeaponFire(WeaponItemDataSO.EWeaponType weaponType)
-    {
-        if (weaponType == WeaponItemDataSO.EWeaponType.Melee)
-        {
-            _enemyAnimation.Attack();
-        }
     }
 
     private void HandleDead()

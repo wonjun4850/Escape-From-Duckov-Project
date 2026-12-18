@@ -22,6 +22,7 @@ public class QuickSlotManager : MonoBehaviour
     public bool IsInit => _isInit;
     public int HoldWeaponIndex => _holdWeaponIndex;
     public int HighlightIndex => _highlightIndex;
+    public Player Player => _player;
     #endregion
 
     private void Awake()
@@ -271,6 +272,26 @@ public class QuickSlotManager : MonoBehaviour
         OnHighlightSlotChanged?.Invoke();
     }
 
+    private void SetHoldWeapon(int weaponIndex)
+    {
+        if (weaponIndex >= 0)
+        {
+            if (_player == null || !_player.EquipmentSlot.HasWeaponInSlot(weaponIndex))
+            {
+                return;
+            }
+        }
+
+        if (_holdWeaponIndex == weaponIndex)
+        {
+            return;
+        }
+
+        _holdWeaponIndex = weaponIndex;
+        SetHighlightSlot(weaponIndex);
+        OnHoldWeaponChanged?.Invoke(weaponIndex);
+    }
+
     private void Unarm()
     {
         SetHoldWeapon(-1);
@@ -388,28 +409,6 @@ public class QuickSlotManager : MonoBehaviour
                 _player.EquipmentSlot.OnSlotChanged += SlotChanged;
             }
         }
-    }
-
-    public void SetHoldWeapon(int weaponIndex)
-    {
-        if (weaponIndex >= 0)
-        {
-            if (_player == null || !_player.EquipmentSlot.HasWeaponInSlot(weaponIndex))
-            {
-                return;
-            }
-        }
-
-        if (_holdWeaponIndex == weaponIndex)
-        {
-            return;
-        }
-
-        _holdWeaponIndex = weaponIndex;
-        SetHighlightSlot(weaponIndex);
-        OnHoldWeaponChanged?.Invoke(weaponIndex);
-
-        // 무기 변경 애니메이션/이벤트는 여기서 실행
     }
     #endregion
 }

@@ -32,6 +32,7 @@ public class WarehouseManager : MonoBehaviour
     [SerializeField] private BaseItemDataSO _testItemData19;
     [SerializeField] private BaseItemDataSO _testItemData20;
 
+    [SerializeField] private BaseItemDataSO _testItemData21;
     #endregion
 
     #region 내부 변수
@@ -129,6 +130,8 @@ public class WarehouseManager : MonoBehaviour
         ItemInstance testItem19 = new ItemInstance(_testItemData19, 1, 0f, true);
         ItemInstance testItem20 = new ItemInstance(_testItemData20, 1, 0f, true);
 
+        ItemInstance testItem21 = new ItemInstance(_testItemData21, 200, 0f, true);
+
         player.Warehouse.SetItem(0, testItem1);
         player.Warehouse.SetItem(1, testItem2);
         player.Warehouse.SetItem(2, testItem3);
@@ -150,6 +153,8 @@ public class WarehouseManager : MonoBehaviour
         player.Warehouse.SetItem(17, testItem18);
         player.Warehouse.SetItem(18, testItem19);
         player.Warehouse.SetItem(19, testItem20);
+
+        player.Warehouse.SetItem(20, testItem21);
     }
     #endregion
 }

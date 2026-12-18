@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,6 +11,11 @@ public class UI_QuickSlotSlot : UI_SlotBase
     [Header("HUD 전용")]
     [SerializeField] private Image _outline;
     [SerializeField] private Image _blur;
+
+    [Header("탄약 갱신")]
+    [SerializeField] private GameObject _ammoParentsObj;
+    [SerializeField] private TextMeshProUGUI _currentAmmoText;
+    [SerializeField] private TextMeshProUGUI _inventoryAmmoText;
     #endregion
 
     protected override void Awake()
@@ -56,6 +62,42 @@ public class UI_QuickSlotSlot : UI_SlotBase
         }
 
         ClearBaseSlot();
+    }
+
+    public void SetAmmoText(int currentAmmo, int inventoryAmmo)
+    {
+        if (_currentAmmoText != null)
+        {
+            _currentAmmoText.text = currentAmmo.ToString();
+        }
+
+        if (_inventoryAmmoText != null)
+        {
+            _inventoryAmmoText.text = inventoryAmmo.ToString();
+        }
+    }
+
+    public void ClearAmmoText()
+    {
+        if (_currentAmmoText != null)
+        {
+            _currentAmmoText.text = string.Empty;
+        }
+
+        if (_inventoryAmmoText != null)
+        {
+            _inventoryAmmoText.text = string.Empty;
+        }
+    }
+
+    public void SetAmmoTextActive(bool isActive)
+    {
+        if (_ammoParentsObj == null)
+        {
+            return;
+        }
+
+        _ammoParentsObj.SetActive(isActive);
     }
     #endregion
 

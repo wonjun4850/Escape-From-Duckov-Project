@@ -52,7 +52,7 @@ public class WeaponShooter : MonoBehaviour
         Vector3 dir = (target - _firePoint.position).normalized;
         Quaternion rot = Quaternion.LookRotation(dir);
 
-        float currentSpread = _weapon.FinalSpread;
+        float currentSpread = _weapon.WeaponData.Spread;
 
         if (_weapon.IsAiming)
         {

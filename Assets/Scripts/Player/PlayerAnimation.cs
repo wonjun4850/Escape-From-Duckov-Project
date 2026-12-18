@@ -31,6 +31,13 @@ public class PlayerAnimation : MonoBehaviour
     private float _targetLayerWeight;
     private int _handSlotIndex = -1;
     private float _nextTargetLayerWeight = -1f;
+
+    public event System.Action<int> OnHandDown;
+    private bool _isHandDownState;
+    #endregion
+
+    #region 프로퍼티
+    public int HandSlotIndex => _handSlotIndex;
     #endregion
 
     private void Awake()
@@ -50,7 +57,7 @@ public class PlayerAnimation : MonoBehaviour
         _hashAttack = Animator.StringToHash(_paramAttack);
     }
 
-    private void OnEnable()
+    private void Start()
     {
         if (QuickSlotManager.Instance != null)
         {
@@ -59,7 +66,7 @@ public class PlayerAnimation : MonoBehaviour
         }
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         if (QuickSlotManager.Instance != null)
         {
@@ -75,6 +82,12 @@ public class PlayerAnimation : MonoBehaviour
         }
 
         float current = _anim.GetLayerWeight(1);
+
+        if (!_isHandDownState && Mathf.Approximately(current, 0f))
+        {
+            _isHandDownState = true;
+            OnHandDown?.Invoke(_handSlotIndex);
+        }
 
         if (Mathf.Approximately(current, _targetLayerWeight))
         {
@@ -102,7 +115,7 @@ public class PlayerAnimation : MonoBehaviour
             return;
         }
 
-        if (_handSlotIndex >= 0 && hasItemInHand)
+        if (hasItemInHand && !Mathf.Approximately(_anim.GetLayerWeight(1), 0f))
         {
             _targetLayerWeight = 0f;
             _nextTargetLayerWeight = 1f;
@@ -115,6 +128,7 @@ public class PlayerAnimation : MonoBehaviour
         }
 
         _handSlotIndex = index;
+        _isHandDownState = false;
     }
 
     #region 외부 호출 함수

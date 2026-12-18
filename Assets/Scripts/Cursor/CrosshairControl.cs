@@ -24,6 +24,9 @@ public class CrosshairControl : MonoBehaviour
     [Header("연출 튜닝 수치")]
     [SerializeField] private float _spreadMultiplier = 15f;
     [SerializeField] private float _shakeAngle = 5f;
+
+    [Header("맨손 크로스헤어")]
+    [SerializeField] private float _unarmedSpread = 5f;
     #endregion
 
     #region 내부 변수
@@ -51,26 +54,33 @@ public class CrosshairControl : MonoBehaviour
 
     void Update()
     {
-        if (_activeWeapon == null || _activeWeapon.WeaponData == null)
-        {
-            return;
-        }
+        float recoverySpeed = _activeWeapon != null && _activeWeapon.Recoil != null ? _activeWeapon.Recoil.GetRecoverySpeed() : 5f;
 
-        _dynamicSpread = Mathf.Lerp(_dynamicSpread, 0f, Time.deltaTime * _activeWeapon.Recoil.GetRecoverySpeed());
-        _currentRotZ = Mathf.Lerp(_currentRotZ, 0f, Time.deltaTime * _activeWeapon.Recoil.GetRecoverySpeed());
+        _dynamicSpread = Mathf.Lerp(_dynamicSpread, 0f, Time.deltaTime * recoverySpeed);
+        _currentRotZ = Mathf.Lerp(_currentRotZ, 0f, Time.deltaTime * recoverySpeed);
 
         float targetAim = _isAiming ? _minSizeMult : 1f;
 
         _currentAimMultiplier = Mathf.Lerp(_currentAimMultiplier, targetAim, Time.deltaTime * _aimSpeed);
 
-        float baseSpread = _activeWeapon.WeaponData.Spread * _spreadMultiplier * _currentAimMultiplier;           
+        float baseSpread;
+
+        if (_activeWeapon != null && _activeWeapon.WeaponData != null)
+        {
+            baseSpread = _activeWeapon.WeaponData.Spread * _spreadMultiplier * _currentAimMultiplier;
+        }
+
+        else
+        {
+            baseSpread = _unarmedSpread;
+        }
 
         float finalSpread = baseSpread + _dynamicSpread;
 
-        _up.anchoredPosition = new Vector2 (0f, finalSpread);
-        _down.anchoredPosition = new Vector2 (0f, -finalSpread);
-        _left.anchoredPosition= new Vector2 (-finalSpread, 0f);
-        _right.anchoredPosition = new Vector2 (finalSpread, 0f);
+        _up.anchoredPosition = new Vector2(0f, finalSpread);
+        _down.anchoredPosition = new Vector2(0f, -finalSpread);
+        _left.anchoredPosition = new Vector2(-finalSpread, 0f);
+        _right.anchoredPosition = new Vector2(finalSpread, 0f);
 
         transform.localRotation = Quaternion.Euler(0f, 0f, _currentRotZ);
 
@@ -78,17 +88,19 @@ public class CrosshairControl : MonoBehaviour
         {
             Vector2 finalCursorPos = Input.mousePosition;
 
-            if (_activeWeapon.Recoil != null)
+            if (_activeWeapon != null && _activeWeapon.Recoil != null)
             {
                 finalCursorPos += _activeWeapon.Recoil.CurrentRecoilOffset;
             }
 
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            RectTransformUtility.ScreenPointToLocalPointInRectangle
+                (
                 _parentRectTransform,
                 finalCursorPos,
                 null,
                 out Vector2 localPoint
-            );
+                );
+
             (transform as RectTransform).anchoredPosition = localPoint;
         }
     }
@@ -96,8 +108,12 @@ public class CrosshairControl : MonoBehaviour
     #region 외부 호출 함수
     public void OnWeaponFire()
     {
-        _dynamicSpread += _activeWeapon.WeaponData.Spread * _spreadMultiplier;
+        if (_activeWeapon == null || _activeWeapon.WeaponData == null)
+        {
+            return;
+        }
 
+        _dynamicSpread += _activeWeapon.WeaponData.Spread * _spreadMultiplier;
         _currentRotZ += Random.Range(-_shakeAngle, _shakeAngle);
     }
 

@@ -16,8 +16,13 @@ public class PlayerCombat : MonoBehaviour
     private bool _isAiming = false;
     private bool _isFiring = false;
     private ItemInstance _currentWeaponItem;
-    private Weapon _currentWeapon;
     private GameObject _currentWeaponObject;
+    private Weapon _currentWeapon;
+    private Weapon _reloadingWeapon;
+    #endregion
+
+    #region 프로퍼티
+    public Weapon CurrentWeapon => _currentWeapon;
     #endregion
 
     private void Awake()
@@ -25,24 +30,7 @@ public class PlayerCombat : MonoBehaviour
         _player = GetComponent<Player>();
     }
 
-    private void OnEnable()
-    {
-        if (QuickSlotManager.Instance != null)
-        {
-            QuickSlotManager.Instance.OnHoldWeaponChanged += HoldWeaponChanged;
-            HoldWeaponChanged(QuickSlotManager.Instance.HoldWeaponIndex);
-        }
-    }    
-
-    private void OnDisable()
-    {
-        if (QuickSlotManager.Instance != null)
-        {
-            QuickSlotManager.Instance.OnHoldWeaponChanged -= HoldWeaponChanged;
-        }
-    }
-
-    void Start()
+    private void Start()
     {
         InputCommandHub.Instance.RegisterValueCommands<bool>("Player.Fire", new ValueCommand<bool>(OnFire));
         InputCommandHub.Instance.RegisterValueCommands<bool>("Player.Aim", new ValueCommand<bool>(OnAim));
@@ -53,12 +41,38 @@ public class PlayerCombat : MonoBehaviour
             _camera = Camera.main.GetComponent<IngameCamera>();
         }
 
-        if (_currentWeapon != null) // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~이거 어케 할거고
+        if (QuickSlotManager.Instance != null)
         {
-            if (CursorManager.Instance != null)
-            {
-                CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
-            }
+            QuickSlotManager.Instance.OnHoldWeaponChanged += HoldWeaponChanged;
+            HoldWeaponChanged(QuickSlotManager.Instance.HoldWeaponIndex);
+        }
+
+        if (_player.PlayerTimeAction != null)
+        {
+            _player.PlayerTimeAction.OnActionEnded += ReloadEnded;
+        }
+
+        if (_player.Movement != null)
+        {
+            _player.Movement.OnRunStarted += StopAiming;
+        }
+    }    
+
+    private void OnDestroy()
+    {
+        if (QuickSlotManager.Instance != null)
+        {
+            QuickSlotManager.Instance.OnHoldWeaponChanged -= HoldWeaponChanged;
+        }
+
+        if (_player.PlayerTimeAction != null)
+        {
+            _player.PlayerTimeAction.OnActionEnded -= ReloadEnded;
+        }
+
+        if (_player.Movement != null)
+        {
+            _player.Movement.OnRunStarted -= StopAiming;
         }
     }
 
@@ -96,20 +110,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void HoldWeaponChanged(int weaponIndex)
     {
-        _currentWeaponItem = null;
-
-        if (_currentWeaponObject != null)
-        {
-            _currentWeapon.SetAimState(false);
-            _currentWeaponObject.SetActive(false);
-
-            Destroy(_currentWeaponObject);
-            _currentWeaponObject = null;
-            _currentWeapon = null;
-        }
-
-        _isAiming = false;
-        _isFiring = false;
+        ClearCurrentWeapon();
 
         if (weaponIndex < 0)
         {
@@ -118,23 +119,51 @@ public class PlayerCombat : MonoBehaviour
 
         ItemInstance item = _player.EquipmentSlot.GetItem(weaponIndex);
 
-        if (item == null || item.ItemData is not WeaponItemDataSO weaponData)
+        if (item == null || item.ItemData is not WeaponItemDataSO || item.ItemData.ItemPrefab == null)
         {
+            return;
+        }
+
+        GameObject weaponObject = Instantiate(item.ItemData.ItemPrefab, _weaponLoot);
+        Weapon weapon = weaponObject.GetComponent<Weapon>();
+
+        if (weapon == null)
+        {
+            Destroy(weaponObject);
             return;
         }
 
         _currentWeaponItem = item;
-        _currentWeaponObject = Instantiate(_currentWeaponItem.ItemData.ItemPrefab, _weaponLoot);
-        _currentWeapon = _currentWeaponObject.GetComponent<Weapon>();
+        _currentWeaponObject = weaponObject;
+        _currentWeapon = weapon;
+        _currentWeapon.Init(_currentWeaponItem, true);
 
-        if (_currentWeapon == null)
+        if (CursorManager.Instance != null)
         {
+            CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
+        }
+    }
+
+    private void ClearCurrentWeapon()
+    {
+        StopAiming();
+
+        _isFiring = false;
+
+        if (_currentWeaponObject != null)
+        {
+            _currentWeaponObject.SetActive(false);
             Destroy(_currentWeaponObject);
-            _currentWeaponObject = null;
-            return;
         }
 
-        _currentWeapon.Init(_currentWeaponItem, _player.gameObject);
+        _currentWeaponItem = null;
+        _currentWeaponObject = null;
+        _currentWeapon = null;
+
+        if (CursorManager.Instance != null)
+        {
+            CursorManager.Instance.SetActiveWeaponToCrosshair(null);
+        }
     }
 
     private void OnFire(bool isPress)
@@ -150,6 +179,11 @@ public class PlayerCombat : MonoBehaviour
     private void OnAim(bool isPress)
     {
         if (_currentWeapon == null)
+        {
+            return;
+        }
+
+        if (isPress && (_player.Movement.IsRunning || _player.Movement.IsDodging))
         {
             return;
         }
@@ -194,37 +228,69 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
-        _currentWeapon.TryReload();
-    }
+        WeaponAmmo ammo = _currentWeapon.Ammo;
+        WeaponItemDataSO data = _currentWeapon.WeaponData;
 
-    #region 외부 호출 함수
-    public void ChangeWeapon(Weapon newWeapon)
-    {
-        if (CursorManager.Instance != null)
+        if (ammo == null || !ammo.CanReload())
         {
-            CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
+            return;
         }
 
-        _currentWeapon = newWeapon;
+        if (_player.Inventory.CountAmmo(data.AmmoType) <= 0)
+        {
+            return;
+        }
+
+        Weapon reloadingWeapon = _currentWeapon;
+
+        bool started = _player.PlayerTimeAction.StartReload(data.ReloadTime, () =>
+        {
+            if (reloadingWeapon == null)
+            {
+                return;
+            }
+
+            int taken = _player.Inventory.RemoveAmmo(data.AmmoType, ammo.MissingAmmo);
+            ammo.CompleteReload(taken);
+        });
+
+        if (started)
+        {
+            StopAiming();
+
+            _isFiring = false;
+
+            _reloadingWeapon = reloadingWeapon;
+            ammo.BeginReload();
+        }
+    }
+
+    private void ReloadEnded()
+    {
+        if (_reloadingWeapon != null)
+        {
+            _reloadingWeapon.Ammo.CancelReload();
+            _reloadingWeapon = null;
+        }
+    }
+
+    private void StopAiming()
+    {
+        _isAiming = false;
 
         if (_currentWeapon != null)
         {
-            _currentWeapon.SetAimState(_isAiming);
+            _currentWeapon.SetAimState(false);
         }
 
-        /*
-                _currentWeapon = newWeapon;
+        if (_camera != null)
+        {
+            _camera.SetAimToFOV(false);
+        }
 
-                if (CursorManager.Instance != null)
-                {
-                    CursorManager.Instance.SetActiveWeaponToCrosshair(_currentWeapon);
-                }
-
-                if (_currentWeapon != null)
-                {
-                    _currentWeapon.SetAimState(_isAiming);
-                }
-        */
+        if (CursorManager.Instance != null)
+        {
+            CursorManager.Instance.SetAimStateToCrosshair(false);
+        }
     }
-    #endregion
 }

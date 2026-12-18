@@ -8,32 +8,22 @@ public class WeaponAmmo : MonoBehaviour
     private Weapon _weapon;
     private bool _isInit = false;
     private bool _isReloading = false;
+    public event System.Action OnAmmoChanged;
     #endregion
 
     #region 프로퍼티
     public bool IsReloading => _isReloading;
     public int CurrentAmmo => _weapon.WeaponItem.CurrentAmmo;
+    public int MissingAmmo => _weapon.WeaponData.MagazineSize - CurrentAmmo;
     #endregion
 
     private IEnumerator CoReload()
     {
-        if (_weapon.Audio != null)
-        {
-            _weapon.Audio.PlayReloadStartSound();
-        }
-
-        _isReloading = true;
+        BeginReload();
 
         yield return new WaitForSeconds(_weapon.WeaponData.ReloadTime);
 
-        _weapon.WeaponItem.ReloadAmmo(_weapon.WeaponData.MagazineSize);
-
-        if (_weapon.Audio != null)
-        {
-            _weapon.Audio.PlayReloadEndSound();
-        }
-
-        _isReloading = false;
+        CompleteReload(MissingAmmo);
     }
 
     #region 외부 호출 함수
@@ -50,14 +40,9 @@ public class WeaponAmmo : MonoBehaviour
             return;
         }
 
-        _weapon.WeaponItem.ConsumeAmmo();
-
-        if (CurrentAmmo == 0)
+        if (_weapon.WeaponItem.ConsumeAmmo())
         {
-            if (_weapon.Audio != null)
-            {
-                _weapon.Audio.PlayAmmoEmptySound();
-            }
+            OnAmmoChanged?.Invoke();
         }
     }
 
@@ -76,19 +61,60 @@ public class WeaponAmmo : MonoBehaviour
         return CurrentAmmo > 0 && !_isReloading;
     }
 
-    public void TryReload()
+    public bool CanReload()
     {
         if (!_isInit || _isReloading)
         {
-            return;
+            return false;
         }
 
-        if (CurrentAmmo >= _weapon.WeaponData.MagazineSize)
+        if (_weapon.WeaponData.WeaponType == WeaponItemDataSO.EWeaponType.Melee)
+        {
+            return false;
+        }
+
+        return MissingAmmo > 0;
+    }
+
+    public void TryReload()
+    {
+        if (!CanReload())
         {
             return;
         }
 
         StartCoroutine(CoReload());
+    }
+
+    public void BeginReload()
+    {
+        _isReloading = true;
+
+        if (_weapon.Audio != null)
+        {
+            _weapon.Audio.PlayReloadStartSound();
+        }
+    }
+
+    public void CompleteReload(int amount)
+    {
+        if (amount > 0)
+        {
+            _weapon.WeaponItem.ReloadAmmo(amount);
+            OnAmmoChanged?.Invoke();
+        }
+
+        _isReloading = false;
+
+        if (_weapon.Audio != null)
+        {
+            _weapon.Audio.PlayReloadEndSound();
+        }
+    }
+
+    public void CancelReload()
+    {
+        _isReloading = false;
     }
     #endregion
 }

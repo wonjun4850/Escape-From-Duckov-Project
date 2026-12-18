@@ -84,7 +84,6 @@ public class PlayerTimeAction : MonoBehaviour
         _uiTimeAction.Show();
         _timeAction.Start(duration);
         InputCommandHub.Instance.SetTimeActionState(true);
-        IngameUIManager.Instance.CloseInventoryForTimeAction();
         return true;
     }
 
@@ -116,7 +115,13 @@ public class PlayerTimeAction : MonoBehaviour
 
     public bool StartUse(float duration, Action onComplete)
     {
-        return TryStartAction(duration, onComplete);
+        if (!TryStartAction(duration, onComplete))
+        {
+            return false;
+        }
+
+        IngameUIManager.Instance.CloseInventoryForTimeAction();
+        return true;
     }
 
     public bool StartInventory(float duration, Action onComplete)
