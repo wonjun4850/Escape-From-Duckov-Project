@@ -5,9 +5,6 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     #region 인스펙터
-    [Header("SO 연결")]
-    [SerializeField] private PlayerDataSO _playerData;
-
     [Header("사망 시 생성할 오브젝트")]
     [SerializeField] private GameObject _deadPrefab;
     #endregion
@@ -29,7 +26,6 @@ public class Player : MonoBehaviour
     #endregion
 
     #region 프로퍼티
-    public PlayerDataSO PlayerData => _playerData;
     public PlayerMovement Movement => _playerMovement;
     public StaminaSystem Stamina => _staminaSystem;
     public SurvivalSystem Survival => _survivalSystem;

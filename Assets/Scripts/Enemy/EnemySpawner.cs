@@ -5,10 +5,11 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     #region 인스펙터
+    [Header("적 데이터 SO")]
     [SerializeField] private EnemyDataSO _enemyData;
 
-    [Header("패트롤 범위 씬뷰 시각화 (테스트용도)")]
-    [SerializeField] private float _patrolRange = 10f;
+    [Header("루트매니저 참조")]
+    [SerializeField] private LootManager _lootManager;
     #endregion
 
     void Start()
@@ -30,14 +31,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (enemy != null)
         {
-            enemy.Init(_enemyData);
+            enemy.Init(_enemyData, _lootManager);
         }
-    }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-
-        Gizmos.DrawWireSphere(transform.position, _patrolRange);
     }
 }

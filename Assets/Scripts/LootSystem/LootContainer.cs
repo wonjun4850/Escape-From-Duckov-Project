@@ -7,6 +7,12 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
     #region 인터페이스 구현
     public void Interact(Player player)
     {
+        if (_lootManager == null)
+        {
+            Debug.LogError("LootContainer 루트매니저 참조 null");
+            return;
+        }
+
         _lootManager.OpenContainer(this);
     }
 
@@ -236,6 +242,11 @@ public class LootContainer : MonoBehaviour, IInteractable, ISlotCollection
         }
 
         return _searchStates[index];
+    }
+
+    public void SetLootManager(LootManager lootManager)
+    {
+        _lootManager = lootManager;
     }
     #endregion
 }

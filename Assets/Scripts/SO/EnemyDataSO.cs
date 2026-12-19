@@ -28,6 +28,9 @@ public class EnemyDataSO : ScriptableObject
     [Header("적 프리팹")]
     [SerializeField] private GameObject _enemyPrefab;
 
+    [Header("적 무기 설정")]
+    [SerializeField] private WeaponItemDataSO _weaponData;
+
     [Header("보스 패턴용")]
     [SerializeField] private bool _canDodge = false;
     [SerializeField] private float _dodgeCooldown = 7f;
@@ -46,6 +49,7 @@ public class EnemyDataSO : ScriptableObject
     public float BaseMaxHealth => _baseMaxHealth;
     public float BaseMoveSpeed => _baseMoveSpeed;
     public GameObject EnemyPrefab => _enemyPrefab;
+    public WeaponItemDataSO WeaponData => _weaponData;
     public bool CanDodge => _canDodge;
     public float DodgeCooldown => _dodgeCooldown;
     public float DodgeForce => _dodgeForce;
