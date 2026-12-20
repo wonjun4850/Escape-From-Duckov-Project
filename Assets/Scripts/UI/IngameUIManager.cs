@@ -78,15 +78,6 @@ public class IngameUIManager : MonoBehaviour
         }
     }
 
-    private void UpdateInventoryInfoUI()
-    {
-        _uiInventory.UpdateCashAmount(_player.TotalCashAmount);
-        _uiInventoryWeight.UpdateWeight(_player.CurrentWeight, _player.MaxCarryWeight);
-        _itemContextMenu.Hide();
-        _itemInfoPanel.Hide();
-        _hoverKeyGuide.Hide();
-    }
-
     void Start()
     {
         _canvasHUD_Camera.enabled = true;
@@ -117,7 +108,6 @@ public class IngameUIManager : MonoBehaviour
         InputCommandHub.Instance.RegisterCommands("Ui.QuestCancel", new SimpleCommand(OnQuestCancel));
         InputCommandHub.Instance.RegisterCommands("Ui.UseItem", new SimpleCommand(OnUseItem));
     }
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "Lobby")
@@ -126,6 +116,15 @@ public class IngameUIManager : MonoBehaviour
             return;
         }
     }
+
+    private void UpdateInventoryInfoUI()
+    {
+        _uiInventory.UpdateCashAmount(_player.TotalCashAmount);
+        _uiInventoryWeight.UpdateWeight(_player.CurrentWeight, _player.MaxCarryWeight);
+        _itemContextMenu.Hide();
+        _itemInfoPanel.Hide();
+        _hoverKeyGuide.Hide();
+    }    
 
     private void OpenInventory()
     {
