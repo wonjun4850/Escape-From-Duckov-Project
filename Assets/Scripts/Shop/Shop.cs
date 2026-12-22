@@ -1,46 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class Shop : MonoBehaviour, IInteractable, ISlotCollection
+public class Shop : MonoBehaviour, IInteractable
 {
     #region 인터페이스 구현
     public void Interact(Player player)
     {
-        throw new System.NotImplementedException();
+        
     }
 
-    public string ObjectName => throw new System.NotImplementedException();
+    public string ObjectName => _shopData != null ? _shopData.ShopName : "";
+    #endregion
 
-    public int SlotCount => throw new System.NotImplementedException();
-
-    public bool CanSetItem(int index, ItemInstance item)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public ItemInstance GetItem(int index)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public void SetItem(int index, ItemInstance item)
-    {
-        throw new System.NotImplementedException();
-    }
+    #region 인스펙터
+    [Header("SO")]
+    [SerializeField] private ShopDataSO _shopData;
     #endregion
 
     #region 내부 변수
-
+    private ShopManager _shopManager;
     #endregion
 
-    void Start()
-    {
-        
-    }
+    #region 프로퍼티
+    public string ShopId => _shopData.ShopId;
+    #endregion
 
-    void Update()
+    #region 외부 호출 함수
+    public void SetShopManager(ShopManager shopManager)
     {
-        
+        _shopManager = shopManager;
+        _shopManager.RegisterShop(_shopData);
     }
+    #endregion
 }

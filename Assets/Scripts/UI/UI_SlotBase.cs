@@ -148,21 +148,21 @@ public class UI_SlotBase : MonoBehaviour, IPointerClickHandler, IBeginDragHandle
         }        
     }
 
-    private void SetImageAndName(BaseItemDataSO itemData)
+    protected void SetImageAndName(BaseItemDataSO itemData)
     {
         _itemImage.sprite = itemData.ItemIcon;
         _itemName.text = itemData.ItemName;
         _nameBackGround.SetActive(true);
     }
 
-    private void SetAmount(int amount)
+    protected void SetAmount(int amount)
     {
         _itemAmount.text = amount > 1 ? amount.ToString() : null;
         _countBackGround.SetActive(amount > 1);
         _remainingUse.gameObject.SetActive(false);
     }
 
-    private void SetRemainingUse(float remainingUse, float maxUse)
+    protected void SetRemainingUse(float remainingUse, float maxUse)
     {
         _remainingUse.gameObject.SetActive(true);
         _countBackGround.SetActive(false);

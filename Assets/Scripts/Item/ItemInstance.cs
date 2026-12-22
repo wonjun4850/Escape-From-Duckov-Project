@@ -15,6 +15,7 @@ public class ItemInstance
     public float RemainingUse => remainingUse;
     public bool IsSearched => isSearched;
     public float TotalWeight => itemData != null ? itemData.ItemWeight * amount : 0f;
+    public int TotalPrice => itemData != null ? itemData.ItemPrice * amount : 0;
     public int CurrentAmmo => currentAmmo;
 
     public ItemInstance(BaseItemDataSO itemData, int amount, float remainingUse, bool isSearched = true, int currentAmmo = 0)

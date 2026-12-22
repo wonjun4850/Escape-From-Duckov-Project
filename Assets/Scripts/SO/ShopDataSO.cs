@@ -9,9 +9,11 @@ public class ShopDataSO : ScriptableObject
     {
         [SerializeField] private BaseItemDataSO itemData;
         [SerializeField] private int initStock;
+        [SerializeField] private int bundleAmount;
 
         public BaseItemDataSO ItemData => itemData;
         public int InitStock => initStock;
+        public int BundleAmount => bundleAmount;
     }
 
     #region ¿ŒΩ∫∆Â≈Õ

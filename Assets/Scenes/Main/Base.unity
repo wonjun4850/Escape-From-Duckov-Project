@@ -64354,6 +64354,11 @@ PrefabInstance:
       propertyPath: m_Spacing
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 1228959546564920282, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: m_Name
+      value: Inventory
+      objectReference: {fileID: 0}
     - target: {fileID: 1289706261256653825, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -65501,6 +65506,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5241968834571716268, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}
+      propertyPath: m_Name
+      value: ItemInfo
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241968834571716268, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -65723,6 +65733,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -63.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881645171927447670, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: m_Name
+      value: Pause
       objectReference: {fileID: 0}
     - target: {fileID: 5888726328251800176, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}
@@ -66378,6 +66393,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7948154143119631260, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: m_Name
+      value: Quest
+      objectReference: {fileID: 0}
+    - target: {fileID: 7948789466464522717, guid: b0aec40d5226a3843bac0a504d25863f,
+        type: 3}
+      propertyPath: m_Name
+      value: Map
       objectReference: {fileID: 0}
     - target: {fileID: 7984489239747515070, guid: b0aec40d5226a3843bac0a504d25863f,
         type: 3}

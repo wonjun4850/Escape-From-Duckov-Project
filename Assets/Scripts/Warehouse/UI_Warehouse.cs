@@ -338,7 +338,8 @@ public class UI_Warehouse : MonoBehaviour
 
         _currentFilter = filter;
         _currentPage = 0;
-
+        IngameUIManager.Instance.HideItemInfo();
+        IngameUIManager.Instance.HideItemContextMenu();
         FilterItems();
         UpdateSlots(_warehouse);
         _pageSelector.SelectPage(0);

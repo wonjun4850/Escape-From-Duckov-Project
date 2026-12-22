@@ -120,13 +120,17 @@ public class UI_ItemInfoPanel : MonoBehaviour
     #endregion
 
     #region 내부 변수
-    private ItemInstance _currentItem;
     private UI_SlotBase _currentSlot;
     private Dictionary<EItemTag, GameObject> _tagDictionary = new Dictionary<EItemTag, GameObject>();
     private HashSet<EItemTag> _tagSet = new HashSet<EItemTag>();
     private Dictionary<EWeaponOptionType, TextMeshProUGUI> _weaponDictonary = new Dictionary<EWeaponOptionType, TextMeshProUGUI>();
     private Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle> _nonWeaponDictonary = new Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle>();
     private bool _onlyOnce = false;
+    private bool _isShopMode;
+    #endregion
+
+    #region 프로퍼티
+    public bool IsShopMode => _isShopMode;
     #endregion
 
     private void OnDisable()
@@ -214,43 +218,42 @@ public class UI_ItemInfoPanel : MonoBehaviour
         _canvasGroup.DOFade(0f, _duration).OnComplete(() => this.gameObject.SetActive(false));
     }
 
-    private void SetFixedArea(ItemInstance item)
+    private void SetFixedArea(BaseItemDataSO baseItem, float totalWeight, int amount, float remainingUse)
     {
-        if (item == null)
+        if (baseItem == null)
         {
             return;
         }
 
-        _itemNameText.text = item.ItemData.ItemName;
-        _weightText.text = $"{item.TotalWeight:0.#} kg";
+        _itemNameText.text = baseItem.ItemName;
+        _weightText.text = $"{totalWeight:0.#} kg";
 
         _useableTag.SetActive(false);
         _remainingObj.SetActive(false);
         _amountObj.SetActive(false);
 
-        if (item.ItemData is ConsumableItemDataSO consumable)
+        if (baseItem is ConsumableItemDataSO consumable)
         {
             _useableTag.SetActive(true);
 
             if (consumable.ReusableCount > 0)
             {
-                _remainingText.text = $"{item.RemainingUse} / {consumable.ReusableCount}";
+                _remainingText.text = $"{remainingUse} / {consumable.ReusableCount}";
                 _remainingObj.SetActive(true);
-
-                SetRemainingUse(item.RemainingUse, consumable.ReusableCount);
+                SetRemainingUse(remainingUse, consumable.ReusableCount);
             }
         }
 
-        if (item.ItemData.MaxStackSize > 1)
+        if (baseItem.MaxStackSize > 1)
         {
-            _amountText.text = item.Amount.ToString();
+            _amountText.text = amount.ToString();
             _amountObj.SetActive(true);
         }
 
-        _itemImage.sprite = item.ItemData.ItemIcon;
-        _descriptionText.text = item.ItemData.ItemDescription;
+        _itemImage.sprite = baseItem.ItemIcon;
+        _descriptionText.text = baseItem.ItemDescription;
 
-        ApplyTag(item.ItemData);
+        ApplyTag(baseItem);
     }
 
     private void SetRemainingUse(float remainingUse, float maxUse)
@@ -348,9 +351,9 @@ public class UI_ItemInfoPanel : MonoBehaviour
         }
     }
 
-    private void SetVariableArea(ItemInstance item)
+    private void SetVariableArea(BaseItemDataSO baseItem)
     {
-        if (item == null)
+        if (baseItem == null)
         {
             return;
         }
@@ -360,21 +363,21 @@ public class UI_ItemInfoPanel : MonoBehaviour
         _weaponTypeObj.SetActive(false);
         _nonWeaponTypeObj.SetActive(false);
 
-        if (item.ItemData is WeaponItemDataSO weapon)
+        if (baseItem is WeaponItemDataSO weapon)
         {
             UpdateWeaponOptionText(weapon);
             _weaponTypeObj.SetActive(true);
             _variableEquipment.SetActive(true);
         }
 
-        else if (item.ItemData is EquipmentItemDataSO equipment)
+        else if (baseItem is EquipmentItemDataSO equipment)
         {
             UpdateNonWeaponOptionText(equipment);
             _nonWeaponTypeObj.SetActive(true);
             _variableEquipment.SetActive(true);
         }
 
-        else if (item.ItemData is ConsumableItemDataSO consumable)
+        else if (baseItem is ConsumableItemDataSO consumable)
         {
             _hpRestoreText.gameObject.SetActive(false);
             _energyRestoreText.gameObject.SetActive(false);
@@ -426,14 +429,14 @@ public class UI_ItemInfoPanel : MonoBehaviour
         SetWeaponValue(type, value.ToString());
     }
 
-    private void UpdateWeaponOptionText(WeaponItemDataSO weapon)
+    private void UpdateWeaponOptionText(WeaponItemDataSO weaponItem)
     {
-        if (weapon == null)
+        if (weaponItem == null)
         {
             return;
         }
 
-        switch (weapon.WeaponType)
+        switch (weaponItem.WeaponType)
         {
             case WeaponItemDataSO.EWeaponType.Pistol:
             case WeaponItemDataSO.EWeaponType.SMG:
@@ -453,21 +456,21 @@ public class UI_ItemInfoPanel : MonoBehaviour
                 break;
         }
 
-        SetWeaponValue(EWeaponOptionType.Damage, weapon.Damage);
-        SetWeaponValue(EWeaponOptionType.EffectiveRange, weapon.EffectiveRange);
-        SetWeaponValue(EWeaponOptionType.DmgOutside, weapon.DamageOutsideEffectiveRange);
-        SetWeaponValue(EWeaponOptionType.FireRate, weapon.FireRate);
-        SetWeaponValue(EWeaponOptionType.MagazineSize, weapon.MagazineSize);
-        SetWeaponValue(EWeaponOptionType.ReloadTime, weapon.ReloadTime);
-        SetWeaponValue(EWeaponOptionType.RecoilX, weapon.RecoilX);
-        SetWeaponValue(EWeaponOptionType.RecoilY, weapon.RecoilY);
-        SetWeaponValue(EWeaponOptionType.Spread, weapon.Spread);
-        SetWeaponValue(EWeaponOptionType.HeadshotMultiplier, weapon.HeadshotMultiplier);
-        SetWeaponValue(EWeaponOptionType.MoveSpeed, weapon.MoveSpeedModifier);
-        SetWeaponValue(EWeaponOptionType.ProjectileSpeed, weapon.ProjectileSpeed);
+        SetWeaponValue(EWeaponOptionType.Damage, weaponItem.Damage);
+        SetWeaponValue(EWeaponOptionType.EffectiveRange, weaponItem.EffectiveRange);
+        SetWeaponValue(EWeaponOptionType.DmgOutside, weaponItem.DamageOutsideEffectiveRange);
+        SetWeaponValue(EWeaponOptionType.FireRate, weaponItem.FireRate);
+        SetWeaponValue(EWeaponOptionType.MagazineSize, weaponItem.MagazineSize);
+        SetWeaponValue(EWeaponOptionType.ReloadTime, weaponItem.ReloadTime);
+        SetWeaponValue(EWeaponOptionType.RecoilX, weaponItem.RecoilX);
+        SetWeaponValue(EWeaponOptionType.RecoilY, weaponItem.RecoilY);
+        SetWeaponValue(EWeaponOptionType.Spread, weaponItem.Spread);
+        SetWeaponValue(EWeaponOptionType.HeadshotMultiplier, weaponItem.HeadshotMultiplier);
+        SetWeaponValue(EWeaponOptionType.MoveSpeed, weaponItem.MoveSpeedModifier);
+        SetWeaponValue(EWeaponOptionType.ProjectileSpeed, weaponItem.ProjectileSpeed);
     }
 
-    private void UpdateNonWeaponOptionText(EquipmentItemDataSO equipment)
+    private void UpdateNonWeaponOptionText(EquipmentItemDataSO equipmentItem)
     {
         foreach (var nonWeapon in _nonWeaponDictonary)
         {
@@ -477,12 +480,12 @@ public class UI_ItemInfoPanel : MonoBehaviour
             }
         }
 
-        if (equipment == null)
+        if (equipmentItem == null)
         {
             return;
         }
 
-        if (equipment is ArmorItemDataSO armor)
+        if (equipmentItem is ArmorItemDataSO armor)
         {
             if (armor.ArmorValue > 0)
             {
@@ -500,7 +503,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
             }
         }
 
-        else if (equipment is TotemItemDataSO totem && totem.BonusValue > 0)
+        else if (equipmentItem is TotemItemDataSO totem && totem.BonusValue > 0)
         {
             switch (totem.TotemType)
             {
@@ -541,6 +544,18 @@ public class UI_ItemInfoPanel : MonoBehaviour
         }
     }
 
+    private void ShowItemInfo(BaseItemDataSO baseItem, float totalWeight, int amount, float remainingUse)
+    {
+        if (baseItem == null)
+        {
+            return;
+        }
+
+        SetFixedArea(baseItem, totalWeight, amount, remainingUse);
+        SetVariableArea(baseItem);
+        Appear();
+    }
+
     #region 외부 호출 함수
     public void Show(UI_SlotBase slot)
     {
@@ -563,7 +578,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
             return;
         }
 
-        if (_currentItem == item)
+        if (_currentSlot == slot)
         {
             Hide();
             return;
@@ -577,10 +592,39 @@ public class UI_ItemInfoPanel : MonoBehaviour
         _currentSlot = slot;
         _currentSlot.SetSelectBorder(true);
 
-        _currentItem = item;
-        SetFixedArea(_currentItem);
-        SetVariableArea(_currentItem);
-        Appear();
+        ShowItemInfo(item.ItemData, item.TotalWeight, item.Amount, item.RemainingUse);
+    }
+
+    public void Show(UI_ShopSlot slot)
+    {
+        if (!_onlyOnce)
+        {
+            Init();
+        }
+
+        if (slot == null)
+        {
+            Hide();
+            return;
+        }
+
+        ShopItemInstance item = slot.ShopItem;
+
+        if (_currentSlot == slot)
+        {
+            Hide();
+            return;
+        }
+
+        if (_currentSlot != null)
+        {
+            _currentSlot.SetSelectBorder(false);
+        }
+
+        _currentSlot = slot;
+        _currentSlot.SetSelectBorder(true);
+
+        ShowItemInfo(item.ItemData, item.TotalWeight, item.BundleAmount, item.MaxUse);
     }
 
     public void Hide()
@@ -590,18 +634,18 @@ public class UI_ItemInfoPanel : MonoBehaviour
             return;
         }
 
-        if (_currentItem != null)
-        {
-            _currentItem = null;
-        }
-
         if (_currentSlot != null)
         {
             _currentSlot.SetSelectBorder(false);
-            _currentItem = null;
+            _currentSlot = null;
         }
 
         Disappear();
+    }
+
+    public void SetShopMode(bool isShopMode)
+    {
+        _isShopMode = isShopMode;
     }
     #endregion
 }

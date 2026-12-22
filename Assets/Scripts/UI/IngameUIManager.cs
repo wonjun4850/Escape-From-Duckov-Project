@@ -271,6 +271,11 @@ public class IngameUIManager : MonoBehaviour
 
     private void OnUseItem()
     {
+        if (_itemInfoPanel.IsShopMode)
+        {
+            return;
+
+        }
         UI_SlotBase slot = UI_SlotBase.HoveredSlot;
 
         if (slot == null)
@@ -360,6 +365,12 @@ public class IngameUIManager : MonoBehaviour
     }
 
     public void ShowItemInfo(UI_SlotBase slot)
+    {
+        _itemInfoPanel.Show(slot);
+        _itemContextMenu.Hide();
+    }
+
+    public void ShowItemInfo(UI_ShopSlot slot)
     {
         _itemInfoPanel.Show(slot);
         _itemContextMenu.Hide();
