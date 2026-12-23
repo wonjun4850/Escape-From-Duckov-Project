@@ -13,6 +13,7 @@ public class ShopItemInstance
     public int CurrentStock => currentStock;
     public int InitStock => initStock;
     public int BundleAmount => bundleAmount;
+    public event System.Action OnStockChanged;
     public int TotalPrice => itemData != null ? Mathf.CeilToInt(itemData.ItemPrice * bundleAmount * 1.5f) : 0;
     public float TotalWeight => itemData != null ? itemData.ItemWeight * bundleAmount : 0f;
     public float MaxUse
@@ -34,14 +35,18 @@ public class ShopItemInstance
     public void Restock()
     {
         currentStock = initStock;
+        OnStockChanged?.Invoke();
     }
 
     public void Decrease()
     {
-        if (currentStock > 0)
+        if (currentStock <= 0)
         {
-            currentStock--;
+            return;
         }
+
+        currentStock--;
+        OnStockChanged?.Invoke();
     }
 
     public bool IsSoldOut()

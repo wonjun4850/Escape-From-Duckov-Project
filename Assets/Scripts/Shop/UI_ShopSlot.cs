@@ -4,9 +4,12 @@ using UnityEngine.EventSystems;
 
 public class UI_ShopSlot : UI_SlotBase
 {
-	#region 인스펙터
-	[Header("가격 텍스트")]
-	[SerializeField] private TextMeshProUGUI _priceText;
+    #region 인스펙터
+    [Header("가격 텍스트")]
+    [SerializeField] private TextMeshProUGUI _priceText;
+
+    [Header("품절 슬롯 색상")]
+    [SerializeField] private Color _soldOutColor = new Color32(100, 100, 100, 255);
     #endregion
 
     #region 내부 변수
@@ -16,6 +19,21 @@ public class UI_ShopSlot : UI_SlotBase
     #region 프로퍼티
     public ShopItemInstance ShopItem => _shopItem;
     #endregion
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+
+        if (_shopItem != null)
+        {
+            _shopItem.OnStockChanged -= StockChanged;
+        }
+    }
+
+    private void StockChanged()
+    {
+        SetSoldOutColor(_shopItem.IsSoldOut());
+    }
 
     private void SetPriceText(int totalPrice)
     {
@@ -27,10 +45,32 @@ public class UI_ShopSlot : UI_SlotBase
         _priceText.text = totalPrice.ToString("N0");
     }
 
+    private void SetSoldOutColor(bool isSoldOut)
+    {
+        if (_blurImage == null)
+        {
+            return;
+        }
+
+        _blurImage.color = isSoldOut ? _soldOutColor : _originColor;
+    }
+
     #region 외부 호출 함수
     public void SetSlot(ShopItemInstance shopItem)
     {
+        if (_shopItem != null)
+        {
+            _shopItem.OnStockChanged -= StockChanged;
+        }
+
         _shopItem = shopItem;
+
+        if (_shopItem == null)
+        {
+            return;
+        }
+
+        _shopItem.OnStockChanged += StockChanged;
 
         SetImageAndName(shopItem.ItemData);
 
@@ -45,6 +85,7 @@ public class UI_ShopSlot : UI_SlotBase
         }
 
         SetPriceText(shopItem.TotalPrice);
+        SetSoldOutColor(shopItem.IsSoldOut());
         ShowItem();
     }
     #endregion
@@ -66,20 +107,12 @@ public class UI_ShopSlot : UI_SlotBase
 
     public override void OnPointerEnter(PointerEventData eventData)
     {
-        if (_blurImage != null)
-        {
-            _blurImage.color = new Color32(120, 120, 120, 255);
-            _blurImage.material = null;
-        }
+        // 호버 연출 차단
     }
 
     public override void OnPointerExit(PointerEventData eventData)
     {
-        if (_blurImage != null)
-        {
-            _blurImage.color = _originColor;
-            _blurImage.material = _originMat;
-        }
+        // 호버 연출 차단
     }
     #endregion
 }

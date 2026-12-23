@@ -11,6 +11,7 @@ public class PlayerSpawner : MonoBehaviour
     [Header("각 씬에 있는 오브젝트 참조")]
     [SerializeField] private LootManager _lootManager;
     [SerializeField] private WarehouseManager _warehouseManager;
+    [SerializeField] private ShopManager _shopManager;
     #endregion
 
     void Start()
@@ -57,6 +58,11 @@ public class PlayerSpawner : MonoBehaviour
             if (_warehouseManager != null)
             {
                 _warehouseManager.SetPlayer(player);
+            }
+
+            if (_shopManager != null)
+            {
+                _shopManager.SetPlayer(player);
             }
 
             if (QuickSlotManager.Instance != null)

@@ -72,6 +72,12 @@ public class UI_ItemInfoPanel : MonoBehaviour
     }
 
     #region 인스펙터
+    [Header("버튼 참조")]
+    [SerializeField] private UI_ShopButton _shopButton;
+
+    [Header("상점 재고 표시")]
+    [SerializeField] private TextMeshProUGUI _stockText;
+
     [Header("스크롤 라인 참조")]
     [SerializeField] private ItemInfoScrollLineController _scrollLineController;
 
@@ -127,10 +133,12 @@ public class UI_ItemInfoPanel : MonoBehaviour
     private Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle> _nonWeaponDictonary = new Dictionary<ENonWeaponOptionType, NonWeaponOptionBundle>();
     private bool _onlyOnce = false;
     private bool _isShopMode;
+    private ShopItemInstance _currentShopItem;
     #endregion
 
     #region 프로퍼티
     public bool IsShopMode => _isShopMode;
+    public UI_SlotBase CurrentSlot => _currentSlot;
     #endregion
 
     private void OnDisable()
@@ -556,6 +564,41 @@ public class UI_ItemInfoPanel : MonoBehaviour
         Appear();
     }
 
+    private void SubscribeStock(ShopItemInstance shopItem)
+    {
+        UnsubscribeStock();
+
+        if (shopItem == null)
+        {
+            return;
+        }
+
+        _currentShopItem = shopItem;
+        _currentShopItem.OnStockChanged += RefreshStock;
+        RefreshStock();
+    }
+
+    private void UnsubscribeStock()
+    {
+        if (_currentShopItem == null)
+        {
+            return;
+        }
+
+        _currentShopItem.OnStockChanged -= RefreshStock;
+        _currentShopItem = null;
+    }
+
+    private void RefreshStock()
+    {
+        if (_currentShopItem == null || _stockText == null)
+        {
+            return;
+        }
+
+        _stockText.text = $"재고 : {_currentShopItem.CurrentStock} / {_currentShopItem.InitStock}";
+    }
+
     #region 외부 호출 함수
     public void Show(UI_SlotBase slot)
     {
@@ -570,6 +613,8 @@ public class UI_ItemInfoPanel : MonoBehaviour
             return;
         }
 
+        UnsubscribeStock();
+        _stockText.gameObject.SetActive(false);
         ItemInstance item = slot.SlotCollection.GetItem(slot.SlotIndex);
 
         if (item == null)
@@ -591,6 +636,16 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
         _currentSlot = slot;
         _currentSlot.SetSelectBorder(true);
+
+        if (_isShopMode)
+        {
+            _shopButton.gameObject.SetActive(true);
+            _shopButton.SetSellButton();
+        }
+        else
+        {
+            _shopButton.gameObject.SetActive(false);
+        }
 
         ShowItemInfo(item.ItemData, item.TotalWeight, item.Amount, item.RemainingUse);
     }
@@ -623,12 +678,34 @@ public class UI_ItemInfoPanel : MonoBehaviour
 
         _currentSlot = slot;
         _currentSlot.SetSelectBorder(true);
+        _stockText.gameObject.SetActive(true);
+        SubscribeStock(item);
+
+        if (_isShopMode)
+        {
+            _shopButton.gameObject.SetActive(true);
+
+            if (item.IsSoldOut())
+            {
+                _shopButton.SetSoldOutButton();
+            }
+            else
+            {
+                _shopButton.SetBuyButton();
+            }
+        }
+        else
+        {
+            _shopButton.gameObject.SetActive(false);
+        }
 
         ShowItemInfo(item.ItemData, item.TotalWeight, item.BundleAmount, item.MaxUse);
     }
 
     public void Hide()
     {
+        UnsubscribeStock();
+
         if (!gameObject.activeSelf)
         {
             return;
@@ -640,6 +717,7 @@ public class UI_ItemInfoPanel : MonoBehaviour
             _currentSlot = null;
         }
 
+        _stockText.gameObject.SetActive(false);
         Disappear();
     }
 

@@ -5,7 +5,12 @@ public class Shop : MonoBehaviour, IInteractable
     #region 인터페이스 구현
     public void Interact(Player player)
     {
-        
+        if (_shopManager == null)
+        {
+            return;
+        }
+
+        _shopManager.OpenShop(this);
     }
 
     public string ObjectName => _shopData != null ? _shopData.ShopName : "";

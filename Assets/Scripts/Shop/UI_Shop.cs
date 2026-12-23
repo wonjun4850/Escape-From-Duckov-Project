@@ -10,10 +10,9 @@ public class UI_Shop : MonoBehaviour
 
     [Header("아이템 정보 패널 참조")]
     [SerializeField] private UI_ItemInfoPanel _infoPanel;
-    #endregion
 
-    #region 내부 변수
-    private Shop _currentShop;
+    [Header("상점 패널 참조")]
+    [SerializeField] private UI_ShopPanel _shopPanel;
     #endregion
 
     private void Awake()
@@ -56,16 +55,15 @@ public class UI_Shop : MonoBehaviour
         }
 
         _infoPanel.SetShopMode(true);
-        _currentShop = shop;
+        _shopPanel.Setup(shop);
         Appear();
     }
 
     public void Close()
     {
         Disappear();
-        _currentShop = null;
         _infoPanel.SetShopMode(false);
-        //_infoPanel.Hide();
+        _infoPanel.Hide();
     }
     #endregion
 }

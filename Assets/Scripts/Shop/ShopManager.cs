@@ -19,11 +19,16 @@ public class ShopManager : MonoBehaviour
     }
 
     #region 인스펙터
+    [Header("현금 아이템 참조")]
+    [SerializeField] private BaseItemDataSO _cashItemData;
 
+    [Header("UI 상점 참조")]
+    [SerializeField] private UI_Shop _uiShop;
     #endregion
 
     #region 내부 변수
     private Dictionary<string, ShopRuntimeData> _shopItems = new Dictionary<string, ShopRuntimeData>();
+    private Player _player;
     #endregion
 
     private void Awake()
@@ -152,6 +157,88 @@ public class ShopManager : MonoBehaviour
         }
 
         return runtimeData.RemainingTime;
+    }
+
+    public bool TryBuyItem(ShopItemInstance shopItem)
+    {
+        if (shopItem.CurrentStock <= 0)
+        {
+            return false;
+        }
+
+        if (_player.TotalCashAmount < shopItem.TotalPrice)
+        {
+            return false;
+        }
+
+        ItemInstance item = new ItemInstance(shopItem.ItemData, shopItem.BundleAmount, shopItem.MaxUse);
+
+        if (!_player.Inventory.CanAddItem(item))
+        {
+            return false;
+        }
+
+        if (!_player.Inventory.TryRemoveItem("m_cash", shopItem.TotalPrice))
+        {
+            return false;
+        }
+
+        _player.Inventory.TryAddItem(item);
+        shopItem.Decrease();
+
+        return true;
+    }
+
+    public bool TrySellItem(ISlotCollection slot, int index)
+    {
+        if (slot == null)
+        {
+            return false;
+        }
+
+        ItemInstance item = slot.GetItem(index);
+
+        if (item == null)
+        {
+            return false;
+        }
+
+        
+        ItemInstance cash = new ItemInstance(_cashItemData, item.TotalPrice, 0f);
+
+        if (!_player.Inventory.CanAddItem(cash))
+        {
+            return false;
+        }
+
+        slot.SetItem(index, null);
+        _player.Inventory.TryAddItem(cash);
+        return true;
+    }
+
+    public void SetPlayer(Player player)
+    {
+        _player = player;
+    }
+
+    public void OpenShop(Shop shop)
+    {
+        if (shop == null || _uiShop == null)
+        {
+            return;
+        }
+
+        _uiShop.Open(shop);
+    }
+
+    public void CloseShop()
+    {
+        if (_uiShop == null)
+        {
+            return;
+        }
+
+        _uiShop.Close();
     }
     #endregion
 }

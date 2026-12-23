@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class Inventory : MonoBehaviour, ISlotCollection
 {
@@ -369,6 +370,103 @@ public class Inventory : MonoBehaviour, ISlotCollection
         }
 
         return count - remain;
+    }
+
+    public bool CanAddItem(ItemInstance item)
+    {
+        if (item == null || item.ItemData == null)
+        {
+            return false;
+        }
+
+        foreach (ItemInstance inventoryItem in _inventoryItems)
+        {
+            if (inventoryItem == null || inventoryItem.ItemData.ItemId != item.ItemData.ItemId)
+            {
+                continue;
+            }
+
+            if (inventoryItem.Amount < inventoryItem.ItemData.MaxStackSize)
+            {
+                return true;
+            }
+        }
+
+        return _inventoryItems.Contains(null);
+    }
+
+    public bool TryRemoveItem(string itemId, int itemAmount)
+    {
+        if (string.IsNullOrEmpty(itemId) || itemAmount <= 0)
+        {
+            return false;
+        }
+
+        int totalAmount = 0;
+
+        foreach (ItemInstance inventoryItem in _inventoryItems)
+        {
+            if (inventoryItem == null || inventoryItem.ItemData == null)
+            {
+                continue;
+            }
+
+            if (inventoryItem.ItemData.ItemId != itemId)
+            {
+                continue;
+            }
+
+            if (inventoryItem.ItemData is ConsumableItemDataSO consumable && consumable.ReusableCount > 0)
+            {
+                totalAmount += Mathf.FloorToInt(inventoryItem.RemainingUse);
+            }
+
+            else
+            {
+                totalAmount += inventoryItem.Amount;
+            }
+        }
+
+        if (totalAmount < itemAmount)
+        {
+            return false;
+        }
+
+        int remain = itemAmount;
+
+        for (int i = 0; i < _inventoryItems.Count; i++)
+        {
+            ItemInstance item = _inventoryItems[i];
+
+            if (item == null || item.ItemData == null)
+            {
+                continue;
+            }
+
+            if (item.ItemData.ItemId != itemId)
+            {
+                continue;
+            }
+
+            int consumeAmount = item.ItemData is ConsumableItemDataSO reusable && reusable.ReusableCount > 0 ?
+                Mathf.Min(remain, (int)item.RemainingUse) : Mathf.Min(remain, item.Amount);
+
+            if (!item.Consume(consumeAmount))
+            {
+                continue;
+            }
+
+            remain -= consumeAmount;
+
+            SetItem(i, item.IsDepleted() ? null : item);
+
+            if (remain <= 0)
+            {
+                break;
+            }
+        }
+
+        return true;
     }
     #endregion
 }
